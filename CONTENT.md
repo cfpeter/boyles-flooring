@@ -105,9 +105,9 @@ that matters for how confidently the site can claim them:
 
 | Category | Brands | Source |
 | --- | --- | --- |
-| Hardwood | 18 | ADCO Wholesale's Engineered + Solid wood catalogue |
-| Laminate | 16 | ADCO Wholesale's Laminate catalogue |
-| Luxury Vinyl | 15 | ADCO Wholesale's SPC Vinyl catalogue, plus COREtec |
+| Hardwood | 16 | ADCO Wholesale's Engineered + Solid wood catalogue |
+| Laminate | 12 | ADCO Wholesale's Laminate catalogue |
+| Luxury Vinyl | 11 | ADCO Wholesale's SPC Vinyl catalogue, plus COREtec |
 | Carpet | 4 | Given directly by the business |
 | Tile & Stone | — | none confirmed |
 | Doors & Hardware | — | none confirmed |
@@ -127,6 +127,9 @@ distributor listing a brand does not mean Boyles stocks it.
 1. Which of the distributor brands Boyles actually stocks, so more can carry
    the "In store" badge — set `onFloor: true` in `src/data/content.ts`.
 2. Any brand in the list they do **not** work with, so it can be removed.
+   *Done so far, on the owner's instruction:* **Johnson** (hardwood, laminate,
+   luxury vinyl), **LUX Flooring** (laminate, luxury vinyl), **SLCC** (hardwood,
+   laminate, luxury vinyl) and **Linco** (laminate, luxury vinyl) were removed.
 3. Brands for **Tile & Stone** and **Doors & Hardware**. Both categories
    currently show a "call us" panel instead of a brand list, which is honest
    but weaker than the others.
@@ -259,6 +262,202 @@ not floors.
 
 **Rights:** SKUs, colour names and photography are InStride's own, reproduced
 as a stockist.
+
+## 🪵 Alana catalogue
+
+Alana's **12 mm laminate** is on the site: **18 colours**, AL1201–AL1288.
+
+Their site (alanafloor.com) is a GoDaddy store whose product grid is built in the
+browser, so the catalogue came from the store sitemap plus each product page's
+own Open Graph tags, which carry the full specification as published.
+
+What is uniform across all eighteen sits on the collection — 12 mm, AC4, painted
+bevel, no attached pad, UNILIN click. What varies sits on the colour: sixteen
+are a 59.65" x 9.37" plank, **Coastal Natural Oak AB** is 72" x 9.3" and
+**Grand Oak AB** is 88" x 11.73", and box coverage follows the plank.
+
+**Three things their page states that this site does not repeat:**
+
+1. **"Wear Layer: AC4"** — AC4 is an abrasion class, not a wear-layer thickness.
+   It is listed here as an AC rating, which is what it is.
+2. **Pallet quantities and shipping weights** (boxes per pallet, box and pallet
+   lbs). Trade figures for a wholesale buyer, not something a homeowner choosing
+   a floor needs.
+3. **"Origin: Made in China."** Factual and published by Alana. Left off the
+   spec table because none of the other five catalogues carry an origin line;
+   say the word and it goes on all six or none.
+
+Also not repeated: the **$0.00** price on every product. Alanafloor is a
+wholesale site and prices are not public.
+
+**Not catalogued:** their 8 mm, 6.5 mm, 10 mm and WPC/SPC ranges, and the
+AW1201-1206 series, which their own pages mark "coming soon". Only the 12 mm
+laminate was asked for.
+
+**Series markers.** Some product names carry "-500H-" or "-80H-" and some end
+in "AB". These look like sub-series, but Alana's site never says what they mean,
+so the names here are the colour alone and nothing is claimed about the markers.
+
+**Rights:** SKUs, colour names and photography are Alana's, reproduced as a
+stockist.
+
+## 🌲 Country Wood Flooring catalogue
+
+Their **Oceanside** collection is the waterproof laminate, and it is on the site
+as two collections, **18 colours** in total:
+
+| Collection | Colours | SKUs | Named after |
+| --- | --- | --- | --- |
+| Classic Wood Laminate | 12 | L05001-L05008, L06001-L06004 | the species they copy |
+| Diamond Laminate | 6 | L01001-L01006 | Atlantic barrier islands |
+
+Everything is 12 mm. Plank length is the only thing that moves: Diamond is all
+4 ft, while Classic Wood has one 4 ft, seven 5 ft and four 6 ft — so length sits
+against each Classic Wood colour and on the Diamond collection as a whole.
+
+**Their site publishes nothing else.** No plank width, no AC rating, no box
+coverage, no wear layer, no warranty figure. The "At a glance" panel therefore
+has two rows, and the page says to call for the rest. Nothing was filled in by
+guessing from the other brands.
+
+**Their own collection copy is not reproduced.** The two descriptions on their
+site are the same paragraph with the first word swapped — "Classic Wood
+waterproof laminate flooring offers unparalleled durability and style…" and
+"Diamond waterproof laminate flooring offers unparalleled durability and
+style…". Running identical marketing copy under two collections would tell a
+customer nothing, so the descriptions here are written for this site and state
+only what is actually different between the two.
+
+**"Waterproof" is their claim,** carried over because it is how they name and
+sell the range. Laminate is not the same as a rigid vinyl core; if you would
+rather the site say water-resistant, that is a one-line change.
+
+**Rights:** SKUs, colour names and swatch photography are Country Wood
+Flooring's own, reproduced as a stockist.
+
+## 🏭 Tecsun catalogue
+
+Tecsun manufactures in **City of Industry**, so the warehouse is a short drive
+from the showroom. Their laminate is on the site as **9 collections, 39 colours**,
+all 12 mm.
+
+| Collection | Colours | Plank | Note |
+| --- | --- | --- | --- |
+| Pacific Coast | 6 | 72-5/8" x 9-1/4" | their longest and widest |
+| Atlantic Coast | 5 | 59-7/16" x 9-1/4" | |
+| Boston Lake | 8 | varies | the only one Tecsun calls *waterproof* |
+| Crystal Cove | 6 | 47-7/8" x 7-3/4" | size and thickness are all they publish |
+| California Lakes | 5 | width varies | warranty varies too |
+| California Island | 4 | 47-7/8" x 7-3/4" | a different warranty on every colour |
+| Agean Islands | 2 | 47-7/8" x 7-3/4" | the most fully specified: AC4, EIR, Valinge |
+| Farmers Harvest | 2 | 47-7/8" x 6-3/8" | |
+| Niagara Falls | 1 | 47-7/8" x 7-3/4" | one colour is all they list |
+
+**Two collections were left out because Tecsun publishes nothing in them.**
+Their nav lists eleven laminate collections, but **High Sierra** and **Eastern**
+return a page with an empty product grid — no colour names, no swatches, no
+codes, on a healthy 200 response, confirmed across repeated fetches. The
+collections index gives the same story from a second angle: every other tile
+carries a swatch, while those two point at a bare directory with no filename.
+Nothing was invented to fill them.
+
+There is a likely explanation. Boston Lake's **Bristol Lake** and **Cedar Lake**
+are served from files named `HS1721.jpg` and `HS1726.jpg` — High Sierra's own
+numbering. It looks like that range was folded into Boston Lake and the old
+collection page was never taken down. Worth asking Tecsun.
+
+**The specs are not on the collection pages.** Each colour has its own product
+page one level down, and that is where thickness, plank size, warranty, edge and
+finish are published. The agents that built this catalogue read all 39 of them.
+
+**Their spec-sheet PDFs disagree with their own website,** so the PDFs were not
+used. On Farmers Harvest the PDF says a 35-year residential warranty where the
+product pages say 25 and show a 25-year badge; it gives the width as 6-1/2"
+where the pages say 6-3/8"; and it gives thickness as 1/2" where the pages say
+12 mm. The live product pages were treated as the source of truth throughout.
+**If Tecsun confirms the PDF figures are the current ones, several warranties on
+this site are understated** — worth one phone call.
+
+**Four inconsistencies on their site, and what this site does with each:**
+
+1. **Lake Elsinore's width is printed `7/3/4"`** — a typo for 7-3/4". Rendered
+   here as `7-3/4"`, because printing the typo would look like our bug.
+2. **Bristol Lake gives thickness as `1/2"`** where the other seven Boston Lake
+   colours say 12 mm. Same floor described two ways (1/2" is 12.7 mm); 12 mm is
+   used for the whole collection.
+3. **Sunset Lake's length is `47-23/32"`** where the rest of Boston Lake is
+   47-7/8". Kept as published, against that colour.
+4. **Boston Lake is "waterproof", the others "water resistant".** Each
+   collection keeps its own wording rather than being flattened to one claim.
+
+**No wear layer is published anywhere** — not on a collection page, a product
+page or a PDF. It is therefore not shown, rather than filled in with what a
+12 mm laminate usually has.
+
+**Farmers Harvest may be shrinking.** Its PDF lists eight model numbers but only
+FH3025 and FH3027 have a page, a name or an image. The other six are not listed
+here because there is nothing to list.
+
+**Their site is http-only** — `https://www.tecsunflooring.com` does not respond
+at all. Self-hosting the swatches is therefore required, not just preferable: an
+https page cannot load http images. Several of their filenames are recycled from
+other collections (Louisa Lake is served as `FH3602.jpg`, Lake June as
+`vintage_barrel.jpg`), another reason not to hot-link.
+
+**Rights:** SKUs, colour names and swatch photography are Tecsun's own,
+reproduced as a stockist.
+
+## ♾️ Eternity catalogue
+
+Eternity's **Waterproof Performance Laminate** is on the site in full:
+**9 collections, 91 colours** — the largest catalogue here after Republic.
+
+| Collection | Colours | Plank | Core | AC | Made in |
+| --- | --- | --- | --- | --- | --- |
+| Proof XL 10mm | 12 | 72" x 9" | 10 mm | AC4 | — |
+| Proof XL 12mm | 12 | 72" x 9" | 12 mm | AC4 | — |
+| Proof 10mm | 12 | 48" x 9" | 10 mm | AC4 | — |
+| Voila 5G | 12 | 50.62" x 8.43" | 10 mm | **AC6** | France |
+| Santiago XL | 8 | 70" x 9-1/2" | 10 mm | **AC6** | Spain |
+| Sequoia XL | 8 | 70" x 9-1/2" | 10 mm | **AC6** | Spain |
+| Hyperion XXL | 8 | random 89"/60"/30" x 9-1/4" | 12 mm | AC4 | — |
+| AquaFi | 11 | 48" x 8.03" | 10/12 mm + 2 mm pad | AC4 | USA |
+| EcoDense | 8 | 50.79" x 9.45" | 9 mm + 2 mm pad | not stated | USA |
+
+Their store runs on Shopify, where each collection is one product and each
+colour is a variant with its own bound image, so the colour list and swatches
+came from a single `products.json` request. The specifications are not in that
+JSON — they are on the nine product pages, which were read separately.
+
+**Three things worth selling on, which no other brand here offers:**
+
+1. **AC6** on Voila 5G, Santiago XL and Sequoia XL — the highest residential
+   abrasion class, against AC4 almost everywhere else in this catalogue.
+2. **A pad already attached** on AquaFi and EcoDense, so no separate
+   underlayment. Every other Eternity collection says underlayment required.
+3. **A 15-year light commercial warranty** on the two Spanish collections,
+   three times the 5 years on the Proof range.
+
+**Their own naming is inconsistent about water, and that is not repeated as a
+claim.** The collection is called "Waterproof Performance Laminate" throughout,
+but the specification blocks say **"Water-Resistant"** on AquaFi, Santiago and
+Sequoia, and **"Waterproof Performance"** on Hyperion and the Proof range. The
+collection name is used as a name; the per-collection spec rows carry whatever
+that collection's own page says.
+
+**Voila's warranty is written oddly by Eternity** — "35 Year Limited Lifetime",
+which is two different things at once. It is listed here as a 35-year limited
+residential warranty, the more conservative reading. Confirm before promising
+lifetime.
+
+**EcoDense publishes no AC rating** — unusual, since every other collection
+does. Left blank rather than assumed.
+
+**Prices show as $0.00 in their store data** and are not shown here; Eternity
+sells through dealers.
+
+**Rights:** collection names, colour names, SKUs and swatch photography are
+Eternity's own, reproduced as a stockist.
 
 ## ❌ Deliberately left out
 

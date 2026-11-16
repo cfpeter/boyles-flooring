@@ -922,6 +922,812 @@ export const brands: Brand[] = [
     }
     ],
   },
+  {
+    slug: 'alana',
+    name: 'Alana',
+    site: 'https://alanafloor.com',
+    blurb:
+      'A 12mm laminate range in eighteen colours, nearly all of it oak, from a pale limed white through to a dark walnut. AC4 rated with a painted bevel and a UNILIN click joint.',
+    imageDir: 'alana',
+    lines: [
+      { key: "12mm-laminate", label: "12 mm Laminate", category: "laminate" },
+    ],
+    collections: [
+    {
+      slug: "12mm-laminate",
+      title: "12 mm Laminate",
+      line: "12mm-laminate",
+      category: "laminate",
+      description: "Alana's 12mm laminate: an AC4 wear rating, a painted bevel on all four sides and a UNILIN click joint, with no pad attached — so an underlayment goes down first. Most of the range is the same 59.65\" x 9.37\" plank; two colours come longer and wider, and the size is listed against each one.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Edge", value: "Painted bevel" },
+        { label: "Underlayment", value: "None attached" },
+        { label: "Installation", value: "UNILIN click system" }
+      ],
+      colours: [
+          { name: "Darvin Oak", sku: "AL1201", image: "al1201.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Vanta Oak", sku: "AL1202", image: "al1202.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Calynda Oak", sku: "AL1203", image: "al1203.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Oslo Grey", sku: "AL1211", image: "al1211.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Sterling Grey", sku: "AL1212", image: "al1212.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Monterrey", sku: "AL1221", image: "al1221.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Sanibel", sku: "AL1222", image: "al1222.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Caribbean", sku: "AL1223", image: "al1223.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Relic", sku: "AL1224", image: "al1224.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "23.28" }
+          ] },
+          { name: "Santorini", sku: "AL1261", image: "al1261.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Tokyo", sku: "AL1262", image: "al1262.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Olympia", sku: "AL1263", image: "al1263.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Athena", sku: "AL1265", image: "al1265.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Zeus", sku: "AL1266", image: "al1266.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Golden Mesa Oak", sku: "AL1267", image: "al1267.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Golden Ridge Oak AB", sku: "AL1268", image: "al1268.jpg",
+          specs: [
+            { label: "Plank size", value: "59.65\" × 9.37\"" },
+            { label: "Sq ft per box", value: "19.41" }
+          ] },
+          { name: "Coastal Natural Oak AB", sku: "AL1272", image: "al1272.jpg",
+          specs: [
+            { label: "Plank size", value: "72\" × 9.3\"" },
+            { label: "Sq ft per box", value: "23.31" }
+          ] },
+          { name: "Grand Oak AB", sku: "AL1288", image: "al1288.jpg",
+          specs: [
+            { label: "Plank size", value: "88\" × 11.73\"" },
+            { label: "Sq ft per box", value: "28.74" }
+          ] }
+      ],
+    }
+    ],
+  },
+  {
+    slug: 'country-wood-flooring',
+    name: 'Country Wood Flooring',
+    site: 'https://www.countrywoodfloor.com',
+    blurb:
+      'A wholesaler in business since 1999. Their Oceanside collection is the waterproof laminate: eighteen colours across two ranges, all 12 mm.',
+    imageDir: 'countrywood',
+    lines: [
+      { key: "oceanside", label: "Oceanside Collection", category: "laminate" },
+    ],
+    collections: [
+    {
+      slug: "classic-wood",
+      title: "Classic Wood Laminate",
+      line: "oceanside",
+      category: "laminate",
+      description: "Twelve colours named after the species they copy — Mahogany, American Walnut, Canadian Maple, French Oak. All 12 mm, waterproof core, and the only thing that changes between them is the plank length: one comes in 4 ft, seven in 5 ft and four in 6 ft, so the length is listed against each colour.",
+      specs: [
+        { label: "Thickness", value: "12 mm" }
+      ],
+      colours: [
+          { name: "Mahogany", sku: "L05001", image: "l05001.jpg",
+          specs: [
+            { label: "Plank length", value: "4 feet" }
+          ] },
+          { name: "American Pecan", sku: "L05002", image: "l05002.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "American Walnut", sku: "L05003", image: "l05003.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "Canadian Maple", sku: "L05004", image: "l05004.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "Dublin Oak", sku: "L05005", image: "l05005.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "Midwest Hickory", sku: "L05006", image: "l05006.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "Northern Red Oak", sku: "L05007", image: "l05007.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "White Ash", sku: "L05008", image: "l05008.jpg",
+          specs: [
+            { label: "Plank length", value: "5 feet" }
+          ] },
+          { name: "Australian Timber", sku: "L06001", image: "l06001.jpg",
+          specs: [
+            { label: "Plank length", value: "6 feet" }
+          ] },
+          { name: "French Oak", sku: "L06002", image: "l06002.jpg",
+          specs: [
+            { label: "Plank length", value: "6 feet" }
+          ] },
+          { name: "Hard Maple", sku: "L06003", image: "l06003.jpg",
+          specs: [
+            { label: "Plank length", value: "6 feet" }
+          ] },
+          { name: "Maryland Oak", sku: "L06004", image: "l06004.jpg",
+          specs: [
+            { label: "Plank length", value: "6 feet" }
+          ] }
+      ],
+    },
+    {
+      slug: "diamond",
+      title: "Diamond Laminate",
+      line: "oceanside",
+      category: "laminate",
+      description: "Six colours named after Atlantic barrier islands — Amelia, Block, Hatteras, Kiawah, Nantucket and Padre. All 12 mm on a 4 ft plank, waterproof core.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank length", value: "4 feet" }
+      ],
+      colours: [
+          { name: "Amelia Island", sku: "L01001", image: "l01001.jpg" },
+          { name: "Block Island", sku: "L01002", image: "l01002.jpg" },
+          { name: "Hatteras Island", sku: "L01003", image: "l01003.jpg" },
+          { name: "Kiawah Island", sku: "L01004", image: "l01004.jpg" },
+          { name: "Nantucket", sku: "L01005", image: "l01005.jpg" },
+          { name: "Padre Island", sku: "L01006", image: "l01006.jpg" }
+      ],
+    }
+    ],
+  },
+  {
+    slug: 'tecsun',
+    name: 'Tecsun',
+    site: 'http://www.tecsunflooring.com',
+    blurb:
+      'A City of Industry manufacturer, so the warehouse is a short drive from the showroom. Nine laminate collections, all 12mm, from a two-colour walnut range up to an eight-colour waterproof one.',
+    imageDir: 'tecsun',
+    lines: [
+      { key: "laminate", label: "Laminate", category: "laminate" },
+    ],
+    collections: [
+    {
+      slug: "pacific-coast",
+      title: "Pacific Coast",
+      line: "laminate",
+      category: "laminate",
+      description: "Six colours on Tecsun's longest, widest laminate plank — 72-5/8 inches by 9-1/4. Sold as water-resistant, with a 50-year residential warranty.",
+      specs: [
+        { label: "Floor type", value: "Water-resistant laminate" },
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "72-5/8\" x 9-1/4\"" },
+        { label: "Residential warranty", value: "50 years" },
+        { label: "Commercial warranty", value: "10 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Miramar", sku: "PC1611", image: "pc1611.jpg" },
+          { name: "La Quintana", sku: "PC1612", image: "pc1612.jpg" },
+          { name: "Del Ray", sku: "PC1613", image: "pc1613.jpg" },
+          { name: "Mesa", sku: "PC1614", image: "pc1614.jpg" },
+          { name: "Vallarta", sku: "PC1615", image: "pc1615.jpg" },
+          { name: "Vista", sku: "PC1616", image: "pc1616.jpg" }
+      ],
+    },
+    {
+      slug: "atlantic-coast",
+      title: "Atlantic Coast",
+      line: "laminate",
+      category: "laminate",
+      description: "Five colours named after east-coast beaches, on a 59-7/16 by 9-1/4 inch plank. Water-resistant, 50-year residential warranty.",
+      specs: [
+        { label: "Floor type", value: "Water-resistant laminate" },
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "59-7/16\" x 9-1/4\"" },
+        { label: "Residential warranty", value: "50 years" },
+        { label: "Commercial warranty", value: "10 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Daytona Beach", sku: "AC1501", image: "ac1501.jpg" },
+          { name: "Folly Beach", sku: "AC1502", image: "ac1502.jpg" },
+          { name: "Myrtle Beach", sku: "AC1503", image: "ac1503.jpg" },
+          { name: "South Beach", sku: "AC1504", image: "ac1504.jpg" },
+          { name: "Virginia Beach", sku: "AC1505", image: "ac1505.jpg" }
+      ],
+    },
+    {
+      slug: "boston-lake",
+      title: "Boston Lake",
+      line: "laminate",
+      category: "laminate",
+      description: "The largest of the laminate collections at eight colours. Tecsun calls this one waterproof rather than water-resistant. Plank width, edge and surface style change from colour to colour, so each is listed against its own swatch.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "Finish", value: "Matte" },
+        { label: "Variation", value: "High" },
+        { label: "Residential warranty", value: "25 years" },
+        { label: "Commercial warranty", value: "12 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Arlington Lake", sku: "BL23601", image: "bl23601.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 6-1/2\"" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Style", value: "Distressed/embossed" }
+          ] },
+          { name: "Bristol Lake", sku: "BL21721", image: "bl21721.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 7-11/16\"" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Style", value: "Embossed" }
+          ] },
+          { name: "Cedar Lake", sku: "BL21726", image: "bl21726.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 7-11/16\"" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Style", value: "Embossed" }
+          ] },
+          { name: "Louisa Lake", sku: "BL23602", image: "bl23602.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 6-1/2\"" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Style", value: "Distressed/embossed" }
+          ] },
+          { name: "Mystic Lake", sku: "BL23501", image: "bl23501.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 6-1/2\"" },
+            { label: "Edge", value: "Pressed edge" },
+            { label: "Style", value: "Distressed/embossed" }
+          ] },
+          { name: "Paradise Lake", sku: "BL23997", image: "bl23997.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 6-3/8\"" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Style", value: "Distressed" }
+          ] },
+          { name: "Pearce Lake", sku: "BL23989", image: "bl23989.jpg",
+          specs: [
+            { label: "Plank size", value: "47-7/8\" x 5-11/16\"" },
+            { label: "Edge", value: "Pressed edge" },
+            { label: "Style", value: "Distressed" }
+          ] },
+          { name: "Sunset Lake", sku: "BL23995", image: "bl23995.jpg",
+          specs: [
+            { label: "Plank size", value: "47-23/32\" x 5-11/16\"" },
+            { label: "Edge", value: "Pressed edge" },
+            { label: "Style", value: "Distressed" }
+          ] }
+      ],
+    },
+    {
+      slug: "crystal-cove",
+      title: "Crystal Cove",
+      line: "laminate",
+      category: "laminate",
+      description: "Six colours on a 47-7/8 by 7-3/4 inch plank. Tecsun publishes only the size and thickness for this collection — call us for the rest.",
+      specs: [
+        { label: "Floor type", value: "Laminate" },
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "47-7/8\" x 7-3/4\"" }
+      ],
+      colours: [
+          { name: "Jade Cove", sku: "CC21101", image: "cc21101.jpg" },
+          { name: "Shipwreck", sku: "CC21601", image: "cc21601.jpg" },
+          { name: "Emerald Bay", sku: "CC21602", image: "cc21602.jpg" },
+          { name: "Mcway Cove", sku: "CC21605", image: "cc21605.jpg" },
+          { name: "Timber Cove", sku: "CC21606", image: "cc21606.jpg" },
+          { name: "Moss Cove", sku: "CC21715", image: "cc21715.jpg" }
+      ],
+    },
+    {
+      slug: "california-lakes",
+      title: "California Lakes",
+      line: "laminate",
+      category: "laminate",
+      description: "Five colours named after Californian lakes. The plank width and the warranty change from colour to colour, so both are listed against each swatch.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank length", value: "47-7/8\"" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Lake Arrowhead", sku: "CL21705", image: "cl21705.jpg",
+          specs: [
+            { label: "Floor type", value: "Water-resistant laminate" },
+            { label: "Plank width", value: "7-1/2\"" },
+            { label: "Residential warranty", value: "50 years" },
+            { label: "Commercial warranty", value: "10 years" }
+          ] },
+          { name: "Lake Elsinore", sku: "CL21707", image: "cl21707.jpg",
+          specs: [
+            { label: "Floor type", value: "Water-resistant laminate" },
+            { label: "Plank width", value: "7-3/4\"" },
+            { label: "Residential warranty", value: "50 years" },
+            { label: "Commercial warranty", value: "10 years" }
+          ] },
+          { name: "Lake June", sku: "CL21708", image: "cl21708.jpg",
+          specs: [
+            { label: "Floor type", value: "Laminate" },
+            { label: "Plank width", value: "6-1/2\"" },
+            { label: "Residential warranty", value: "35 years" },
+            { label: "Commercial warranty", value: "12 years" }
+          ] },
+          { name: "Lake Sanoma", sku: "CL21803", image: "cl21803.jpg",
+          specs: [
+            { label: "Floor type", value: "Water-resistant laminate" },
+            { label: "Plank width", value: "7-3/4\"" },
+            { label: "Residential warranty", value: "50 years" },
+            { label: "Commercial warranty", value: "10 years" }
+          ] },
+          { name: "Lake Tahoe", sku: "CL21807", image: "cl21807.jpg",
+          specs: [
+            { label: "Floor type", value: "Water-resistant laminate" },
+            { label: "Plank width", value: "6-9/16\"" },
+            { label: "Residential warranty", value: "50 years" },
+            { label: "Commercial warranty", value: "10 years" }
+          ] }
+      ],
+    },
+    {
+      slug: "california-island",
+      title: "California Island",
+      line: "laminate",
+      category: "laminate",
+      description: "Four colours on a 47-7/8 by 7-3/4 inch plank. The warranty differs on every one, so it sits against each swatch.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "47-7/8\" x 7-3/4\"" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Angel Island", sku: "CI2301", image: "ci2301.jpg",
+          specs: [
+            { label: "Residential warranty", value: "35 years" },
+            { label: "Commercial warranty", value: "5 years" }
+          ] },
+          { name: "Catalina Island", sku: "CI2302", image: "ci2302.jpg",
+          specs: [
+            { label: "Residential warranty", value: "30 years" },
+            { label: "Commercial warranty", value: "5 years" }
+          ] },
+          { name: "Coronado Island", sku: "CI2303", image: "ci2303.jpg",
+          specs: [
+            { label: "Residential warranty", value: "30 years" },
+            { label: "Commercial warranty", value: "5 years" }
+          ] },
+          { name: "Santa Rosa", sku: "CI21905", image: "ci21905.jpg",
+          specs: [
+            { label: "Residential warranty", value: "25 years" },
+            { label: "Commercial warranty", value: "12 years" }
+          ] }
+      ],
+    },
+    {
+      slug: "agean-islands",
+      title: "Agean Islands",
+      line: "laminate",
+      category: "laminate",
+      description: "Two colours, and the most fully specified of the laminate collections: AC4, embossed in register, a Valinge locking joint and a water-resistant micro bevel on all four sides.",
+      specs: [
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "47-7/8\" x 7-3/4\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Surface", value: "Embossed in register (EIR)" },
+        { label: "Finish", value: "Matte, 8-10% gloss" },
+        { label: "Edge", value: "Water-resistant micro bevel, all sides" },
+        { label: "Locking system", value: "Valinge" },
+        { label: "Sq ft per box", value: "17.96" },
+        { label: "Residential warranty", value: "50 years" },
+        { label: "Commercial warranty", value: "10 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Hydra", sku: "AI2203", image: "ai2203.jpg" },
+          { name: "Milos", sku: "AI2204", image: "ai2204.jpg" }
+      ],
+    },
+    {
+      slug: "farmers-harvest",
+      title: "Farmers Harvest",
+      line: "laminate",
+      category: "laminate",
+      description: "Two walnut colours on a 47-7/8 by 6-3/8 inch plank, micro-bevelled on four sides with a matte finish.",
+      specs: [
+        { label: "Floor type", value: "Laminate" },
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "47-7/8\" x 6-3/8\"" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Finish", value: "Matte" },
+        { label: "Variation", value: "High" },
+        { label: "Residential warranty", value: "25 years" },
+        { label: "Commercial warranty", value: "12 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Espresso Walnut", sku: "FH3027", image: "fh3027.jpg" },
+          { name: "Coffee Walnut", sku: "FH3025", image: "fh3025.jpg" }
+      ],
+    },
+    {
+      slug: "niagara-falls",
+      title: "Niagara Falls",
+      line: "laminate",
+      category: "laminate",
+      description: "Tecsun lists one colour in this collection — Swirling Rapids, on a 47-7/8 by 7-3/4 inch plank.",
+      specs: [
+        { label: "Floor type", value: "Laminate" },
+        { label: "Thickness", value: "12 mm" },
+        { label: "Plank size", value: "47-7/8\" x 7-3/4\"" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Finish", value: "Matte" },
+        { label: "Variation", value: "High" },
+        { label: "Residential warranty", value: "25 years" },
+        { label: "Commercial warranty", value: "12 years" },
+        { label: "Installation", value: "Floating, on or above grade" }
+      ],
+      colours: [
+          { name: "Swirling Rapids", sku: "NF1903", image: "nf1903.jpg" }
+      ],
+    }
+    ],
+  },
+  {
+    slug: 'eternity',
+    name: 'Eternity',
+    site: 'https://eternityflooring.com',
+    blurb:
+      'Waterproof performance laminate in nine collections and ninety-one colours, made in the USA, Spain and France. Three of them are AC6 - the highest residential abrasion class - and two come with the acoustic pad already attached.',
+    imageDir: 'eternity',
+    lines: [
+      { key: "laminate", label: "Waterproof Performance Laminate", category: "laminate" },
+    ],
+    collections: [
+    {
+      slug: "proof-xl-10mm",
+      title: "Proof XL 10mm",
+      line: "laminate",
+      category: "laminate",
+      description: "A 10mm solid core on a 9 by 72 inch plank. AC4, matte aluminium-oxide wear layer, FloorScore certified. Underlayment goes down first - there is no pad attached.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Core", value: "High-density wood-based" },
+        { label: "Thickness", value: "10 mm (underlayment required)" },
+        { label: "Plank size", value: "72\" x 9\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Finish", value: "Matte aluminium-oxide wear layer" },
+        { label: "Certification", value: "FloorScore" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "5 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Mist", sku: "ETPXL623", image: "etpxl623.jpg" },
+          { name: "Whisper", sku: "ETPXL620", image: "etpxl620.jpg" },
+          { name: "Ash", sku: "ETPXL617", image: "etpxl617.jpg" },
+          { name: "Willow", sku: "ETPXL618", image: "etpxl618.jpg" },
+          { name: "Blush", sku: "ETPXL624", image: "etpxl624.jpg" },
+          { name: "Bliss", sku: "ETPXL613", image: "etpxl613.jpg" },
+          { name: "Bode", sku: "ETPXL616", image: "etpxl616.jpg" },
+          { name: "Cashmere", sku: "ETPXL615", image: "etpxl615.jpg" },
+          { name: "Mellow", sku: "ETPXL621", image: "etpxl621.jpg" },
+          { name: "Breeze", sku: "ETPXL619", image: "etpxl619.jpg" },
+          { name: "Dawn", sku: "ETPXL614", image: "etpxl614.jpg" },
+          { name: "Coral", sku: "ETPXL622", image: "etpxl622.jpg" }
+      ],
+    },
+    {
+      slug: "proof-xl-12mm",
+      title: "Proof XL 12mm",
+      line: "laminate",
+      category: "laminate",
+      description: "The same 9 by 72 inch plank as Proof XL 10mm, in a 12mm core.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Core", value: "High-density wood-based" },
+        { label: "Thickness", value: "12 mm (underlayment required)" },
+        { label: "Plank size", value: "72\" x 9\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Finish", value: "Matte aluminium-oxide wear layer" },
+        { label: "Certification", value: "FloorScore" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "5 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Campari", sku: "ETPXL101", image: "etpxl101.jpg" },
+          { name: "Monarch", sku: "ETPXL102", image: "etpxl102.jpg" },
+          { name: "Aperol", sku: "ETPXL103", image: "etpxl103.jpg" },
+          { name: "Bijou", sku: "ETPXL104", image: "etpxl104.jpg" },
+          { name: "Vesper", sku: "ETPXL105", image: "etpxl105.jpg" },
+          { name: "Reviver", sku: "ETPXL106", image: "etpxl106.jpg" },
+          { name: "Manhattan", sku: "ETPXL107", image: "etpxl107.jpg" },
+          { name: "Bellini", sku: "ETPXL108", image: "etpxl108.jpg" },
+          { name: "Sazerac", sku: "ETPXL109", image: "etpxl109.jpg" },
+          { name: "Old Fashioned", sku: "ETPXL110", image: "etpxl110.jpg" },
+          { name: "Amaretto", sku: "ETPXL111", image: "etpxl111.jpg" },
+          { name: "Boulevardier", sku: "ETPXL112", image: "etpxl112.jpg" }
+      ],
+    },
+    {
+      slug: "proof-10mm",
+      title: "Proof 10mm",
+      line: "laminate",
+      category: "laminate",
+      description: "The shorter Proof plank - 9 by 48 inches, 10mm core, AC4.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Core", value: "High-density wood-based" },
+        { label: "Thickness", value: "10 mm (underlayment required)" },
+        { label: "Plank size", value: "48\" x 9\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Finish", value: "Matte aluminium-oxide wear layer" },
+        { label: "Certification", value: "FloorScore" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "5 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Chesapeake", sku: "ETPF31", image: "etpf31.jpg" },
+          { name: "Kohler", sku: "ETPF35", image: "etpf35.jpg" },
+          { name: "Camden", sku: "ETPF32", image: "etpf32.jpg" },
+          { name: "Siena", sku: "ETPF40", image: "etpf40.jpg" },
+          { name: "Savannah", sku: "ETPF30", image: "etpf30.jpg" },
+          { name: "Beaufort", sku: "ETPF37", image: "etpf37.jpg" },
+          { name: "Luna", sku: "ETPF43", image: "etpf43.jpg" },
+          { name: "Hudson", sku: "ETPF36", image: "etpf36.jpg" },
+          { name: "Nova", sku: "ETPF41", image: "etpf41.jpg" },
+          { name: "Calistoga", sku: "ETPF33", image: "etpf33.jpg" },
+          { name: "Stowe", sku: "ETPF34", image: "etpf34.jpg" },
+          { name: "Ariya", sku: "ETPF42", image: "etpf42.jpg" }
+      ],
+    },
+    {
+      slug: "voila-5g",
+      title: "Voila 5G",
+      line: "laminate",
+      category: "laminate",
+      description: "Made in France, and the only collection here on a Valinge 5G locking joint. AC6 - the highest residential abrasion class - with four-sided painted bevels and an ultra-matte low sheen.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Made in", value: "France" },
+        { label: "Core", value: "Solid 10 mm high-density wood-based" },
+        { label: "Thickness", value: "10 mm (underlayment required)" },
+        { label: "Plank size", value: "50.62\" x 8.43\"" },
+        { label: "AC rating", value: "AC6" },
+        { label: "Edge", value: "Four-sided painted bevel" },
+        { label: "Finish", value: "Ultra-matte low sheen" },
+        { label: "Locking system", value: "Valinge 5G" },
+        { label: "Sq ft per carton", value: "20.77" },
+        { label: "Certification", value: "CARB2 compliant" },
+        { label: "Residential warranty", value: "35-year limited" },
+        { label: "Commercial warranty", value: "10-year limited" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Carmel Oak", sku: "ETFR301", image: "etfr301.jpg" },
+          { name: "Castanea", sku: "ETFR308", image: "etfr308.jpg" },
+          { name: "Ivory Oak", sku: "ETFR306", image: "etfr306.jpg" },
+          { name: "Lady Oak", sku: "ETFR304", image: "etfr304.jpg" },
+          { name: "Molly", sku: "ETFR311", image: "etfr311.jpg" },
+          { name: "Montana Hickory", sku: "ETFR309", image: "etfr309.jpg" },
+          { name: "Ontario", sku: "ETFR303", image: "etfr303.jpg" },
+          { name: "Sirocco", sku: "ETFR302", image: "etfr302.jpg" },
+          { name: "Spenser Oak", sku: "ETFR307", image: "etfr307.jpg" },
+          { name: "Western Oak", sku: "ETFR305", image: "etfr305.jpg" },
+          { name: "White Bastide", sku: "ETFR312", image: "etfr312.jpg" },
+          { name: "Yellowstone Hickory", sku: "ETFR310", image: "etfr310.jpg" }
+      ],
+    },
+    {
+      slug: "santiago-xl",
+      title: "Santiago XL",
+      line: "laminate",
+      category: "laminate",
+      description: "Made in Spain, AC6, PVC-free and PEFC certified, on a 9-1/2 by 70 inch plank. Carries a 15-year light commercial warranty - three times the Proof collections.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Made in", value: "Spain" },
+        { label: "Core", value: "High-density wood-based, PVC-free" },
+        { label: "Thickness", value: "10 mm (underlayment required)" },
+        { label: "Plank size", value: "70\" (1780 mm) x 9-1/2\" (241 mm)" },
+        { label: "AC rating", value: "AC6" },
+        { label: "Finish", value: "Ultra low gloss, aluminium-oxide wear layer" },
+        { label: "Certification", value: "PVC-free; PEFC certified" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "15 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Ines", sku: "SA23109", image: "sa23109.jpg" },
+          { name: "Maya", sku: "SA23115", image: "sa23115.jpg" },
+          { name: "Blanca", sku: "SA23102", image: "sa23102.jpg" },
+          { name: "Ciela", sku: "SA23104", image: "sa23104.jpg" },
+          { name: "Solana", sku: "SA23103", image: "sa23103.jpg" },
+          { name: "Mariposa", sku: "SA23111", image: "sa23111.jpg" },
+          { name: "Arlo", sku: "SA23112", image: "sa23112.jpg" },
+          { name: "Alba", sku: "SA23105", image: "sa23105.jpg" }
+      ],
+    },
+    {
+      slug: "sequoia-xl",
+      title: "Sequoia XL",
+      line: "laminate",
+      category: "laminate",
+      description: "Santiago's sibling, also Spanish and AC6, but embossed in register so the surface texture follows the printed grain.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Made in", value: "Spain" },
+        { label: "Core", value: "High-density wood-based, PVC-free" },
+        { label: "Thickness", value: "10 mm (underlayment required)" },
+        { label: "Plank size", value: "70\" (1780 mm) x 9-1/2\" (241 mm)" },
+        { label: "AC rating", value: "AC6" },
+        { label: "Surface", value: "Synchronised embossed in register (EIR)" },
+        { label: "Finish", value: "Ultra low gloss, aluminium-oxide wear layer" },
+        { label: "Certification", value: "PVC-free; PEFC certified" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "15 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Alta Sierra", sku: "SE72017", image: "se72017.jpg" },
+          { name: "Cliff Creek", sku: "SE72010", image: "se72010.jpg" },
+          { name: "Eagle Scout", sku: "SE72014", image: "se72014.jpg" },
+          { name: "Empire", sku: "SE72013", image: "se72013.jpg" },
+          { name: "Florence Peak", sku: "SE72019", image: "se72019.jpg" },
+          { name: "Mineral Peak", sku: "SE72012", image: "se72012.jpg" },
+          { name: "Spring Lake", sku: "SE72018", image: "se72018.jpg" },
+          { name: "Timber Gap", sku: "SE72011", image: "se72011.jpg" }
+      ],
+    },
+    {
+      slug: "hyperion-xxl",
+      title: "Hyperion XXL",
+      line: "laminate",
+      category: "laminate",
+      description: "Laid in random lengths - 89, 60 and 30 inch planks in the same box - on a 12mm core, for a floor that reads less repetitive.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Core", value: "High-density wood-based" },
+        { label: "Thickness", value: "12 mm (underlayment required)" },
+        { label: "Plank width", value: "9-1/4\"" },
+        { label: "Plank length", value: "Random: 89\", 60\", 30\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Finish", value: "Matte aluminium-oxide wear layer" },
+        { label: "Certification", value: "FloorScore" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "5 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Arthur", sku: "ETXXL08", image: "etxxl08.jpg" },
+          { name: "Euclid", sku: "ETXXL06", image: "etxxl06.jpg" },
+          { name: "Boole", sku: "ETXXL05", image: "etxxl05.jpg" },
+          { name: "Stagg", sku: "ETXXL04", image: "etxxl04.jpg" },
+          { name: "Sherman", sku: "ETXXL01", image: "etxxl01.jpg" },
+          { name: "Pershing", sku: "ETXXL03", image: "etxxl03.jpg" },
+          { name: "Monroe", sku: "ETXXL02", image: "etxxl02.jpg" },
+          { name: "Nelder", sku: "ETXXL07", image: "etxxl07.jpg" }
+      ],
+    },
+    {
+      slug: "aquafi",
+      title: "AquaFi",
+      line: "laminate",
+      category: "laminate",
+      description: "Made in the USA with a 2mm acoustical pad already attached, so nothing goes down underneath. PVC-free, no added formaldehyde, GreenGuard Gold certified.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Made in", value: "USA" },
+        { label: "Core", value: "High-density wood-based, PVC-free" },
+        { label: "Thickness", value: "10 mm or 12 mm, incl. 2 mm acoustical pad attached" },
+        { label: "Plank size", value: "48\" x 8.03\"" },
+        { label: "AC rating", value: "AC4" },
+        { label: "Finish", value: "Matte aluminium-oxide wear layer" },
+        { label: "Certification", value: "GreenGuard Gold" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "5 years" },
+        { label: "Installation", value: "Floating; above, on or below grade" }
+      ],
+      colours: [
+          { name: "Greenbrier", sku: "ETUSLI-22004", image: "etusli-22004.jpg" },
+          { name: "Broadmoor", sku: "ETUSLI-22010", image: "etusli-22010.jpg" },
+          { name: "Merion", sku: "ETUSLI-22011", image: "etusli-22011.jpg" },
+          { name: "Cabot", sku: "ETUSLI-22012", image: "etusli-22012.jpg" },
+          { name: "Sagamore", sku: "ETUSLI-22013", image: "etusli-22013.jpg" },
+          { name: "Oakmont", sku: "ETUSLI-22080", image: "etusli-22080.jpg" },
+          { name: "Streamsong", sku: "ETUSLI-22001", image: "etusli-22001.jpg" },
+          { name: "Bandon", sku: "ETUSLI-22002", image: "etusli-22002.jpg" },
+          { name: "Pinehurst", sku: "ETUSLI-22003", image: "etusli-22003.jpg" },
+          { name: "Somerset", sku: "ETUSLI-22020", image: "etusli-22020.jpg" },
+          { name: "Kingsley", sku: "ETUSLI-22021", image: "etusli-22021.jpg" }
+      ],
+    },
+    {
+      slug: "ecodense",
+      title: "EcoDense",
+      line: "laminate",
+      category: "laminate",
+      description: "Made in the USA from over 90% sustainable or renewable material, with a 2mm acoustical pad attached. The most fully specified collection here - Eternity publishes carton coverage, pieces per carton and edge profile.",
+      specs: [
+        { label: "Type", value: "Waterproof performance laminate" },
+        { label: "Made in", value: "USA" },
+        { label: "Core", value: "Wood core composite, PVC-free" },
+        { label: "Thickness", value: "9 mm, incl. 2 mm acoustical pad attached" },
+        { label: "Plank size", value: "50.79\" x 9.45\"" },
+        { label: "Edge", value: "Ultra micro painted bevel" },
+        { label: "Finish", value: "Ultra-matte, aluminium-oxide wear layer" },
+        { label: "Sq ft per carton", value: "23.33 (7 planks)" },
+        { label: "Eco content", value: "Over 90% sustainable or renewable" },
+        { label: "Certification", value: "GreenGuard Gold; CARB Phase 2 & TSCA Title VI" }
+      ],
+      colours: [
+          { name: "Limestone", sku: "ECO-31001", image: "eco-31001.jpg" },
+          { name: "Knox", sku: "ECO-31002", image: "eco-31002.jpg" },
+          { name: "Corsica", sku: "ECO-31003", image: "eco-31003.jpg" },
+          { name: "Silgo", sku: "ECO-31004", image: "eco-31004.jpg" },
+          { name: "Toby", sku: "ECO-31005", image: "eco-31005.jpg" },
+          { name: "Fisher", sku: "ECO-31006", image: "eco-31006.jpg" },
+          { name: "Seneca", sku: "ECO-31007", image: "eco-31007.jpg" },
+          { name: "Millstone", sku: "ECO-31008", image: "eco-31008.jpg" }
+      ],
+    }
+    ],
+  },
 ];
 
 export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug);
