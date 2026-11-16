@@ -190,6 +190,44 @@ SKUs, copy and photography are Lions Floor's own, reproduced on the basis that
 Boyles is a stockist. That is now three manufacturers' imagery on the site —
 worth settling the dealer-permission question in one go before the real domain.
 
+## 🌊 Pacific Direct Industries — SPC vinyl
+
+PDI SPC vinyl is now on the site alongside their laminate: **3 collections,
+16 colours**, under Luxury Vinyl.
+
+| Collection | Colours | Board |
+| --- | --- | --- |
+| Viva Las Vegas | 7 | 8 mm, 5 ft x 9" |
+| Monaco Royale | 6 | 8 mm, 5 ft x 9" |
+| Exotic Delights | 3 | 6.5 mm, 4 ft x 7" |
+
+Viva Las Vegas and Monaco Royale are the same board; Exotic Delights is
+narrower and thinner. All three are 20 mil, Unilin click, floating, on, above
+or below grade.
+
+**Four things wrong on PDI's own pages, and what this site does with each:**
+
+1. **All six Monaco Royale colours carry the same item number, ESPC808.** Six
+   colours cannot share one code. **No product code is shown for that
+   collection** rather than printing a number six times that would send the
+   wrong board. Worth asking PDI for the real codes.
+2. **The Tropicana page is typed carelessly.** Where its six siblings say
+   8 mm / 5 ft / 20 MIL / Micro Bevel, Tropicana says `8mm`, `60"`, **`20mm`**
+   and `Micro Bevels`. 60" is 5 ft and 20mm is plainly a slip for 20 mil — a
+   20 mm wear layer does not exist. Tropicana is shown on the collection's
+   figures; the typos are not reproduced.
+3. **They misspell their own field label as "Pank Length"** on every SPC
+   product page. Shown here as plank length.
+4. **Monaco says "On, Above, Below Grace".** Shown as grade.
+
+**The finish warranty genuinely varies in Viva Las Vegas** — five colours say
+30 years, Bellagio Beige and Tropicana say limited lifetime — so it sits
+against each colour rather than on the collection. That is a real difference,
+not a typo.
+
+**Exotic Delights publishes no residential warranty and no box coverage**,
+where the other two publish both. Left off rather than carried across.
+
 ## 🌊 Pacific Direct Industries catalogue
 
 PDI's laminate range is on the site: **3 collections, 18 colours**, with the
@@ -458,6 +496,72 @@ sells through dealers.
 
 **Rights:** collection names, colour names, SKUs and swatch photography are
 Eternity's own, reproduced as a stockist.
+
+## 🧱 COREtec catalogue
+
+The biggest catalogue on the site: **8 collections, 249 colours**, under Luxury
+Vinyl. COREtec is also one of the few brands marked **In store**, so it is worth
+being the deepest.
+
+| Line | Collection | Colours | Core |
+| --- | --- | --- | --- |
+| Originals (WPC) | COREtec Originals Premium | 65 | waterproof foamed |
+| Originals (WPC) | COREtec Originals Classics | 40 | waterproof foamed |
+| Originals (WPC) | COREtec Originals Enhanced | 36 | waterproof foamed |
+| Originals (WPC) | COREtec Originals | 25 | waterproof foamed |
+| Pro (SPC) | COREtec Pro Premium | 20 | solid polymer |
+| Pro (SPC) | COREtec Pro Enhanced | 17 | solid polymer |
+| Pro (SPC) | COREtec Pro Classics | 15 | solid polymer |
+| Tile | COREtec Tile | 31 | both |
+
+The **Originals / Pro** split is the one that matters in the showroom: Originals
+is a foamed WPC core, Pro is a denser solid polymer core. COREtec Tile is the
+stone and concrete visual rather than wood, on 12x24 and 18x36 tiles.
+
+Every board in all eight collections has the **underlayment already attached**
+(cork on almost all of it, Soft Step on a few), is waterproof, and goes above,
+on or below grade. That is the same on all 249, so it sits at collection level.
+
+**Where it came from.** Their store sitemap gives the full product list, and
+each product page is server-rendered with a complete, labelled spec block, so
+all 249 were read directly rather than through the filtered listing page, which
+is built in the browser and paginates.
+
+**Three things worth knowing about the source:**
+
+1. **A cleaning product was in the product sitemap.** `encore-cleaner` sits
+   alongside the floors with no collection and no spec block. Dropped, the same
+   way Republic's mouldings and Oasis's stair tread were.
+2. **One colour has no photograph.** COREtec serves `/content/noimage` as the
+   image for **Portchester Oak (VV492_02003)** in Pro Enhanced. The colour is
+   still listed, because they do sell it — it just shows without a swatch.
+   Worth asking COREtec for the asset.
+3. **COREtec SHOUTS some of its values** — "PRESSED BEVEL", "DIRECT GLUE/FLOAT",
+   and "20 MIL" on some tile pages against "20 mil" everywhere else. Those are
+   set in sentence case here, and the slash is written out as "or". No value was
+   changed, only its capitalisation.
+
+**COREtec Originals Premium is the most varied collection in the whole site** —
+five different edge profiles, six plank sizes from 7"x48" to 8.74"x72.05", and
+thicknesses from 10.25 mm to 19 mm, all inside one collection. Those sit against
+each colour rather than on the collection, which is what the per-colour spec
+model was built for.
+
+**Country of origin is published as "Imported"** on every product, which is what
+COREtec says and not more.
+
+**Rights:** collection names, colour names, SKUs and swatch photography are
+COREtec's (Shaw Industries), reproduced as a stockist.
+
+### A bug this import exposed
+
+The category page linked a brand to its catalogue whenever the **name** matched,
+without checking the brand had collections **in that category**. Luxury Vinyl was
+therefore linking to seven laminate-only brands — Eternity, Tecsun, Lions Floor,
+Oasis, InStride, Country Wood and Pacific Direct — and **every one of those seven
+links was a 404 on the live site.** Brand pages are built per category, not
+globally. Fixed in `src/pages/products/[category].astro`: a brand now links only
+when it has a collection in the category being shown.
 
 ## ❌ Deliberately left out
 

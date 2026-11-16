@@ -654,6 +654,7 @@ export const brands: Brand[] = [
     imageDir: 'pdi',
     lines: [
       { key: "laminate", label: "Laminate", category: "laminate" },
+      { key: "spc", label: "SPC Vinyl", category: "luxury-vinyl" },
     ],
     collections: [
     {
@@ -787,6 +788,104 @@ export const brands: Brand[] = [
             { label: "Plank size", value: "12mm x 5\" x 30\"" },
             { label: "Sq ft per box", value: "16.32" }
           ] }
+      ],
+    }
+,
+    {
+      slug: "viva-las-vegas",
+      title: "Viva Las Vegas",
+      line: "spc",
+      category: "luxury-vinyl",
+      description: "Seven colours named after the Strip - Bellagio Beige, Tropicana, High Roller, Royal Flush. An 8mm rigid core on a 5ft by 9in plank with a 20 mil wear layer. The finish warranty is the one thing that changes between colours.",
+      specs: [
+        { label: "Thickness", value: "8 mm" },
+        { label: "Plank size", value: "5 ft x 9\"" },
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Sq ft per box", value: "18.84" },
+        { label: "Click system", value: "Unilin" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "8 years" },
+        { label: "Installation", value: "Floating; on, above or below grade" }
+      ],
+      colours: [
+          { name: "All In", sku: "ESPC197", image: "spc-all-in-7554c.jpg",
+          specs: [
+            { label: "Finish warranty", value: "30 years" }
+          ] },
+          { name: "Bellagio Beige", sku: "ESPC195", image: "spc-bellagio-beige-a7343.jpg",
+          specs: [
+            { label: "Finish warranty", value: "Limited lifetime" }
+          ] },
+          { name: "Feeling Lucky", sku: "ESPC191", image: "spc-feeling-lucky-c95ef.jpg",
+          specs: [
+            { label: "Finish warranty", value: "30 years" }
+          ] },
+          { name: "High Roller", sku: "ESPC188", image: "spc-high-roller-fe200.jpg",
+          specs: [
+            { label: "Finish warranty", value: "30 years" }
+          ] },
+          { name: "Royal Flush", sku: "ESPC198", image: "spc-royal-flush-ac322.jpg",
+          specs: [
+            { label: "Finish warranty", value: "30 years" }
+          ] },
+          { name: "Tropicana", sku: "ESPC199", image: "spc-tropicana-07671.jpg",
+          specs: [
+            { label: "Finish warranty", value: "Limited lifetime" }
+          ] },
+          { name: "Venetian Vibes", sku: "ESPC196", image: "spc-venetian-vibes-953cf.jpg",
+          specs: [
+            { label: "Finish warranty", value: "30 years" }
+          ] }
+      ],
+    },
+    {
+      slug: "monaco-royale",
+      title: "Monaco Royale",
+      line: "spc",
+      category: "luxury-vinyl",
+      description: "Six colours on the same 8mm, 5ft by 9in board as Viva Las Vegas, with a limited lifetime finish warranty across the whole collection.",
+      specs: [
+        { label: "Thickness", value: "8 mm" },
+        { label: "Plank size", value: "5 ft x 9\"" },
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Sq ft per box", value: "18.84" },
+        { label: "Click system", value: "Unilin" },
+        { label: "Finish warranty", value: "Limited lifetime" },
+        { label: "Residential warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "8 years" },
+        { label: "Installation", value: "Floating; on, above or below grade" }
+      ],
+      colours: [
+          { name: "Aurelia", sku: "", image: "spc-aurelia.jpg" },
+          { name: "Chateau Crest", sku: "", image: "spc-chateau-crest.jpg" },
+          { name: "Echelon", sku: "", image: "spc-echelon.jpg" },
+          { name: "Elysian Heights", sku: "", image: "spc-elysian-heights.jpg" },
+          { name: "Grand Prix", sku: "", image: "spc-grand-prix.jpg" },
+          { name: "Monte Carlo", sku: "", image: "spc-monte-carlo.jpg" }
+      ],
+    },
+    {
+      slug: "exotic-delights",
+      title: "Exotic Delights",
+      line: "spc",
+      category: "luxury-vinyl",
+      description: "Three colours copying exotic species - Santos mahogany, Hawaiian koa and walnut - on a narrower, thinner board: 6.5mm on a 4ft by 7in plank with painted bevel edges.",
+      specs: [
+        { label: "Thickness", value: "6.5 mm" },
+        { label: "Plank size", value: "4 ft x 7\"" },
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Edge", value: "Painted bevel" },
+        { label: "Click system", value: "Unilin" },
+        { label: "Finish warranty", value: "Limited lifetime" },
+        { label: "Commercial warranty", value: "8 years" },
+        { label: "Installation", value: "Floating; on, above or below grade" }
+      ],
+      colours: [
+          { name: "Exotic Walnut", sku: "ESPC154", image: "spc-exotic-walnut.jpg" },
+          { name: "Hawaiian Koa", sku: "ESPC151", image: "spc-hawaiian-koa.jpg" },
+          { name: "Santos Mahogany", sku: "ESPC152", image: "spc-santos-mahogany.jpg" }
       ],
     }
     ],
@@ -1724,6 +1823,2126 @@ export const brands: Brand[] = [
           { name: "Fisher", sku: "ECO-31006", image: "eco-31006.jpg" },
           { name: "Seneca", sku: "ECO-31007", image: "eco-31007.jpg" },
           { name: "Millstone", sku: "ECO-31008", image: "eco-31008.jpg" }
+      ],
+    }
+    ],
+  },
+  {
+    slug: 'coretec',
+    name: 'COREtec',
+    site: 'https://coretecfloors.com',
+    blurb:
+      'The brand that invented rigid-core vinyl, and one of the lines on the showroom floor. Every board comes with the underlayment already attached - cork on almost all of it - and every one is waterproof and fits above, on or below grade.',
+    imageDir: 'coretec',
+    lines: [
+      { key: "originals", label: "COREtec Originals (WPC)", category: "luxury-vinyl" },
+      { key: "pro", label: "COREtec Pro (SPC)", category: "luxury-vinyl" },
+      { key: "tile", label: "COREtec Tile", category: "luxury-vinyl" }
+    ],
+    collections: [
+    {
+      slug: "originals",
+      title: "COREtec Originals",
+      line: "originals",
+      category: "luxury-vinyl",
+      description: "The original WPC range: a waterproof foamed core with cork already attached, pressed bevel, in 12mm and 8mm.",
+      specs: [
+        { label: "Core", value: "Waterproof Foamed Core" },
+        { label: "Construction", value: "Coretec Residential WPC" },
+        { label: "Edge", value: "Pressed bevel" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Autumn Oak", sku: "CR504_02116", image: "cr504-02116.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Bourbon Maple", sku: "CR506_03052", image: "cr506-03052.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Butterscotch Oak", sku: "CR504_04069", image: "cr504-04069.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Canyon Oak", sku: "CR507_02117", image: "cr507-02117.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "21.27" }
+          ] },
+          { name: "Cinnamon Bark Oak", sku: "CR504_03047", image: "cr504-03047.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Coastal Dune Maple", sku: "CR506_05114", image: "cr506-05114.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Crimson Flame Oak", sku: "CR504_03049", image: "cr504-03049.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Deep Saddle Walnut", sku: "CR507_03051", image: "cr507-03051.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "21.27" }
+          ] },
+          { name: "Espresso Mist Maple", sku: "CR506_04071", image: "cr506-04071.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Harvest Haze Oak", sku: "CR507_05112", image: "cr507-05112.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "21.27" }
+          ] },
+          { name: "Mocha Field Oak", sku: "CR504_02115", image: "cr504-02115.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Obsidian Oak", sku: "CR504_03050", image: "cr504-03050.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Pearlwood Walnut", sku: "CR507_05111", image: "cr507-05111.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "21.27" }
+          ] },
+          { name: "Sandstone Maple", sku: "CR506_05113", image: "cr506-05113.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Silken Timber Oak", sku: "CR504_05110", image: "cr504-05110.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Smoky Linen Oak", sku: "CR504_07048", image: "cr504-07048.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Soft Taupe Oak", sku: "CR504_04068", image: "cr504-04068.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Sorrel Oak", sku: "CR502_05082", image: "cr502-05082.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "23.49" }
+          ] },
+          { name: "Sunlit Pine", sku: "CR502_05081", image: "cr502-05081.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "23.49" }
+          ] },
+          { name: "Truffle Brown Oak", sku: "CR504_03048", image: "cr504-03048.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x lengths of 30\", 42\" and 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "17.8" }
+          ] },
+          { name: "Vanilla Grove Maple", sku: "CR506_08020", image: "cr506-08020.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Vintage Oak", sku: "CR502_04059", image: "cr502-04059.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "23.49" }
+          ] },
+          { name: "Washed Pine", sku: "CR502_08015", image: "cr502-08015.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "23.49" }
+          ] },
+          { name: "Weathered Oak", sku: "CR502_02076", image: "cr502-02076.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "23.49" }
+          ] },
+          { name: "Whiskey Oak", sku: "CR507_04070", image: "cr507-04070.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Sq ft per carton", value: "21.27" }
+          ] }
+      ],
+    },
+    {
+      slug: "originals-classics",
+      title: "COREtec Originals Classics",
+      line: "originals",
+      category: "luxury-vinyl",
+      description: "The entry point into COREtec - a micro-bevelled plank from 5 to 9 inches wide, cork attached, 6.5 to 8.1mm.",
+      specs: [
+        { label: "Core", value: "Waterproof Foamed Core" },
+        { label: "Construction", value: "Coretec Residential WPC" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Alabaster Oak", sku: "VV024_00706", image: "vv024-00706.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Antique Oak", sku: "VV023_05057", image: "vv023-05057.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Ashton Woods Oak", sku: "VV023_00570", image: "vv023-00570.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Baywood Oak", sku: "VV023_00571", image: "vv023-00571.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Belford Oak", sku: "VV023_03034", image: "vv023-03034.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Blackstone Oak", sku: "VV024_00707", image: "vv024-00707.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Brixton Oak", sku: "VV024_05076", image: "vv024-05076.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Brockport Oak", sku: "VV023_00513", image: "vv023-00513.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Carolina Pine", sku: "VV023_00501", image: "vv023-00501.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Dakota Walnut", sku: "VV023_00507", image: "vv023-00507.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Dawson Maple", sku: "VV023_05059", image: "vv023-05059.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Deep Smoked Oak", sku: "VV023_00202", image: "vv023-00202.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Durban Pear", sku: "VV023_00511", image: "vv023-00511.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Eastwell Oak", sku: "VV024_07034", image: "vv024-07034.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Fidalgo Oak", sku: "VV024_00715", image: "vv024-00715.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Foxbury Oak", sku: "VV024_08013", image: "vv024-08013.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Gold Coast Acacia", sku: "VV023_00201", image: "vv023-00201.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Harbor Oak", sku: "VV034_00611", image: "vv034-00611.jpg",
+          specs: [
+            { label: "Thickness", value: "8.1 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Hemphill Oak", sku: "VV845_05045", image: "vv845-05045.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "28.83" }
+          ] },
+          { name: "Highlands Oak", sku: "VV034_00615", image: "vv034-00615.jpg",
+          specs: [
+            { label: "Thickness", value: "8.1 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Ivory Coast Oak", sku: "VV024_00705", image: "vv024-00705.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Johnson Hickory", sku: "VV023_05058", image: "vv023-05058.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Kingswood Oak", sku: "VV024_00210", image: "vv024-00210.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Marsh Oak", sku: "VV024_00714", image: "vv024-00714.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Midway Oak", sku: "VV024_00716", image: "vv024-00716.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Montrose Oak", sku: "VV034_00609", image: "vv034-00609.jpg",
+          specs: [
+            { label: "Thickness", value: "8.1 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Mulford Oak", sku: "VV024_03036", image: "vv024-03036.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Nantucket Oak", sku: "VV024_00211", image: "vv024-00211.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Northwoods Oak", sku: "VV023_00205", image: "vv023-00205.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Norwegian Maple", sku: "VV023_00505", image: "vv023-00505.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Plainfield Oak", sku: "VV845_05046", image: "vv845-05046.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "28.83" }
+          ] },
+          { name: "Red River Hickory", sku: "VV023_00508", image: "vv023-00508.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Rocky Mountain Oak", sku: "VV023_00207", image: "vv023-00207.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Rogers Hickory", sku: "VV023_02044", image: "vv023-02044.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Stockton Oak", sku: "VV024_05060", image: "vv024-05060.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "38.03" }
+          ] },
+          { name: "Venture Chestnut", sku: "VV585_50012", image: "vv585-50012.jpg",
+          specs: [
+            { label: "Thickness", value: "6.5 mm" },
+            { label: "Plank size", value: "6\" x 48\"" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Sq ft per carton", value: "31.51" }
+          ] },
+          { name: "Wellstead Oak", sku: "VV845_03031", image: "vv845-03031.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "28.83" }
+          ] },
+          { name: "Wheldon Oak", sku: "VV023_00509", image: "vv023-00509.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "5\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Whittier Oak", sku: "VV034_00604", image: "vv034-00604.jpg",
+          specs: [
+            { label: "Thickness", value: "8.1 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Woodbury Maple", sku: "VV585_05043", image: "vv585-05043.jpg",
+          specs: [
+            { label: "Thickness", value: "6.5 mm" },
+            { label: "Plank size", value: "6\" x 48\"" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Sq ft per carton", value: "31.51" }
+          ] }
+      ],
+    },
+    {
+      slug: "originals-enhanced",
+      title: "COREtec Originals Enhanced",
+      line: "originals",
+      category: "luxury-vinyl",
+      description: "A deeper painted bevel than Classics and a thicker wear layer, in 8mm and 12mm.",
+      specs: [
+        { label: "Core", value: "Waterproof Foamed Core" },
+        { label: "Construction", value: "Coretec Residential WPC" },
+        { label: "Edge", value: "Enhanced painted bevel" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Aden Oak", sku: "VV012_00765", image: "vv012-00765.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Antique Pearl Oak", sku: "CR501_05088", image: "cr501-05088.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Appalachian Pine", sku: "VV035_00913", image: "vv035-00913.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Arvon Oak", sku: "VV035_00922", image: "vv035-00922.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Aurora Oak", sku: "VV012_00771", image: "vv012-00771.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Bay Oak", sku: "VV012_04036", image: "vv012-04036.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Calypso Oak", sku: "VV012_00761", image: "vv012-00761.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Champagne Mist Oak", sku: "CR501_05085", image: "cr501-05085.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Farington Oak", sku: "VV855_05067", image: "vv855-05067.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Ferndown Oak", sku: "VV855_05066", image: "vv855-05066.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Golden Veil Oak", sku: "CR501_05089", image: "cr501-05089.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Hartley Pecan", sku: "VV855_05063", image: "vv855-05063.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Hayes Oak", sku: "VV035_00912", image: "vv035-00912.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Honey Bronze Oak", sku: "CR501_02087", image: "cr501-02087.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Ivory Lace Pecan", sku: "CR501_05084", image: "cr501-05084.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Jerome Oak", sku: "VV012_05033", image: "vv012-05033.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Kingston Oak", sku: "VV855_05065", image: "vv855-05065.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Linford Oak", sku: "VV855_05064", image: "vv855-05064.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Manila Oak", sku: "VV012_00760", image: "vv012-00760.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Marianas Oak", sku: "VV012_00757", image: "vv012-00757.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Miles Oak", sku: "VV012_08006", image: "vv012-08006.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Mornington Oak", sku: "VV012_00762", image: "vv012-00762.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Muted Ember Oak", sku: "CR501_07043", image: "cr501-07043.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Nares Oak", sku: "VV012_00756", image: "vv012-00756.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Pasadena Oak", sku: "VV012_00772", image: "vv012-00772.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "23.64" }
+          ] },
+          { name: "Penhurst Oak", sku: "VV855_05062", image: "vv855-05062.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Saffron Pecan", sku: "CR501_02079", image: "cr501-02079.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Soft Cashmere Oak", sku: "CR501_05086", image: "cr501-05086.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Southmere Oak", sku: "VV855_07036", image: "vv855-07036.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Tolima Pine", sku: "VV035_00921", image: "vv035-00921.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Umber Pecan", sku: "CR501_03039", image: "cr501-03039.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Venado Oak", sku: "VV035_00916", image: "vv035-00916.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Waddington Oak", sku: "VV035_00915", image: "vv035-00915.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Williamson Oak", sku: "VV035_00914", image: "vv035-00914.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Wilson Pecan", sku: "VV855_04056", image: "vv855-04056.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Sq ft per carton", value: "20.78" }
+          ] },
+          { name: "Worn Leather Pecan", sku: "CR501_04061", image: "cr501-04061.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] }
+      ],
+    },
+    {
+      slug: "originals-premium",
+      title: "COREtec Originals Premium",
+      line: "originals",
+      category: "luxury-vinyl",
+      description: "The widest range here at 65 colours, and the most varied - five edge profiles, planks from 7x48 up to 8.74x72, and thicknesses from 10.25mm to 19mm. Some come on cork, some on Soft Step.",
+      specs: [
+        { label: "Core", value: "Waterproof Foamed Core" },
+        { label: "Construction", value: "Coretec Residential WPC" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Allegiant Walnut", sku: "VV735_05023", image: "vv735-05023.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] },
+          { name: "Aver Walnut", sku: "VV735_07018", image: "vv735-07018.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] },
+          { name: "Balanced Oak", sku: "VV880_08011", image: "vv880-08011.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "23.42" }
+          ] },
+          { name: "Blended Caraway", sku: "VV704_04017", image: "vv704-04017.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Blended Cocoon", sku: "VV704_08005", image: "vv704-08005.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Blended Praline", sku: "VV704_05021", image: "vv704-05021.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Blended Sienna", sku: "VV704_04018", image: "vv704-04018.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Blended Umber", sku: "VV704_03016", image: "vv704-03016.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Blonde Oak", sku: "VV810_05026", image: "vv810-05026.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Bosc Oak", sku: "VV735_06012", image: "vv735-06012.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] },
+          { name: "Bravado Pine", sku: "VV458_02705", image: "vv458-02705.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Cerith Oak", sku: "VV810_04027", image: "vv810-04027.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Chromatic Beech", sku: "VV820_07024", image: "vv820-07024.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float or glue" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Conch Ash", sku: "VV810_01024", image: "vv810-01024.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Coretta Oak", sku: "VV457_02908", image: "vv457-02908.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Cyril Oak", sku: "VV457_02911", image: "vv457-02911.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Delicate Oak", sku: "VV880_01031", image: "vv880-01031.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "23.42" }
+          ] },
+          { name: "Ezra Oak", sku: "VV457_02909", image: "vv457-02909.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Feather Walnut", sku: "VV820_07020", image: "vv820-07020.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Flaxen Ash", sku: "VV810_05025", image: "vv810-05025.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Genova Oak", sku: "VV457_05037", image: "vv457-05037.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Grande Aleta Oak", sku: "VV662_02033", image: "vv662-02033.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Ellidy Oak", sku: "VV662_04029", image: "vv662-04029.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Empire Oak", sku: "VV662_05016", image: "vv662-05016.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Golden Halo Oak", sku: "VV662_05101", image: "vv662-05101.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Goldin Oak", sku: "VV662_04011", image: "vv662-04011.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Honeyed Maple", sku: "VV662_05100", image: "vv662-05100.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Lotte Oak", sku: "VV662_05013", image: "vv662-05013.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Makkah Oak", sku: "VV662_05012", image: "vv662-05012.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Marina Oak", sku: "VV662_07012", image: "vv662-07012.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Petronas Oak", sku: "VV662_04013", image: "vv662-04013.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Soft Bourbon Maple", sku: "VV662_04065", image: "vv662-04065.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Toasted Mocha Oak", sku: "VV662_03044", image: "vv662-03044.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Vanilla Almond Maple", sku: "VV662_01037", image: "vv662-01037.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Vista Oak", sku: "VV662_08002", image: "vv662-08002.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grande Willis Oak", sku: "VV662_03003", image: "vv662-03003.jpg",
+          specs: [
+            { label: "Thickness", value: "15 mm" },
+            { label: "Plank size", value: "9\" x lengths of 28\", 55\" and 82\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "20.67" }
+          ] },
+          { name: "Grandure Oak", sku: "VV457_02901", image: "vv457-02901.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Hempstead Walnut", sku: "VV458_02708", image: "vv458-02708.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Irene Walnut", sku: "VV735_04026", image: "vv735-04026.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] },
+          { name: "Leisure Oak", sku: "VV457_02902", image: "vv457-02902.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Meditative Oak", sku: "VV880_03032", image: "vv880-03032.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "23.42" }
+          ] },
+          { name: "Midnight Oak", sku: "VV810_03019", image: "vv810-03019.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Mist Oak", sku: "VV810_04028", image: "vv810-04028.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Mustang Oak", sku: "CR500_03037", image: "cr500-03037.jpg",
+          specs: [
+            { label: "Thickness", value: "19 mm" },
+            { label: "Plank size", value: "8.74\" x 72.05\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "17.49" }
+          ] },
+          { name: "Noble Oak", sku: "VV458_02702", image: "vv458-02702.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Opulence Oak", sku: "VV457_02905", image: "vv457-02905.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.94" }
+          ] },
+          { name: "Parchment Oak", sku: "VV810_05027", image: "vv810-05027.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Penmore Walnut", sku: "VV458_02711", image: "vv458-02711.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Pride Oak", sku: "VV457_02907", image: "vv457-02907.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Pure Oak", sku: "VV880_05047", image: "vv880-05047.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "23.42" }
+          ] },
+          { name: "Ralston Walnut", sku: "VV458_02710", image: "vv458-02710.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Reserve Oak", sku: "VV458_02701", image: "vv458-02701.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Saddle Oak", sku: "CR500_04058", image: "cr500-04058.jpg",
+          specs: [
+            { label: "Thickness", value: "19 mm" },
+            { label: "Plank size", value: "8.74\" x 72.05\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "17.49" }
+          ] },
+          { name: "Sand Dollar Oak", sku: "VV810_05024", image: "vv810-05024.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Sea Salt Oak", sku: "VV810_05028", image: "vv810-05028.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Spirit Oak", sku: "VV458_02706", image: "vv458-02706.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Tawny Beech", sku: "VV820_07023", image: "vv820-07023.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float or glue" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Tranquil Oak", sku: "VV880_05048", image: "vv880-05048.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float" },
+            { label: "Sq ft per carton", value: "23.42" }
+          ] },
+          { name: "Treasure Pine", sku: "VV457_02906", image: "vv457-02906.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Tyro Walnut", sku: "VV735_03018", image: "vv735-03018.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] },
+          { name: "Valor Oak", sku: "VV458_02704", image: "vv458-02704.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "7\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Accent bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "21.39" }
+          ] },
+          { name: "Vintage Taupe Ash", sku: "VV810_03021", image: "vv810-03021.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.47" }
+          ] },
+          { name: "Virtue Oak", sku: "VV457_02904", image: "vv457-02904.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "26.95" }
+          ] },
+          { name: "Wheat Oak", sku: "VV820_01026", image: "vv820-01026.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Installation", value: "Float or glue" },
+            { label: "Sq ft per carton", value: "18.8" }
+          ] },
+          { name: "Zawn Oak", sku: "VV735_04021", image: "vv735-04021.jpg",
+          specs: [
+            { label: "Thickness", value: "7.5 mm" },
+            { label: "Plank size", value: "7\" x 60\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Edge", value: "Pressed bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Installation", value: "Direct glue or float" },
+            { label: "Sq ft per carton", value: "23.43" }
+          ] }
+      ],
+    },
+    {
+      slug: "pro-classics",
+      title: "COREtec Pro Classics",
+      line: "pro",
+      category: "luxury-vinyl",
+      description: "Solid polymer core rather than foamed, so a denser, thinner board. Every colour here is the same 7x48 plank at 5mm.",
+      specs: [
+        { label: "Thickness", value: "5 mm" },
+        { label: "Plank size", value: "7\" x 48\"" },
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Core", value: "Solid Polymer Core" },
+        { label: "Construction", value: "Coretec Residential SPC" },
+        { label: "Edge", value: "Micro bevel" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Sq ft per carton", value: "28.84" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Bakersfield Oak", sku: "VV017_07037", image: "vv017-07037.jpg" },
+          { name: "Belmont Hickory", sku: "VV017_01005", image: "vv017-01005.jpg" },
+          { name: "Biscayne Oak", sku: "VV017_01008", image: "vv017-01008.jpg" },
+          { name: "Cartwheel Oak", sku: "VV017_02061", image: "vv017-02061.jpg" },
+          { name: "Chesapeake Oak", sku: "VV017_01001", image: "vv017-01001.jpg" },
+          { name: "Copano Oak", sku: "VV017_01003", image: "vv017-01003.jpg" },
+          { name: "Duxbury Oak", sku: "VV017_01012", image: "vv017-01012.jpg" },
+          { name: "Elliptical Oak", sku: "VV017_02062", image: "vv017-02062.jpg" },
+          { name: "Flagstaff Oak", sku: "VV017_01023", image: "vv017-01023.jpg" },
+          { name: "Galveston Oak", sku: "VV017_01002", image: "vv017-01002.jpg" },
+          { name: "Laguna Oak", sku: "VV017_01016", image: "vv017-01016.jpg" },
+          { name: "Monterey Oak", sku: "VV017_01004", image: "vv017-01004.jpg" },
+          { name: "Quincy Oak", sku: "VV017_01018", image: "vv017-01018.jpg" },
+          { name: "Roswell Hickory", sku: "VV017_01019", image: "vv017-01019.jpg" },
+          { name: "Springfield Oak", sku: "VV017_01020", image: "vv017-01020.jpg" }
+      ],
+    },
+    {
+      slug: "pro-enhanced",
+      title: "COREtec Pro Enhanced",
+      line: "pro",
+      category: "luxury-vinyl",
+      description: "SPC with an enhanced painted bevel, 5 to 6.5mm.",
+      specs: [
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Core", value: "Solid Polymer Core" },
+        { label: "Construction", value: "Coretec Residential SPC" },
+        { label: "Edge", value: "Enhanced painted bevel" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Aldergrove Oak", sku: "VV492_02029", image: "vv492-02029.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Berlin Pine", sku: "VV491_02958", image: "vv491-02958.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Cairo Oak", sku: "VV491_02956", image: "vv491-02956.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Capetown Maple", sku: "VV491_02960", image: "vv491-02960.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Dublin Pine", sku: "VV491_02959", image: "vv491-02959.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Edinburgh Oak", sku: "VV492_02001", image: "vv492-02001.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Lucent Oak", sku: "VV492_02028", image: "vv492-02028.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Lyric Oak", sku: "VV492_02027", image: "vv492-02027.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Madrid Oak", sku: "VV491_02950", image: "vv491-02950.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Madrid Oak 6.5", sku: "CR503_02950", image: "cr503-02950.jpg",
+          specs: [
+            { label: "Thickness", value: "6.5 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Sq ft per carton", value: "27.48" }
+          ] },
+          { name: "Portchester Oak", sku: "VV492_02003", image: "",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Radley Oak", sku: "VV492_05069", image: "vv492-05069.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Rocca Oak", sku: "VV492_02002", image: "vv492-02002.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "San Marino Elm", sku: "VV491_04040", image: "vv491-04040.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Sharpwell Oak", sku: "VV492_08014", image: "vv492-08014.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] },
+          { name: "Suva Oak", sku: "VV491_02957", image: "vv491-02957.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 73\"" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Westlake Hickory", sku: "VV492_02045", image: "vv492-02045.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Sq ft per carton", value: "28.84" }
+          ] }
+      ],
+    },
+    {
+      slug: "pro-premium",
+      title: "COREtec Pro Premium",
+      line: "pro",
+      category: "luxury-vinyl",
+      description: "The top of the SPC range, in 5.2mm and 6mm.",
+      specs: [
+        { label: "Wear layer", value: "20 mil" },
+        { label: "Core", value: "Solid Polymer Core" },
+        { label: "Construction", value: "Coretec Residential SPC" },
+        { label: "Underlayment", value: "Attached Cork" },
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Bastion Elm", sku: "VV488_02095", image: "vv488-02095.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Bedford Oak", sku: "VV488_02098", image: "vv488-02098.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Berkshire Elm", sku: "VV488_02097", image: "vv488-02097.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Brookfield Maple", sku: "VV800_04039", image: "vv800-04039.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Cambridge Elm", sku: "VV488_02096", image: "vv488-02096.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Canterbury Elm", sku: "VV488_02093", image: "vv488-02093.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Cheshire Elm", sku: "VV488_02094", image: "vv488-02094.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Douglas Maple", sku: "VV800_05035", image: "vv800-05035.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Essex Maple", sku: "VV800_02035", image: "vv800-02035.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Fairhaven Oak", sku: "VV800_02036", image: "vv800-02036.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Hatfield Maple", sku: "VV800_05034", image: "vv800-05034.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Kent Oak", sku: "VV488_02100", image: "vv488-02100.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Lawrence Maple", sku: "VV800_07026", image: "vv800-07026.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Mercer Oak", sku: "VV800_08008", image: "vv800-08008.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Norfolk Maple", sku: "VV800_08007", image: "vv800-08007.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Ravenswood Oak", sku: "VV488_2091A", image: "vv488-2091a.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Southampton Oak", sku: "VV488_02099", image: "vv488-02099.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] },
+          { name: "Stonehaven Maple", sku: "VV800_03024", image: "vv800-03024.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Warwick Maple", sku: "VV800_03023", image: "vv800-03023.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "7\" x 48\"" },
+            { label: "Edge", value: "Enhanced integrated bevel" },
+            { label: "Sq ft per carton", value: "16.97" }
+          ] },
+          { name: "Wiltshire Oak", sku: "VV488_02101", image: "vv488-02101.jpg",
+          specs: [
+            { label: "Thickness", value: "5.2 mm" },
+            { label: "Plank size", value: "9\" x 72\"" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Sq ft per carton", value: "36.64" }
+          ] }
+      ],
+    },
+    {
+      slug: "tile",
+      title: "COREtec Tile",
+      line: "tile",
+      category: "luxury-vinyl",
+      description: "Stone and concrete looks rather than wood, on 12x24 and 18x36 tiles. Both core types appear here - some solid polymer, some foamed.",
+      specs: [
+        { label: "Finish", value: "UV Acrylic" },
+        { label: "Installation", value: "Direct glue or float" },
+        { label: "Installation grade", value: "Above, On, Below" },
+        { label: "Country of origin", value: "Imported" }
+      ],
+      colours: [
+          { name: "Amani Marble", sku: "VV870_12253", image: "vv870-12253.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Avesta Quartz", sku: "VV872_12254", image: "vv872-12254.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Bianco Marble", sku: "VV872_12269", image: "vv872-12269.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Bronzeite Marble", sku: "CRT01_06016", image: "crt01-06016.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "18.51" }
+          ] },
+          { name: "Citrine Travertine", sku: "CRT01_05106", image: "crt01-05106.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "18.51" }
+          ] },
+          { name: "Classic Travertine", sku: "VV870_12262", image: "vv870-12262.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Cosmic Noir Marble", sku: "CRT02_09017", image: "crt02-09017.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Dolomi Limestone", sku: "VV840_12274", image: "vv840-12274.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.53" }
+          ] },
+          { name: "Eclipse Slate", sku: "CRT02_09015", image: "crt02-09015.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Embra Slate", sku: "VV872_12270", image: "vv872-12270.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Eterna Marble", sku: "VV840_12275", image: "vv840-12275.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.53" }
+          ] },
+          { name: "Ferro Sandstone", sku: "VV870_12261", image: "vv870-12261.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Foussana Limestone", sku: "VV870_12252", image: "vv870-12252.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Graphite Travertine", sku: "CRT01_07047", image: "crt01-07047.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "18.51" }
+          ] },
+          { name: "Iona Stone", sku: "VV872_12266", image: "vv872-12266.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Ligera Sandstone", sku: "VV872_12256", image: "vv872-12256.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Mari Travertine", sku: "VV872_12268", image: "vv872-12268.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Mineral Gray Slate", sku: "CRT02_05117", image: "crt02-05117.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Morning Fog Terrazzo", sku: "CRT02_01039", image: "crt02-01039.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Nella Sandstone", sku: "VV872_12257", image: "vv872-12257.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Nightfall Slate", sku: "CRT02_09016", image: "crt02-09016.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Opal Travertine", sku: "CRT01_08017", image: "crt01-08017.jpg",
+          specs: [
+            { label: "Thickness", value: "12 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "30 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Lacquered bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "18.51" }
+          ] },
+          { name: "Perfecta Marble", sku: "VV872_12258", image: "vv872-12258.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Raw Terra Cotta", sku: "VV840_12271", image: "vv840-12271.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.53" }
+          ] },
+          { name: "Romano Cement", sku: "VV840_12272", image: "vv840-12272.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.53" }
+          ] },
+          { name: "Serena Limestone", sku: "VV870_12251", image: "vv870-12251.jpg",
+          specs: [
+            { label: "Thickness", value: "5 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Silvermist Concrete", sku: "CRT02_05116", image: "crt02-05116.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Soft Umber Concrete", sku: "CRT02_02119", image: "crt02-02119.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] },
+          { name: "Sonia Marble", sku: "VV872_12267", image: "vv872-12267.jpg",
+          specs: [
+            { label: "Thickness", value: "8 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "32.04" }
+          ] },
+          { name: "Vivara Terrazzo", sku: "VV840_12273", image: "vv840-12273.jpg",
+          specs: [
+            { label: "Thickness", value: "6 mm" },
+            { label: "Plank size", value: "18\" x 36\"" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Core", value: "Solid Polymer Core" },
+            { label: "Construction", value: "Coretec Residential SPC" },
+            { label: "Edge", value: "Micro bevel" },
+            { label: "Underlayment", value: "Attached Cork" },
+            { label: "Sq ft per carton", value: "28.53" }
+          ] },
+          { name: "Warm Biscotti Concrete", sku: "CRT02_02118", image: "crt02-02118.jpg",
+          specs: [
+            { label: "Thickness", value: "10.25 mm" },
+            { label: "Plank size", value: "12\" x 24\"" },
+            { label: "Wear layer", value: "22 mil" },
+            { label: "Core", value: "Waterproof Foamed Core" },
+            { label: "Construction", value: "Coretec Residential WPC" },
+            { label: "Edge", value: "Enhanced painted bevel" },
+            { label: "Underlayment", value: "Attached Soft Step" },
+            { label: "Sq ft per carton", value: "28.03" }
+          ] }
       ],
     }
     ],

@@ -17,9 +17,14 @@ const { category } = Astro.props;
 const others = categories.filter((c) => c.slug !== category.slug);
 const onFloor = category.brands.filter((b) => b.onFloor);
 
-/* A brand links through to its own catalogue only when we hold one. */
-const catalogued = (name: string) =>
-  brands.find((br) => br.name.toLowerCase() === name.toLowerCase());
+/* A brand links through to its own catalogue only when we hold one FOR THIS
+   CATEGORY. Matching on the name alone linked Luxury Vinyl to seven brands whose
+   catalogues are laminate-only, and every one of those links was a 404 — the
+   brand page is built per category, not globally. */
+const catalogued = (name: string) => {
+  const br = brands.find((b) => b.name.toLowerCase() === name.toLowerCase());
+  return br?.collections.some((c) => c.category === category.slug) ? br : undefined;
+};
 ---
 
 <BaseLayout

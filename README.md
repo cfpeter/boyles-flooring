@@ -150,13 +150,14 @@ than hot-linked, so nothing breaks when a manufacturer reorganises its site:
 | --- | --- | --- | --- | --- |
 | Republic Flooring | 4 | 34 | 180 | not published by the maker |
 | Lions Floor | 1 (laminate) | 2 | 23 | full, uniform per collection |
-| Pacific Direct Industries | 1 (laminate) | 3 | 18 | full, and varies per colour |
+| Pacific Direct Industries | 2 (laminate, luxury vinyl) | 6 | 34 | full, and varies per colour |
 | Oasis | 1 (laminate) | 1 | 13 | full, and varies per colour |
 | InStride Surfaces | 1 (laminate) | 1 | 10 | full, uniform across the collection |
 | Alana | 1 (laminate) | 1 | 18 | full; plank size and box coverage vary |
 | Country Wood Flooring | 1 (laminate) | 2 | 18 | thickness only; length varies |
 | Tecsun | 1 (laminate) | 9 | 39 | full, from per-colour pages; varies within 3 collections |
 | Eternity | 1 (laminate) | 9 | 91 | full, per collection |
+| COREtec | 3 (luxury vinyl) | 8 | 249 | full; varies by colour in 7 of 8 |
 
 Where a manufacturer publishes a specification it appears in the collection's
 "At a glance" panel; where it does not, the page says to call instead. A field
