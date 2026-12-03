@@ -4,11 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Deployed to GitHub Pages at https://cfpeter.github.io/boyles-flooring
-  // When you point the real domain here, change to:
-  //   site: 'https://www.boyles-flooring.com',  and DELETE the `base` line.
-  site: 'https://cfpeter.github.io',
-  base: '/boyles-flooring',
+  // Served from the real domain. GitHub Pages holds the custom domain
+  // www.boyles-flooring.com (see public/CNAME); the bare domain redirects to it.
+  // There is deliberately no `base` — the site lives at the root now.
+  site: 'https://www.boyles-flooring.com',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   build: { inlineStylesheets: 'auto' },

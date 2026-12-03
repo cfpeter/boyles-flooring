@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cfpeter.github.io/boyles-flooring/sitemap-index.xml
+Sitemap: https://www.boyles-flooring.com/sitemap-index.xml
