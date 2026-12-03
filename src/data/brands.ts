@@ -15,6 +15,12 @@
    public/brands/republic/ rather than hot-linked, so nothing breaks when the
    manufacturer reorganises its site.
 
+   Seven colours in The Rock and The Woodland Oak carry no SKU. Republic's
+   storefront does not publish an item number for them, and the import had
+   fallen back to the URL handle ("bear-oak"), which the site then displayed as
+   though it were an item number. Blanked 2026-12-03 rather than show a code
+   nobody can order against.
+
    Specifications are deliberately absent: the manufacturer's storefront does
    not publish per-colour dimensions, and guessing them would be worse than
    omitting them. Add a `specs` block per collection once confirmed.
@@ -383,7 +389,7 @@ export const brands: Brand[] = [
       colours: [
           { name: "Canyon Oak", sku: "REWO4102", image: "rewo4102.jpg" },
           { name: "Southern Oak", sku: "REWVE4103", image: "rewve4103.jpg" },
-          { name: "Bear Oak", sku: "bear-oak", image: "bear-oak.jpg" },
+          { name: "Bear Oak", sku: "", image: "bear-oak.jpg" },
           { name: "Valley Oak", sku: "REWO4101", image: "rewo4101.jpg" },
           { name: "Chestnut Oak", sku: "REWO4106", image: "rewo4106.jpg" },
           { name: "Arizona White Oak", sku: "REWO4105", image: "rewo4105.jpg" },
@@ -545,12 +551,12 @@ export const brands: Brand[] = [
       category: "luxury-vinyl",
       description: "The Republic The Rock collection will become the bedrock of your home. Extra-wide planks with v-groove finishing combine to create a seamless floor of timeless beauty in classic neutral tones. Designed to blend with other interior features, these elegant designs set the foundations for any modern or traditional furnishing style.\n\nThis Designer Pro flooring series is based on our strongest and most stable Pure SPC Max flooring range, with a thicker sound-proof underlay and textured vinyl overlay. It comes with a limited 50 year residential warranty and a 10 year warranty for commercial premises, for maximum peace of mind. Enjoy the classic elegance of Designer Pro wood-style flooring, reinforced with the latest manufacturing techniques.",
       colours: [
-          { name: "California Gold", sku: "california-gold", image: "california-gold.jpg" },
-          { name: "Coastal Sand", sku: "coastal-sand", image: "coastal-sand.jpg" },
-          { name: "Norway Oak", sku: "norway-oak", image: "norway-oak.jpg" },
-          { name: "Southern Magnolia", sku: "southern-magnolia", image: "southern-magnolia.jpg" },
-          { name: "Silver Elm", sku: "silver-elm", image: "silver-elm.jpg" },
-          { name: "River Cypress", sku: "river-cypress", image: "river-cypress.jpg" }
+          { name: "California Gold", sku: "", image: "california-gold.jpg" },
+          { name: "Coastal Sand", sku: "", image: "coastal-sand.jpg" },
+          { name: "Norway Oak", sku: "", image: "norway-oak.jpg" },
+          { name: "Southern Magnolia", sku: "", image: "southern-magnolia.jpg" },
+          { name: "Silver Elm", sku: "", image: "silver-elm.jpg" },
+          { name: "River Cypress", sku: "", image: "river-cypress.jpg" }
       ],
     },
     {

@@ -24,8 +24,8 @@ below is a bug — it is a list of claims only Boyles can confirm.
 | --- | --- | --- | --- |
 | ~~1~~ | ~~**Carpet** is a category you sell~~ | — | **RESOLVED.** The Instagram bio reads "Carpet & Flooring Store … expertise in Floors, Doors, Carpet …" and several posts show completed carpet installs. Confirmed. |
 | 2 | **Tile & Stone** is a category you sell | Home, Products, nav ticker | **Still unconfirmed, and now looks doubtful.** Inferred from one sample stand in a showroom photo. The Instagram bio lists Floors, Doors, Carpet, Shower Doors, Closet Doors and Door Hardware — no tile. Remove this category unless you do sell it. |
-| 3 | "**Take samples home**" | Home → How it works | Assumed to be standard practice. Remove if you don't lend samples. |
-| 4 | "**In-home measurement**" | Home → How it works | Old site says "measurement"; it does not say in-home. |
+| ~~3~~ | ~~"**Take samples home**"~~ | — | **MOOT.** The whole "How it works" section was removed from the home page on 2026-12-03. |
+| ~~4~~ | ~~"**In-home measurement**"~~ | — | **MOOT.** Removed with the "How it works" section on 2026-12-03. The word "measured" still appears in the footer, hero and doors copy — confirm you do measure. |
 | 5 | **Service-area towns** | Contact page | A plausible Santa Clarita Valley list — edit to match where you actually go. |
 | 6 | **Sunday: Closed** | Footer, Contact | Old site listed only Mon–Sat, so Sunday is an assumption. |
 | 7 | Category descriptions | Products page | Accurate general flooring copy, but not specific to your brands or stock. |
@@ -584,6 +584,13 @@ instruction. What changed:
 | `contact.astro` | dropdown option "**Installation only**" | option removed |
 | `reels.ts` | "A carpet **installation**, finished in Pine Mountain" | "Carpet, finished in Pine Mountain" |
 
+**Follow-up, same day:** the owner then had the entire **"How it works"**
+section removed from the home page (eyebrow "How it works", heading "From first
+look to final board.", steps Guided Selection / In-Home Measurement / Take
+Samples Home). The `services` export was deleted from `content.ts` with it, as
+nothing else referenced it. The home page now runs straight from the category
+grid into the "Visit us" section.
+
 **Two things were deliberately kept**, because neither claims Boyles installs:
 
 1. **Spec rows** — `Installation: "Floating; on, above or below grade"`,
@@ -599,6 +606,31 @@ instruction. What changed:
 installation, not measurement) — confirm measurement is genuinely offered. And
 the "How it works" steps now read Selection → Measurement → Take Samples Home;
 taking samples home would more naturally come *before* measurement.
+
+## 🔍 Catalogue search (added 2026-12-03)
+
+A magnifier in the header (and beside the mobile menu button) opens a search
+over **every collection and colour** — 748 entries. It exists so someone
+holding a sample board can type the item number off the back of it.
+
+- **Index**: `src/pages/search.json.ts` builds a static `/search.json`
+  (116 KB raw, ~14 KB gzipped). It is fetched **once, on first open**, never on
+  page load, so it costs nothing to visitors who do not search.
+- **Matching** is tuned for item numbers. Both sides are folded to bare
+  alphanumerics, so `VV735_05023`, `vv735 05023` and `5023` all find the same
+  plank. Colour name, collection and brand also match, ranked below the SKU.
+- **Results deep-link to the individual colour** — the swatch is scrolled into
+  view and ringed for a couple of seconds. Anchors come from
+  `src/lib/anchors.ts`, used by *both* the index and the rendered grid, so the
+  two cannot drift apart. All 675 colour links and 73 collection links were
+  verified against the built HTML.
+- Keyboard: ⌘K / Ctrl-K opens, arrows move, Enter opens, Escape closes.
+
+**Seven fake item numbers removed.** Republic Flooring's The Rock and The
+Woodland Oak colours had the URL handle (`bear-oak`) stored as the SKU, and the
+site was displaying it as though it were an orderable item number. They now
+show no item number at all. If Republic does publish codes for those seven,
+they can be added to `src/data/brands.ts`.
 
 ## ❌ Deliberately left out
 

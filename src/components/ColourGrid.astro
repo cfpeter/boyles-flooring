@@ -1,14 +1,19 @@
 ---
 import type { Colour } from '../data/brands';
+import { colourAnchors } from '../lib/anchors';
 
 interface Props { colours: Colour[]; dir: string; collection: string; }
 const { colours, dir, collection } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/* Search results deep-link to a single colour. The ids come from the shared
+   helper so they always match the hrefs written into the search index. */
+const anchors = colourAnchors(colours);
 ---
 
 <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
   {colours.map((c, i) => (
-    <li>
+    <li id={anchors[i]} class="scroll-mt-28">
       <button
         type="button"
         class="swatch group block w-full text-left"
@@ -80,9 +85,57 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <style>
   #sw-view { display: none; }
   #sw-view.open { display: flex; }
+
+  /* A colour arrived at from search gets a brief ring so the eye lands on it
+     in a grid of eighty near-identical planks. */
+  @keyframes swatch-found {
+    0%, 62%  { box-shadow: 0 0 0 3px var(--color-oak); }
+    100%     { box-shadow: 0 0 0 3px transparent; }
+  }
+  li.is-found > button > div { animation: swatch-found 2.4s ease-out 1 forwards; }
+  @media (prefers-reduced-motion: reduce) {
+    li.is-found > button > div { animation: none; box-shadow: 0 0 0 3px var(--color-oak); }
+  }
 </style>
 
 <script>
+  /* Arriving from a search result: scroll the named colour into view and mark
+     it. Deliberately does not fling the viewer open — landing inside a
+     full-screen lightbox you did not ask for is disorienting. */
+  const spotlight = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.classList.remove('is-found');
+    void el.offsetWidth;            // restart the animation on repeat hits
+    el.classList.add('is-found');
+
+    /* One scroll at parse time is not enough: the hero image and the reveal
+       animations change the page height afterwards, and the first attempt can
+       end up clamped at the foot of a shorter document. So re-settle a few
+       times — but stop the moment the visitor takes over, or we would be
+       yanking the page back under them. */
+    let cancelled = false;
+    const release = () => { cancelled = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, release, { once: true, passive: true })
+    );
+
+    const settle = () => {
+      if (cancelled) return;
+      el.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+    };
+    settle();
+    requestAnimationFrame(settle);
+    window.addEventListener('load', settle, { once: true });
+    setTimeout(settle, 300);
+    setTimeout(() => { settle(); cancelled = true; }, 900);
+  };
+  spotlight();
+  window.addEventListener('hashchange', spotlight);
+
   const view = document.getElementById('sw-view');
   const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-swatch]')].filter((b) => b.dataset.src);
   if (view && btns.length) {

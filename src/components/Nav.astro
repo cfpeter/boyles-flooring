@@ -4,6 +4,7 @@ import logo from '../assets/logo.png';
 import { site, nav } from '../data/site';
 import { categories } from '../data/content';
 import { url, isActive } from '../lib/url';
+import SiteSearch from './SiteSearch.astro';
 
 const pathname = Astro.url.pathname;
 ---
@@ -83,10 +84,34 @@ const pathname = Astro.url.pathname;
           </a>
         );
       })}
+      <button
+        type="button"
+        data-search-open
+        class="group relative -mr-1 flex h-9 w-9 items-center justify-center transition-colors hover:text-[var(--nav-accent)]"
+        aria-label="Search products by item number or colour"
+        title="Search (\u2318K)"
+      >
+        <svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+      </button>
       <a href={site.phoneHref} class="btn !py-2.5 !px-5 !text-xs border border-current/40 hover:bg-[var(--nav-fg)] hover:text-[var(--nav-bg-contrast)]">
         {site.phone}
       </a>
     </nav>
+
+    <!-- Mobile: search sits outside the menu so it is one tap from any page -->
+    <div class="flex items-center md:hidden">
+      <button
+        type="button"
+        data-search-open
+        class="relative z-50 flex h-11 w-11 items-center justify-center"
+        aria-label="Search products by item number or colour"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+      </button>
 
     <!-- Mobile toggle -->
     <button
@@ -104,6 +129,7 @@ const pathname = Astro.url.pathname;
         <span class="menu-bar h-[2px] w-full bg-current transition-transform duration-300"></span>
       </span>
     </button>
+    </div>
   </div>
 
   <!-- Mobile menu -->
@@ -145,6 +171,8 @@ const pathname = Astro.url.pathname;
     </nav>
   </div>
 </header>
+
+<SiteSearch />
 
 <style>
   /* Every page opens on a dark section, so the header starts light and

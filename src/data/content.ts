@@ -1,5 +1,5 @@
 /* ============================================================================
-   Site content: product categories, services, showroom gallery.
+   Site content: product categories, showroom gallery.
    Copy here is plain text — edit freely, no HTML knowledge needed.
    ============================================================================ */
 import type { ImageMetadata } from 'astro';
@@ -168,20 +168,6 @@ export const categories: Category[] = [
   },
 ];
 
-export const services = [
-  {
-    title: 'Guided Selection',
-    body: 'Walk the showroom with someone who knows the products. We narrow hundreds of options down to the few that suit your rooms, your traffic and your budget.',
-  },
-  {
-    title: 'In-Home Measurement',
-    body: 'Precise measurement of every room, transition and stair before a single box is ordered — so your quote reflects the actual job, not an estimate.',
-  },
-  {
-    title: 'Take Samples Home',
-    body: 'Colour shifts dramatically under your own lighting. Take samples home, live with them for a few days, then decide with confidence.',
-  },
-];
 
 /* The showroom gallery. `span` drives the layout accent — 'wide' items take
    two columns on larger screens, which keeps the grid from feeling uniform. */
