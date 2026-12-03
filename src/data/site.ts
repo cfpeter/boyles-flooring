@@ -57,14 +57,24 @@ export const site = {
   },
 
   /* --------------------------------------------------------------------------
-     CONTACT FORM — REQUIRED SETUP (2 minutes, free, no account needed):
-       1. Go to https://web3forms.com
-       2. Enter sales@boyles-flooring.com and press "Create Access Key"
-       3. Check that inbox for the key, then paste it below.
-     Until a real key is here, the form shows a friendly notice instead of
-     silently dropping messages.
+     CONTACT FORM — live since 2026-12-03.
+     Submissions are relayed by Web3Forms to sales@boyles-flooring.com. The
+     account is registered to that same address; the form is named "Boyles
+     Flooring website contact form" in their dashboard.
+
+     This key is PUBLIC BY DESIGN — it ships in the page HTML, exactly as
+     Web3Forms intends. It grants nothing except the right to send a message to
+     that inbox, so it is safe in a public repo. If the inbox ever starts
+     collecting spam, add a captcha in the Web3Forms dashboard rather than
+     hiding the key.
+
+     Free tier is 250 submissions a month. If the form ever stops delivering,
+     check that limit first.
+
+     Setting this back to 'YOUR_ACCESS_KEY_HERE' disables the form and shows a
+     notice, rather than letting it silently swallow enquiries.
      -------------------------------------------------------------------------- */
-  web3formsKey: 'YOUR_ACCESS_KEY_HERE',
+  web3formsKey: '19942cbb-5a72-4c6a-8aac-d12347fe36a0',
 } as const;
 
 export const nav = [
