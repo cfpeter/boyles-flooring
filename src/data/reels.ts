@@ -23,7 +23,7 @@ export type Reel = {
 export const reels: Reel[] = [
   { file: 'DUXVmcrj0qE', caption: 'Herringbone laminate with straight-plank stairs',
     source: 'https://www.instagram.com/reel/DUXVmcrj0qE/' },
-  { file: 'DYz7JDqvnyO', caption: 'A carpet installation, finished in Pine Mountain',
+  { file: 'DYz7JDqvnyO', caption: 'Carpet, finished in Pine Mountain',
     source: 'https://www.instagram.com/reel/DYz7JDqvnyO/' },
   { file: 'DaPJH4Uh-pD', caption: 'Floors that handle real life without losing the look',
     source: 'https://www.instagram.com/reel/DaPJH4Uh-pD/' },

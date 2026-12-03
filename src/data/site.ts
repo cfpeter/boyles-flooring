@@ -7,7 +7,7 @@ export const site = {
   name: 'Boyles Flooring and Doors',
   tagline: 'Hardwood, Laminate, Vinyl & Carpet — Santa Clarita',
   description:
-    'Premium hardwood, laminate, luxury vinyl, carpet, tile and doors in Santa Clarita, CA. Expert guidance from selection to measurement and professional installation.',
+    'Premium hardwood, laminate, luxury vinyl, carpet, tile and doors in Santa Clarita, CA. Expert guidance from selection through to measurement.',
 
   phone: '(661) 284-1200',
   phoneHref: 'tel:+16612841200',

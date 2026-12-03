@@ -563,12 +563,49 @@ links was a 404 on the live site.** Brand pages are built per category, not
 globally. Fixed in `src/pages/products/[category].astro`: a brand now links only
 when it has a collection in the category being shown.
 
+## 🚫 Installation is not offered — copy removed 2026-12-03
+
+The business **does not install**. Every claim that Boyles installs, fits or
+lays flooring was removed from the site on 2026-12-03 at the owner's
+instruction. What changed:
+
+| Where | Was | Now |
+| --- | --- | --- |
+| `Footer.astro` | "selected, measured and **installed** by a team…" | "selected and measured by a team…" |
+| `CtaBand.astro` | "…then measure and **install them** properly." | "…then measure it properly so the order is right." |
+| `site.ts` meta description | "…measurement and **professional installation**." | "…selection through to measurement." |
+| `content.ts` laminate bullets | included "**Fast installation**" | bullet dropped (3 remain) |
+| `content.ts` doors body | "prehung units **ready to install** … measured and **fitted by the same team**" | "prehung units … measured and specified alongside the floor you choose" |
+| `content.ts` services | 4th step "**Professional Installation**" | step removed entirely |
+| `index.astro` hero | "…and **installed** to a clean, flawless finish." | "…so what arrives fits the room." |
+| `index.astro` doors lead | "measured and **fitted** alongside your floor" | "measured and specified alongside your floor" |
+| `index.astro` Instagram lead | "finished **installs**" | "finished rooms" |
+| `index.astro` services grid | `lg:grid-cols-4` | `lg:grid-cols-3` (one fewer step) |
+| `contact.astro` | dropdown option "**Installation only**" | option removed |
+| `reels.ts` | "A carpet **installation**, finished in Pine Mountain" | "Carpet, finished in Pine Mountain" |
+
+**Two things were deliberately kept**, because neither claims Boyles installs:
+
+1. **Spec rows** — `Installation: "Floating; on, above or below grade"`,
+   `"Direct glue or float"` and similar, ~150 of them in `brands.ts`. These are
+   manufacturer product properties describing how the *plank* is designed to be
+   laid, exactly like thickness or wear layer. Removing them would destroy real
+   spec data buyers need.
+2. **Republic Flooring's own quoted copy** — five collection descriptions say
+   the planks are "easy to install". That is the manufacturer describing the
+   product, quoted verbatim, and it arguably helps a supply-only shop.
+
+**Still worth a decision:** "In-Home Measurement" was kept (the owner removed
+installation, not measurement) — confirm measurement is genuinely offered. And
+the "How it works" steps now read Selection → Measurement → Take Samples Home;
+taking samples home would more naturally come *before* measurement.
+
 ## ❌ Deliberately left out
 
 - **Customer testimonials / reviews** — there were none to source, and inventing
   them would be fabricating social proof. If you have real Google or Yelp
   reviews, send them over and they can be added with attribution.
-- **Years in business, install counts, warranty claims** — no verifiable source.
+- **Years in business, job counts, warranty claims** — no verifiable source.
 - **Prices and specific product SKUs** — nothing to base them on.
 - **The shopping cart** from the old Squarespace site — it held no products.
 

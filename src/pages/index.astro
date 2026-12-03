@@ -35,7 +35,7 @@ import HeroSlides from '../components/HeroSlides.astro';
           style="--reveal-delay:160ms"
         >
           Premium hardwood, laminate, luxury vinyl and doors — chosen with expert
-          guidance, measured precisely, and installed to a clean, flawless finish.
+          guidance and measured precisely, so what arrives fits the room.
         </p>
 
         <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--reveal-delay:240ms">
@@ -100,7 +100,7 @@ import HeroSlides from '../components/HeroSlides.astro';
           <SectionHeading
             eyebrow="Floors and doors"
             title="It is not only the floor."
-            lead="Half of what leaves our showroom is doors. Entry doors, interior doors, closet and shower doors, and the hardware to hang them — from the same team, measured and fitted alongside your floor."
+            lead="Half of what leaves our showroom is doors. Entry doors, interior doors, closet and shower doors, and the hardware to hang them — measured and specified alongside your floor."
           />
           <div class="reveal mt-9 flex flex-wrap gap-3" style="--reveal-delay:100ms">
             <a href={url('/products/doors')} class="btn btn-primary">See the doors</a>
@@ -197,7 +197,7 @@ import HeroSlides from '../components/HeroSlides.astro';
         align="center"
       />
 
-      <ol class="mt-16 grid gap-y-12 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-16 grid gap-y-12 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
           <li class="reveal relative" style={`--reveal-delay:${i * 80}ms`}>
             <span class="font-display text-5xl text-clay">{String(i + 1).padStart(2, '0')}</span>
@@ -269,7 +269,7 @@ import HeroSlides from '../components/HeroSlides.astro';
       <SectionHeading
         eyebrow="Follow along"
         title="Fresh off the showroom floor."
-        lead="New arrivals, finished installs and the odd behind-the-scenes — posted as it happens."
+        lead="New arrivals, finished rooms and the odd behind-the-scenes — posted as it happens."
       />
       <div class="reveal mt-12" style="--reels-radius:2px;--reels-muted:color-mix(in srgb,var(--color-bark) 62%,transparent);--reels-accent:var(--color-oak-deep)">
         <VideoReels />

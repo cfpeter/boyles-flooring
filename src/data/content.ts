@@ -89,7 +89,7 @@ export const categories: Category[] = [
     name: 'Laminate',
     blurb: 'Hard-wearing, budget-friendly, and remarkably convincing.',
     body: 'Modern laminate has come a long way. High-definition printing and embossed textures track the grain you see, and the wear layers shrug off pets, kids and busy hallways. It is the practical choice when you want the look of wood across a lot of square footage without the hardwood budget.',
-    bullets: ['High scratch resistance', 'Great value per sq ft', 'Realistic wood texture', 'Fast installation'],
+    bullets: ['High scratch resistance', 'Great value per sq ft', 'Realistic wood texture'],
     /* A finished room rather than a sample rack — the showroom photos show
        racks, which sell the shop but not the floor. CC0, see CONTENT.md. */
     image: img('laminate-room'),
@@ -156,7 +156,7 @@ export const categories: Category[] = [
     slug: 'doors',
     name: 'Doors & Hardware',
     blurb: 'Interior, entry, shower and closet doors — plus the hardware.',
-    body: 'We carry doors alongside the floors, which means the finishes actually coordinate — and you are dealing with one supplier instead of three. Interior and entry doors, prehung units ready to install, plus shower doors, closet doors and door hardware, measured and fitted by the same team that handles your floor.',
+    body: 'We carry doors alongside the floors, which means the finishes actually coordinate — and you are dealing with one supplier instead of three. Interior and entry doors, prehung units, plus shower doors, closet doors and door hardware — measured and specified alongside the floor you choose.',
     bullets: ['Interior & entry doors', 'Prehung units', 'Shower & closet doors', 'Door hardware'],
     image: img('door-interior-modern'),
     brands: [
@@ -176,10 +176,6 @@ export const services = [
   {
     title: 'In-Home Measurement',
     body: 'Precise measurement of every room, transition and stair before a single box is ordered — so your quote reflects the actual job, not an estimate.',
-  },
-  {
-    title: 'Professional Installation',
-    body: 'Experienced installers handle subfloor prep, layout, trim and transitions, and leave the site clean. A flawless finish is the whole point.',
   },
   {
     title: 'Take Samples Home',
