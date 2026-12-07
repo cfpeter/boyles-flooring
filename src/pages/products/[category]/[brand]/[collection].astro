@@ -69,7 +69,9 @@ const smsHref = site.textPhoneHref + '?body=' + encodeURIComponent(smsBody);
           {paras.map((p) => <p>{p}</p>)}
         </div>
         <p class="reveal mt-6 text-xs text-bark/45" style="--reveal-delay:100ms">
-          Description supplied by {brand.name}.
+          {collection.ownCopy
+            ? `Written by us from the specification ${brand.name} publishes.`
+            : `Description supplied by ${brand.name}.`}
         </p>
       </div>
 

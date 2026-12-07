@@ -158,6 +158,107 @@ Carpet, Anderson Tuftex, Dreamweaver, COREtec or Pacific Direct Industries.
 Whether it is as quick depends on whether their site exposes a catalogue feed
 the way Republic's does.
 
+### Added 2026-12-06 — Republic's hardwood, sold as Müller Graff
+
+Republic sells engineered European oak under a separate brand name, **Müller
+Graff**, on its own site at mullergraff.net. Two collections are now on the
+site, **21 colours** in total:
+
+| Collection | Colours | Board |
+| --- | --- | --- |
+| Italia Classics | 15 | Wide plank, 7.48″–9.44″ |
+| Herringbone | 6 | 3.54″–4.92″, laid at 45° |
+
+**Why it sits under Republic Flooring and not as its own brand.** Müller Graff's
+own site gives `info@republicfloor.com`, Republic's phone number (323) 201-4200,
+and a Montebello CA address. It is Republic's hardwood line, so it is filed under
+Republic Flooring with **"Müller Graff — European Oak"** as the line name — which
+is what shows on the brand and collection pages. That also means the Hardwood
+category page's existing link to Republic Flooring now leads somewhere.
+
+**The brand blurb changed.** It read "Waterproof laminate and rigid-core vinyl…"
+and that sentence shows on *every* category page Republic appears on, so it now
+mentions the oak as well. It also no longer says the whole brand is on the
+showroom floor — only the laminate and vinyl are, going by the showroom photos.
+
+### ⚠️ Is Müller Graff oak actually in the showroom?
+
+In `src/data/content.ts` Republic Flooring is marked `onFloor: true` under
+**Hardwood**. That flag was set because Republic racks appear in the showroom
+photos — but those racks are laminate and vinyl. **If the Müller Graff oak is
+not physically in the store, that flag should come off the hardwood entry.**
+Left as it was rather than changed on a guess.
+
+The same question applies more widely: **every** collection page, for every
+brand, has a line in its spec panel reading "Samples — In the showroom". It is
+hardcoded in the collection template, not per collection, so it is claimed for
+all 82 collections on the site whether or not a sample board exists for them.
+That was true enough when the site only carried brands from the showroom
+photos; with ten brands on it now, it is a promise worth checking. One line in
+`src/pages/products/[category]/[brand]/[collection].astro` to make it
+conditional, once there is a list of what is actually racked.
+
+### Two datasets, and the one that was ignored
+
+Müller Graff's site is a single-page app and the product data ships inside the
+page script, in **two arrays that contradict each other**. For Amalfi:
+
+| | Live pages use | Stale copy |
+| --- | --- | --- |
+| Thickness | 15mm (19/32″) | 5/8″ |
+| Wear layer | 4mm | 2mm |
+| Width | 9.44″ (240mm) | 7.5″ |
+| Installation | Glue-down, nail-down, staple | Click-Lock |
+
+The figures on the site's own rendered pages were checked against both and match
+the first. That array is what the site uses, so that is what was taken; the
+second was ignored. The stale copy is also missing one colour entirely (Modena,
+MGIC1206). **Worth knowing** if anyone ever compares our spec sheet against an
+older Müller Graff printout — the old numbers are on their site too, just not on
+the pages people see.
+
+### ⚠️ Their own herringbone page contradicts itself
+
+The Herringbone collection page states **"Installation: Glue-down only"** in the
+spec block, then a paragraph lower down says the floors support "floating,
+glue-down, and nail-down installations". That paragraph is boilerplate — it is
+word-for-word identical on the Italia Classics page, with just the collection
+name swapped.
+
+Only the short opening paragraph of each collection was used, which is the part
+that is actually about that collection. The spec panel says **Glue-down**, as
+the structured data does. **Confirm with the rep** that herringbone really is
+glue-down only before anyone quotes a nail-down job on it.
+
+### The "installed view" photographs are not room photographs
+
+Müller Graff's colour pages have a PLANK / INSTALLED VIEW toggle. For **19 of
+the 20** colours that have both, the two images are *byte-for-byte the same
+file* — the toggle shows the same plank photo twice. Only **Tuscania
+(MGIC1205)** has a genuine room scene, and that one is on the site as its room
+photo. The other 19 were not shipped; 20 duplicate files would have doubled the
+weight of this import for nothing.
+
+**The plank photographs carry Müller Graff's own logo badge**, pressed into the
+top of the image. That is the manufacturer's brand mark on their own
+photograph, so it stays — unlike Oasis's "WILL DISCONTINUED" overlay, it is not
+a status that will go out of date.
+
+### Not shown
+
+- **Per-colour descriptions.** Müller Graff writes a sentence for each colour
+  ("A luminous, pale European oak with gentle grain movement…"). There is no
+  field for a per-colour description in `brands.ts` and no place on the page for
+  one, so they were left out. Adding them is a small change if wanted.
+- **The "Manufacturer site" button** on the Republic hardwood page goes to
+  republicfloor.com, which has no hardwood on it. The brand has one site field.
+  Worth pointing it at mullergraff.net for the hardwood pages if it matters.
+
+**Rights:** same as everything else here — collection names, colour names, part
+numbers and photography are the manufacturer's own, reproduced as a stockist,
+and dealer permission is still to be confirmed.
+
+
 ## 🦁 Lions Floor catalogue
 
 Lions Floor's full laminate range is on the site: **2 collections, 23 colours**,
@@ -277,6 +378,401 @@ and stairnose.
 
 **Rights:** as with the others — part numbers, colour names and photography are
 Oasis's own, reproduced as a stockist.
+
+### Added 2026-12-06 — the rest of the Oasis range
+
+Everything on Oasis's Products menu is now on the site except **Yosemite
+Collection**, which was skipped because it is the water-resistant laminate
+already described above under a different name.
+
+| Collection | Colours | Category on this site |
+| --- | --- | --- |
+| Nature Impression | 4 | Hardwood |
+| Nature Theory | 2 | Hardwood |
+| Carmel | 11 | Hardwood |
+| Old Carmel | 9 | Hardwood |
+| Seaside | 10 | Hardwood |
+| Premier / Express / Galaxy | 7 | Hardwood |
+| Rainbow | 5 | **Luxury Vinyl** |
+
+That is 48 new colours, taking Oasis to 61 and the whole catalogue to 723.
+
+**Rainbow is not wood.** Oasis files it under the same Products menu as the
+hardwood, but every product in it is SPC — a rigid vinyl plank with a pad
+bonded to the back. It is listed under Luxury Vinyl, not Hardwood, because
+that is what a customer is buying. Oasis records it as `Species: SPC`; the site
+shows that as `Material: SPC (stone-polymer composite) rigid core`, since
+"species" means timber.
+
+**"Will be Discontinued Items" is a status, not a collection.** Fourteen
+products sit on that page. Twelve of them are *also* listed in the live
+collection they belong to, so making it a collection would have put the same
+twelve colours on the site twice. Instead each of those colours carries one
+extra line in its spec panel:
+
+> Availability — Being discontinued by Oasis — check with us before ordering
+
+The affected colours are OC03C, OC15, OC16 (Old Carmel); SS11, SS13, SS16,
+SS17, SS18 (Seaside); SPC013, SPC691B, SPC692B (Rainbow — three of five); and
+D65-OT04 Birch Mars (Premier). **Three of the five Rainbow colours are going,**
+which is worth knowing before anyone puts that collection on a display board.
+
+The two that exist nowhere else — **CM25 Village by the Sea** and **CM26-LY
+Spanish Bay** — are at the end of Carmel, flagged the same way, so somebody
+holding an old sample board can still match a part number. Both are 5/8″
+boards where the rest of Carmel is 9/16″, which is why Carmel's shared spec
+panel lists only construction and installation and every colour carries its own
+board size.
+
+**Two colours called Spanish Bay.** CM26C (9/16″) and CM26-LY (5/8″). Both
+names are Oasis's. The part number under each tile is what tells them apart.
+
+**Two colours called American Walnut Natural.** D5-008C is distressed, S5-003C
+is smooth. The site appends "(Distressed)" and "(Smooth)" so the two tiles are
+not identical — the rest of the name is Oasis's.
+
+### ⚠️ Seaside: ask about the wear layer
+
+Oasis publishes Seaside's wear layer as **2 mil** on all ten colours. On an
+engineered wood floor that almost certainly means **2 mm** — 2 mil is five
+hundredths of a millimetre, which no veneer is. The figure is reproduced as
+published rather than quietly corrected, and the collection text says to ask
+before ordering. **Worth one phone call to the rep**, after which the number
+can be fixed in `src/data/brands.ts`.
+
+### 🏷️ Four photographs arrived with a badge on them
+
+Oasis burned a green "WILL DISCONTINUED" oval into the top-left corner of the
+swatch photographs for **CM25, OC15, OC16 and D65-OT04**. For CM25 an unbadged
+original was still on their server and is used instead. For the other three the
+top 22% of the frame was cropped away, which removes the badge and leaves the
+plank. No colour, contrast or texture was altered. The same information is on
+the page in words, in the Availability row.
+
+### What was tidied, and what was not
+
+Oasis writes the same spec several ways across products. Only punctuation and
+casing were normalised, never a number or a unit:
+
+- `71/2″ X up to 6 ‘` and `7-1/2″ x up to 6′` → one board size (they are the
+  same board; Seaside uses both spellings)
+- `31.08 sq.ft./ Bx`, `31.08 sq.ft / Bx`, `20.84Sq Ft` → `31.08 Sq Ft`,
+  `20.84 Sq Ft`
+- `OAK` → `Oak`, `12mil` → `12 mil`
+- `EL Mariachi` → `El Mariachi`; `DRAGON`, `PHOENIX` → `Dragon`, `Phoenix`
+
+Where every colour in a collection publishes the same value, it is shown once
+at the top of the collection. Where values differ, each colour carries its own.
+**Premier / Express / Galaxy has no shared panel at all** — almost every spec
+changes colour to colour, and two of its seven (D6-E03, D6-E04) do not publish
+a construction or installation method, so neither is claimed for them.
+
+**Rights:** unchanged — collection names, colour names, part numbers and
+photography are Oasis's own, reproduced as a stockist. Still to confirm that
+dealer permission covers the imagery.
+
+**One line changed on every collection page.** It used to read "Description
+supplied by <brand>." on all of them. Oasis publishes no collection copy, so
+all eight Oasis descriptions were written here — the page now says "Written by
+us from the specification Oasis publishes." where that is true. Collections
+flagged `ownCopy: true` in `src/data/brands.ts` get the second wording.
+**Worth a pass over the other brands** — Republic's and Tecsun's descriptions
+really are the manufacturer's words, but InStride's and one or two others read
+like they were written here too, and they are still credited to the brand.
+
+
+## 👑 Monarch Plank catalogue (added 2026-12-06)
+
+Both halves of Monarch's hardwood menu — **90 products** across twelve
+collections, on two lines:
+
+| Line | Collections | Products |
+| --- | --- | --- |
+| Prefinished Engineered | La Grande, Dover, Domaine II, Manor, Tableau, Hokkaido, Regent, Premio, Vinland, True Teak, Lago | 87 |
+| Unfinished | Unfinished French Oak | 3 |
+
+Monarch runs on the same Shopify setup as Reward Flooring, with the
+specification table inside each product's body copy, so it was read the same
+way: species, grade, texture, treatment, thickness, width, length, top layer,
+backing, finish, gloss level, install method and both warranties.
+
+### Unfinished is three stock options, not three colours
+
+The unfinished range is raw French oak — **Prime Grade, Rustic Grade and
+Herringbone** — and each is published with a table of stock sizes rather than a
+colour. Each is a tile on the collection page, carrying its own **Stock sizes**
+line built from that table: Rustic alone is held in six sizes, from 5/8″ × 7″
+up to 25/32″ × 10″, in lengths to 13 feet.
+
+**The collection text says plainly that these boards arrive raw and have to be
+sanded and finished after they are laid.** That matters more for this shop than
+most, because Boyles supplies and measures but does not install — somebody buying
+unfinished oak needs to know a finisher is part of the job. That sentence is
+ours, which is why the collection is marked `ownCopy: true`.
+
+### Herringbone is inside its collection, not beside it
+
+Monarch's menu has a "Herringbone Options" entry, and their shop has three
+overlapping herringbone collections. They are **filtered views, not ranges**:
+every herringbone product already belongs to Domaine II or Lago, which carry
+six each. So Domaine II shows 11 products and Lago 12 — plank and herringbone
+together — and each tile has a **Format** line saying which it is. Same
+treatment as Reward's Provence III.
+
+### ⚠️ Four products have no part number
+
+Four of the Domaine II herringbones — **Montrichard, Verte, Allier and
+Nebbia** — are published with an empty SKU field. They are on the site without
+a part number rather than with a guessed one. **Worth asking the rep**, since
+Retz Herringbone has one (MON34434DRZ2HB) and the pattern looks regular.
+
+### Collections with nothing in them
+
+Monarch lists several collections that return **zero products**: Verano (which
+their own prefinished overview links to), and the whole custom-parquet set —
+Versailles, Chevron XL, Herringbone XL, Alizes, Ardeche, Bordeaux, Diamante,
+Edinburgh, Fleur, Glasgow, Lynx, Pietra, Quadrata. Those are the **Custom
+Parquet Program**: patterns made to order with no stock colours behind them.
+Not imported, because there is nothing to show. **Verano is the odd one** — it
+is in their prefinished menu but empty; worth asking whether it is coming or
+going.
+
+### Photographs
+
+**The angled plank shot is the swatch** on all 90. **24 of them also have a
+room photograph**, which is every one Monarch names clearly enough to be sure
+of (`RoomScene`, `floordrop`).
+
+They publish more interior photography than that, but the rest sits under
+filenames like `becki1704_A.png` and `IMG_3160.jpg`, mixed in with alternate
+plank angles and at least one brochure cover with a person on it. Picking
+through those by eye was not worth the risk of putting a magazine page in a
+swatch grid. **If more room shots are wanted, they exist** — it is a manual
+job, not an automatic one.
+
+### Not shown
+
+- **"(please click to learn more)"** trails their Treatment and Texture values —
+  it is a link on their page, so it was dropped from the spec value.
+- **Moldings & treads**, same as every other brand here.
+
+**Rights:** collection names, colour names, part numbers, the collection copy
+and the photography are Monarch Plank's own, reproduced as a stockist, with
+dealer permission still to be confirmed.
+
+
+## 🏅 Reward Flooring catalogue (added 2026-12-06)
+
+All thirteen hardwood collections from Reward's own Hardwood Collections menu —
+**106 colours**, the biggest single import on the site after COREtec and
+Republic.
+
+| Line | Collections | Colours |
+| --- | --- | --- |
+| Engineered Hardwood | Terreno, Urbano, Costa, Mill Creek, Sylvania, Europa, Islands, Provence III, Camino II, Avalon, Castillo, El Paso | 100 |
+| Solid Hardwood | Heritage | 6 |
+
+**Heritage is split onto its own line because it is solid timber**, not
+engineered: 3/4″ solid maple and oak, nail-down only, no plywood backing and no
+wear layer to quote. Putting it beside the engineered boards without saying so
+would mislead anyone comparing thicknesses.
+
+**The brand was renamed**, the same way Urban Floor was: the distributor sheet
+said "Reward", the company is **Reward Flooring**. The Hardwood brand list now
+says so and links through.
+
+### Where the numbers came from
+
+Their shop runs on Shopify, which publishes a clean product feed, so names,
+part numbers, images and body copy came from that. The **specification block
+lives inside each product's body copy** rather than in structured fields, so it
+was parsed out: species, grade, texture, treatment, thickness, width, length,
+wear layer, backing, finish, sheen, install method and both warranties.
+
+**Their own labels are not consistent.** Mill Creek writes `TEXTURE/EDGE` and
+`Coating/Gloss Level` where all twelve other collections write `TEXTURE` and
+`FINISH`. Both were mapped onto the standard labels so the columns line up.
+
+### Provence III is twenty-four products, not twelve
+
+Twelve colours, each made as a **plank (7-1/2″ wide)** and as **herringbone
+(4-3/4″ × 24″)**, with different part numbers. Both are listed, and every tile
+carries a **Format** line saying which it is. That is why Provence III shows 24
+colours where their menu implies twelve.
+
+### ⚠️ One product has no part number
+
+**Provence III European Oak La Bonde** (the plank; the herringbone has one) is
+published with no SKU at all. It is on the site without a part number rather
+than carrying an invented one — same treatment as Republic's seven. **Ask the
+rep for it**; it is almost certainly REW1275P3LB by the pattern, but almost
+certainly is not good enough to print.
+
+### What was tidied
+
+- **A stray bracket.** Terreno Nera's part number is published as
+  `(REW5895TENE`. The bracket was dropped; the rest is theirs.
+- **Apostrophes that had become commas** — "Reward Flooring,s commitment",
+  "you,ll find a treasure trove". Their CMS did that, and it appears in the
+  collection copy we quote, so it was put right.
+- **A curly inch mark** on Mill Creek's thickness, straightened to match the
+  other twelve.
+- `#2` **stays** in the Heritage part numbers (`REW34314HRWON#2`) — that is the
+  grade marker, not a typo.
+
+### Colour names carry the species where a collection needs it
+
+In Heritage, "Natural" exists in maple, red oak **and** white oak, and in two
+widths; in Camino II it exists in maple and hickory. Where a collection has
+more than one species the species is part of the name — "Red Oak Natural
+3-1/4 In.", "Hickory Natural" — so no two tiles read the same. Single-species
+collections keep the short name: Nera, Capri, Barbados, Tulum.
+
+### Photographs
+
+**The angled plank shot is used as the swatch** on all 106. Reward also
+publishes a flat overhead shot for most, but for two products that second image
+is a room scene instead, so using it everywhere would have put a sofa in the
+swatch grid.
+
+**15 of the 106 have a room photograph** — that is all they publish. The rest
+show the plank only.
+
+**Heritage's 3-1/4″ and 2-1/4″ widths share one photograph** on Reward's own
+site, so those tiles look identical. The width is in the name and in the spec
+panel; the picture genuinely is the same floor in two widths.
+
+### Not imported
+
+- **Meadow.** It exists as a collection on their site but contains **zero
+  products** — it is either retired or not yet stocked. Worth asking about.
+- **Moldings & Trims.** Trim pieces rather than floors, same as Republic's and
+  Oasis's mouldings.
+
+**Rights:** collection names, colour names, part numbers, the collection copy
+and the photography are Reward Flooring's own, reproduced as a stockist, with
+dealer permission still to be confirmed.
+
+
+## 🏙️ Urban Floor catalogue (added 2026-12-06)
+
+Urban Floor's whole engineered-hardwood range is on the site — the six
+collections on their own Products menu, **55 colours**:
+
+| Collection | Colours | Board |
+| --- | --- | --- |
+| Urban Lifestyle | 4 | 5″ and 7.5″, mixed species |
+| Chêne | 6 | 7.5″ European oak, 1/2″ |
+| Villa Caprisi | 8 | 9.5″ European oak, 5/8″ |
+| Prima Lusso | 4 | 9.5″, 3/4″ eight-ply |
+| L'Artiste by Timbertop | 12 | 9.5″, 13/16″, 6 mm wear layer |
+| Timbertop | 21 | four formats — see below |
+
+**The brand was renamed.** It was listed as "Urban" in the category brand lists,
+taken from the distributor's sheet. The company is **Urban Floor**
+(urbanfloor.com), so all three listings — Hardwood, Laminate, Luxury Vinyl —
+now say Urban Floor, and the Hardwood one links to the new catalogue. Same kind
+of rename as "SK → InStride Surfaces" above.
+
+**Laminate and Luxury Vinyl still have nothing behind them.** Urban Floor also
+makes SPC vinyl and laminate — Cascade, The BLVD, Urban Grove, Kronospan, about
+50 more colours. They were not asked for and are not imported, so those two
+brand chips still do not link anywhere. Say the word and they go in the same way.
+
+### Where the numbers came from
+
+Two sources, because neither is complete on its own:
+
+- **Their WooCommerce Store API** gives names, part numbers, descriptions,
+  images and the attribute list.
+- **The product page HTML** gives the spec table — and **Width and Length are
+  only there**, not in the API. So all 55 product pages were read individually.
+
+That matters, because **their own menu is wrong about two collections**:
+
+| Their menu says | Actually |
+| --- | --- |
+| Urban Lifestyle — Engineered / 5″ Wide | three colours are 5″, Elephant is 7.5″ |
+| Chêne — Engineered / 6″ & 7.5″ Wide | all six are 7.5″ |
+
+The per-product figures were used throughout, not the menu.
+
+### Timbertop is four formats in one collection
+
+Urban Floor's menu lists Timbertop as a single collection, so it is one here
+too — but it holds four quite different boards, and every colour carries a
+**Format** line saying which:
+
+| Format | Colours | Board |
+| --- | --- | --- |
+| Lifestyle | 8 | 9.5″ wide, up to 96″ |
+| Herringbone | 8 | 4 3/4″ × 33 1/16″ |
+| Chevron | 2 | 11.5″ × 57″ fixed |
+| Signature | 3 | 13 1/2″–15 3/4″ wide, up to 13 ft |
+
+Splitting it into four would have read better, but it would stop matching the
+collection names on the manufacturer's own menu and on their sample boards.
+**Easy to split later if customers find it confusing.**
+
+### What was tidied
+
+- **The asterisks.** Urban Floor marks nominal figures with a `*` and footnotes
+  it `*Nominal` at the bottom of each page. On our pages that asterisk would
+  have nothing to point at, so it is written out: `1/2" (nominal)`.
+- **"Laquered"** is misspelled on every one of their finish listings. Corrected
+  to "Lacquered".
+- **Install methods** are listed in two different orders on their own pages
+  (`Float, Glue, Nail/Staple` and `Glue, Float, Nail/Staple`). Sorted into one
+  order so the collection shows it once. Nothing was added or removed — where a
+  board genuinely cannot float, it still says `Glue, Nail/Staple`.
+- **Box coverage** is written `23`, `23.19 ft`, `34.11 sq. ft.` — all shown as
+  `23 sq ft`, `23.19 sq ft`, `34.11 sq ft`.
+- **Palermo's width** prints as a bare `9.5` where its seven Villa Caprisi
+  siblings print `9.5"`. The inch mark was put back.
+- **ELEPHANT** was the only shouted product name of the 55. Now Elephant.
+
+### ⚠️ One spec of theirs is garbled
+
+Elephant (SA-1907) has its length published as:
+
+> From 28" to 6.2" (74 3/4") random
+
+`6.2"` is smaller than the 28" minimum, and 74 3/4″ is 6.2 **feet** — so the
+inch mark is almost certainly a typo for a foot mark. It is reproduced as
+published rather than silently corrected. **Worth a call to the rep**, after
+which it can be fixed in `src/data/brands.ts`.
+
+### Photographs
+
+**54 of the 55 colours have a room photograph**, taken from the "installed
+view" on their product pages — these are real interiors, not the plank shown
+twice. The exception is **Vail Herringbone**, whose installed view is a flat
+pattern shot rather than a room, so it has a swatch only.
+
+**Two pairs share a swatch photo**, which is Urban Floor's own doing and
+correct: Absolute and Signature Absolute are the same colour, as are St. Moritz
+and Signature St. Moritz — one is a 9.5″ plank, the other 15 3/4″.
+
+### Not shown
+
+- **Color Variation, Foot Traffic and Shinness (sic).** Each is a bare number
+  from 1 to 5. Their site draws them as icon scales with a legend; the number on
+  its own means nothing, so all three were left out rather than printed as
+  "Foot Traffic: 3".
+- **"Waterproof Surface: N"** — true of every hardwood floor on the site.
+- **Per-colour descriptions.** Urban Floor writes a paragraph for each colour,
+  and so does Müller Graff. There is no field for one in `brands.ts` and no
+  place on the page for it. Adding both is a small change — a `desc` on the
+  colour and a line in the swatch viewer — and would bring roughly 75 pieces of
+  real copy onto the site.
+- **Prima Lusso publishes no species.** The structure is given as an eight-ply
+  birch, poplar and eucalyptus mix and their copy calls the surface prime-grade
+  oak; the collection text says exactly that rather than claiming a species.
+
+**Rights:** as with every other brand here — collection names, colour names,
+part numbers and photography are Urban Floor's own, reproduced as a stockist,
+with dealer permission still to be confirmed.
+
 
 ## 🚶 InStride Surfaces catalogue
 

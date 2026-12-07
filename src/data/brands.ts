@@ -24,6 +24,46 @@
    Specifications are deliberately absent: the manufacturer's storefront does
    not publish per-colour dimensions, and guessing them would be worse than
    omitting them. Add a `specs` block per collection once confirmed.
+
+   Monarch Plank's eleven prefinished collections and its unfinished French oak
+   were imported 2026-12-06. Same Shopify feed and the same specification-in-the
+   -body-copy layout as Reward Flooring, so the parser is shared in spirit. The
+   unfinished range is not a set of colours — it is three stock options with a
+   size table each — so it sits on its own line and its specs were built from
+   that table. See CONTENT.md.
+
+   Reward Flooring's thirteen hardwood collections were imported 2026-12-06.
+   Their shop runs on Shopify, so the catalogue came from the public
+   /collections/<handle>/products.json feed; the specification block lives in
+   each product's body copy and was parsed out of that. Heritage is solid
+   timber, not engineered, so it sits on its own line. See CONTENT.md.
+
+   Urban Floor's six engineered-hardwood collections were imported 2026-12-06.
+   Their WooCommerce Store API is open, which gives the names, part numbers,
+   descriptions and images; the per-product spec table (width and length in
+   particular) is only in the page HTML, so that was read per product and is
+   what the specs below come from. Figures Urban Floor marks with an asterisk
+   are nominal — the asterisk is spelled out here, since on our pages it would
+   have nothing to point at. See CONTENT.md for the rest.
+
+   Republic's hardwood is sold under the name Müller Graff, on its own site at
+   mullergraff.net, which gives Republic Floor's address and info@republicfloor.com
+   as its contact — which is why it sits under Republic Flooring here rather than
+   as a separate brand, with "Müller Graff" as the line name. Imported 2026-12-06.
+   Its product data lives in the page bundle in two arrays that disagree with each
+   other; the one the live pages actually render was used, and the stale one
+   ignored. See CONTENT.md.
+
+   Oasis's hardwood and SPC collections were imported the same way, from
+   oasiswoodflooring.com on 2026-12-06, and carry the same dealer-permission
+   question. What Oasis publishes per product is a short spec list; where every
+   colour in a collection states the same value it is lifted to the collection,
+   and only the values that actually differ hang off a colour. Nothing is
+   averaged, rounded or filled in — a spec Oasis does not publish is absent.
+   Punctuation is tidied (Oasis writes the same board two ways, 71/2" and
+   7-1/2"), never a number or a unit. See CONTENT.md for the full list of
+   judgement calls, including the four swatch photographs that arrived with a
+   green "WILL DISCONTINUED" badge burned into them.
    ============================================================================ */
 
 export type Spec = { label: string; value: string };
@@ -49,6 +89,10 @@ export type Collection = {
   /** Which category on this site the line maps to. */
   category: string;
   description: string;
+  /** True when the copy above was written here rather than lifted from the
+      manufacturer — Oasis, for one, publishes specs but no collection text.
+      The page credits it accordingly instead of claiming the brand wrote it. */
+  ownCopy?: boolean;
   /** Published specification, where the manufacturer states one. Omitted
       entirely rather than guessed. */
   specs?: Spec[];
@@ -76,13 +120,14 @@ export const brands: Brand[] = [
     name: 'Republic Flooring',
     site: 'https://republicfloor.com',
     blurb:
-      'Waterproof laminate and rigid-core vinyl built around a triple moisture barrier. One of the lines on the showroom floor, so you can walk on it before you decide.',
+      'Waterproof laminate and rigid-core vinyl built around a triple moisture barrier, and — under their Müller Graff name — engineered European oak. The laminate and vinyl are on the showroom floor, so you can walk on them before you decide.',
     imageDir: 'republic',
     lines: [
       { key: "woodmax", label: "WoodMax — Waterproof Laminate", category: "laminate" },
       { key: "pure-spc", label: "Pure SPC", category: "luxury-vinyl" },
       { key: "spc-max", label: "SPC Max", category: "luxury-vinyl" },
       { key: "designer-pro", label: "Designer Pro", category: "luxury-vinyl" },
+      { key: "muller-graff", label: "Müller Graff — European Oak", category: "hardwood" },
     ],
     collections: [
     {
@@ -570,7 +615,275 @@ export const brands: Brand[] = [
           { name: "Countryside Lake", sku: "RELB9307", image: "relb9307.jpg" },
           { name: "Desert Beach", sku: "RELB9301", image: "relb9301.jpg" }
       ],
-    }
+    },
+    {
+      slug: "italia-classics",
+      title: "Italia Classics Collection",
+      line: "muller-graff",
+      category: "hardwood",
+      description: "Our flagship collection of wide-plank European oak, crafted in the Italian tradition of understated refinement. Each color is a distinct expression of natural grain, curated for interiors that demand character without compromise.",
+      specs: [
+        { label: "Construction groups", value: "15mm board with a 4mm wear layer at 9.44″ wide · 14mm with 2.2mm at 8.66″ · 12mm rift cut with 1.5mm at 7.48″" },
+        { label: "Species", value: "European Oak" },
+        { label: "Edge", value: "Micro Beveled" },
+        { label: "Installation", value: "Glue-down, Nail-down, Staple" },
+        { label: "Milling tolerance", value: "±0.1mm" }
+      ],
+      colours: [
+          { name: "Amalfi", sku: "MGIC1001", image: "mgic1001.jpg",
+          specs: [
+            { label: "Shade", value: "Light Natural" },
+            { label: "Finish", value: "Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "9.44 inches (240mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Campania", sku: "MGIC1003", image: "mgic1003.jpg",
+          specs: [
+            { label: "Shade", value: "Pale Honey" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "9.44 inches (240mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Alba", sku: "MGIC1010", image: "mgic1010.jpg",
+          specs: [
+            { label: "Shade", value: "Pale Cream" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "9.44 inches (240mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Rivoli", sku: "MGIC1011", image: "mgic1011.jpg",
+          specs: [
+            { label: "Shade", value: "Deep Walnut" },
+            { label: "Finish", value: "Wire Brushed + Stained + Polished" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "9.44 inches (240mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Calabria", sku: "MGIC1015", image: "mgic1015.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Chestnut" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "9.44 inches (240mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Imperia", sku: "MGIC1002", image: "mgic1002.jpg",
+          specs: [
+            { label: "Shade", value: "Ivory Sand" },
+            { label: "Finish", value: "Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Sanremo", sku: "MGIC1006", image: "mgic1006.jpg",
+          specs: [
+            { label: "Shade", value: "Soft Wheat" },
+            { label: "Finish", value: "Smoked + Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Bergamo", sku: "MGIC1007", image: "mgic1007.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Tan" },
+            { label: "Finish", value: "Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Como", sku: "MGIC1008", image: "mgic1008.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Sand" },
+            { label: "Finish", value: "Wire Brushed + Smoked + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Ancona", sku: "MGIC1009", image: "mgic1009.jpg",
+          specs: [
+            { label: "Shade", value: "Soft Cream" },
+            { label: "Finish", value: "Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Turin", sku: "MGIC1012", image: "mgic1012.jpg",
+          specs: [
+            { label: "Shade", value: "Rich Amber" },
+            { label: "Finish", value: "Smoked + Wire Brushed + Polished" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Brescia", sku: "MGIC1013", image: "mgic1013.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Ivory" },
+            { label: "Finish", value: "Smoked + Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Sorrento", sku: "MGIC1014", image: "mgic1014.jpg",
+          specs: [
+            { label: "Shade", value: "Natural Blond" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "8.66 inches (220mm)" },
+            { label: "Length", value: "86.61 inches (2200mm)" }
+          ] },
+          { name: "Portofino", sku: "MGIC1004", image: "mgic1004.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Honey" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select · Rift Cut" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer (Rift Cut)" },
+            { label: "Wear layer", value: "1.5mm" },
+            { label: "Total thickness", value: "12mm (15/32 inch)" },
+            { label: "Width", value: "7.48 inches (190mm)" },
+            { label: "Length", value: "74.8 inches (1900mm)" }
+          ] },
+          { name: "Genoa", sku: "MGIC1005", image: "mgic1005.jpg",
+          specs: [
+            { label: "Shade", value: "Golden Caramel" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select · Rift Cut" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer (Rift Cut)" },
+            { label: "Wear layer", value: "1.5mm" },
+            { label: "Total thickness", value: "12mm (15/32 inch)" },
+            { label: "Width", value: "7.48 inches (190mm)" },
+            { label: "Length", value: "74.8 inches (1900mm)" }
+          ] }
+      ],
+    },
+    {
+      slug: "herringbone",
+      title: "Herringbone Collection",
+      line: "muller-graff",
+      category: "hardwood",
+      description: "Architectural precision meets natural beauty. Our herringbone collection transforms any room into a statement of European design heritage — each plank fitted at 45 degrees to create the iconic zigzag rhythm.",
+      specs: [
+        { label: "Pattern", value: "Herringbone — planks laid at 45 degrees" },
+        { label: "Species", value: "European Oak" },
+        { label: "Edge", value: "Square Edge" },
+        { label: "Installation", value: "Glue-down" },
+        { label: "Milling tolerance", value: "±0.1mm" }
+      ],
+      colours: [
+          { name: "Trieste", sku: "MGIC1201", image: "mgic1201.jpg",
+          specs: [
+            { label: "Shade", value: "Pale Natural" },
+            { label: "Finish", value: "Wire Brushed" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "3.54 inches (90mm)" },
+            { label: "Length", value: "23.62 inches (600mm)" },
+            { label: "Matching plank", value: "Amalfi (MGIC1001)" }
+          ] },
+          { name: "Rimini", sku: "MGIC1203", image: "mgic1203.jpg",
+          specs: [
+            { label: "Shade", value: "Golden Oak" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "4mm" },
+            { label: "Total thickness", value: "15mm (19/32 inch)" },
+            { label: "Width", value: "3.54 inches (90mm)" },
+            { label: "Length", value: "23.62 inches (600mm)" },
+            { label: "Matching plank", value: "Campania (MGIC1003)" }
+          ] },
+          { name: "Bologna", sku: "MGIC1202", image: "mgic1202.jpg",
+          specs: [
+            { label: "Shade", value: "Soft Honey" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "3.54 inches (90mm)" },
+            { label: "Length", value: "23.62 inches (600mm)" },
+            { label: "Matching plank", value: "Imperia (MGIC1002)" }
+          ] },
+          { name: "Modena", sku: "MGIC1206", image: "mgic1206.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Honey" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer" },
+            { label: "Wear layer", value: "2.2mm" },
+            { label: "Total thickness", value: "14mm (9/16 inch)" },
+            { label: "Width", value: "3.54 inches (90mm)" },
+            { label: "Length", value: "23.62 inches (600mm)" }
+          ] },
+          { name: "Tivoli", sku: "MGIC1204", image: "mgic1204.jpg",
+          specs: [
+            { label: "Shade", value: "Warm Amber" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select · Rift Cut" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer (Rift Cut)" },
+            { label: "Wear layer", value: "1.5mm" },
+            { label: "Total thickness", value: "12mm (15/32 inch)" },
+            { label: "Width", value: "4.92 inches (125mm)" },
+            { label: "Length", value: "35.43 inches (900mm)" },
+            { label: "Matching plank", value: "Portofino (MGIC1004)" }
+          ] },
+          { name: "Tuscania", sku: "MGIC1205", image: "mgic1205.jpg", room: "mgic1205-room.jpg",
+          specs: [
+            { label: "Shade", value: "Ivory" },
+            { label: "Finish", value: "Wire Brushed + Stained" },
+            { label: "Grade", value: "Select · Rift Cut" },
+            { label: "Construction", value: "Multi-ply core, European Oak top layer (Rift Cut)" },
+            { label: "Wear layer", value: "1.5mm" },
+            { label: "Total thickness", value: "12mm (15/32 inch)" },
+            { label: "Width", value: "4.92 inches (125mm)" },
+            { label: "Length", value: "35.43 inches (900mm)" },
+            { label: "Matching plank", value: "Genoa (MGIC1005)" }
+          ] }
+      ],
+    },
     ],
   },
   {
@@ -901,18 +1214,27 @@ export const brands: Brand[] = [
     name: 'Oasis',
     site: 'https://oasiswoodflooring.com',
     blurb:
-      'Water-resistant laminate named after the Sierra Nevada — Clark Range, El Capitan, Mirror Lake. Two plank formats, thirteen colours.',
+      'Engineered hardwood in six collections — mostly wire-brushed European oak, with distressed birch, walnut and maple in the Premier range — plus an SPC vinyl and a water-resistant laminate named after the Sierra Nevada.',
     imageDir: 'oasis',
     lines: [
+      { key: "engineered", label: "Engineered Hardwood", category: "hardwood" },
+      { key: "rainbow-spc", label: "Rainbow SPC", category: "luxury-vinyl" },
       { key: "laminate", label: "Water-Resistant Laminate", category: "laminate" },
     ],
     collections: [
+    /* The hardwood and SPC collections below mirror Oasis's own product
+       categories, minus "Will be Discontinued Items" — that page is a status
+       flag, not a range: twelve of its fourteen products are already listed in
+       the collection they belong to. Those twelve carry an "Availability" row
+       instead, and the two that exist nowhere else (CM25, CM26-LY) sit at the
+       end of Carmel so an old sample board can still be matched. */
     {
       slug: "water-resistant-laminate",
       title: "Water-Resistant Laminate",
       line: "laminate",
       category: "laminate",
       description: "Oasis's water-resistant laminate, named after the Sierra Nevada. Supplied in two plank formats — a 1215x195x8mm board and a longer, thicker 1515x238x12mm board — so the size is listed against each colour.",
+      ownCopy: true,
       specs: [
         { label: "Species", value: "Water Resistant Laminate" }
       ],
@@ -983,7 +1305,372 @@ export const brands: Brand[] = [
             { label: "Carton coverage", value: "20.40 Sq Ft" }
           ] }
       ],
-    }
+    },
+    {
+      slug: "nature-impression",
+      title: "Nature Impression Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Light wire-brushed European oak on a 1/2″ engineered board — 7-1/2″ wide, random lengths up to 6 feet, 31.08 sq ft to the carton. Four colours. Floats, nails or glues down.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "Light Wire Brushed European Oak" },
+        { label: "Construction", value: "Engineered Wood" },
+        { label: "Board size", value: "1/2″ x 7-1/2″ Random Lengths up to 6′" },
+        { label: "Carton coverage", value: "31.08 Sq Ft" },
+        { label: "Installation", value: "Float, Nail Down or Glue" }
+      ],
+      colours: [
+          { name: "Morning Desert", sku: "NI-201", image: "ni-201.jpg" },
+          { name: "Misty Mountain", sku: "NI-202", image: "ni-202.jpg" },
+          { name: "Lost Ocean", sku: "NI-203", image: "ni-203.jpg" },
+          { name: "Winter Field", sku: "NI-204", image: "ni-204.jpg" }
+      ],
+    },
+    {
+      slug: "nature-theory",
+      title: "Nature Theory Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "The same light wire-brushed European oak as Nature Impression, on a bigger board: 5/8″ thick and 9-1/2″ wide, in random lengths up to 7 feet. Two colours.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "Light Wire Brushed European Oak" },
+        { label: "Construction", value: "Engineered Wood" },
+        { label: "Board size", value: "5/8″ x 9-1/2″ Random Lengths up to 7′" },
+        { label: "Carton coverage", value: "28.42 Sq Ft" },
+        { label: "Installation", value: "Float, Nail Down or Glue" }
+      ],
+      colours: [
+          { name: "Signature", sku: "NT-101", image: "nt-101.jpg" },
+          { name: "Melody", sku: "NT-102", image: "nt-102.jpg" }
+      ],
+    },
+    {
+      slug: "carmel",
+      title: "Carmel Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Wire-brushed European oak, 9/16″ thick and 7-1/2″ wide, in random lengths up to 6 feet. Dragon and Phoenix are the same board left smooth instead of brushed. Two colours at the end — Village by the Sea and the 5/8″ Spanish Bay — are being discontinued by Oasis; they are kept here so an old sample board can still be matched to a part number.",
+      ownCopy: true,
+      specs: [
+        { label: "Construction", value: "Engineered Hardwood Flooring" },
+        { label: "Installation", value: "Float, Nail Down or Glue" }
+      ],
+      colours: [
+          { name: "Coast Icon", sku: "CM03C", image: "cm03c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Pebble Beach", sku: "CM04C", image: "cm04c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "El Mariachi", sku: "CM07C", image: "cm07c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Sand City", sku: "CM21C", image: "cm21c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Holiday Party", sku: "CM23C", image: "cm23c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Spanish Bay", sku: "CM26C", image: "cm26c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Star Yacht", sku: "CM27C", image: "cm27c.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Dragon", sku: "CM51", image: "cm51.jpg",
+          specs: [
+            { label: "Species", value: "Smooth European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Phoenix", sku: "CM52", image: "cm52.jpg",
+          specs: [
+            { label: "Species", value: "Smooth European Oak" },
+            { label: "Board size", value: "9/16″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "23.31 Sq Ft" }
+          ] },
+          { name: "Village by the Sea", sku: "CM25", image: "cm25.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "5/8″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "22.82 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Spanish Bay", sku: "CM26-LY", image: "cm26-ly.jpg",
+          specs: [
+            { label: "Species", value: "Wire-brushed European Oak" },
+            { label: "Board size", value: "5/8″ x 7 1/2″ Random Lengths up to 6′" },
+            { label: "Carton coverage", value: "22.82 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] }
+      ],
+    },
+    {
+      slug: "old-carmel",
+      title: "Old Carmel Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "A wider board than Carmel — 8-3/4″ across, random lengths from 3.5 to 7 feet, wire-brushed European oak throughout. Most of the range is 9/16″ thick; Rancho Villa and Warm Land are 5/8″ and come in a larger carton. Three of the nine are being discontinued, marked below.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "Wire Brushed European Oak" },
+        { label: "Construction", value: "Engineered Wood" },
+        { label: "Installation", value: "Float, Nail Down or Glue" }
+      ],
+      colours: [
+          { name: "Pleasant Valley", sku: "OC02C", image: "oc02c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] },
+          { name: "Lighthouse 3", sku: "OC03C", image: "oc03c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Beach Castle", sku: "OC06C", image: "oc06c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] },
+          { name: "Cottage View", sku: "OC07C", image: "oc07c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] },
+          { name: "Pebble Island", sku: "OC09C", image: "oc09c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] },
+          { name: "Rancho Villa", sku: "OC15", image: "oc15.jpg",
+          specs: [
+            { label: "Board size", value: "5/8″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "31.26 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Warm Land", sku: "OC16", image: "oc16.jpg",
+          specs: [
+            { label: "Board size", value: "5/8″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "31.26 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Ranch Road", sku: "OC61C", image: "oc61c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] },
+          { name: "Country Ridge", sku: "OC63C", image: "oc63c.jpg",
+          specs: [
+            { label: "Board size", value: "9/16″ x 8 3/4″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "20.84 Sq Ft" }
+          ] }
+      ],
+    },
+    {
+      slug: "seaside",
+      title: "Seaside Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Oak and Canadian maple, 7-1/2″ wide in lengths up to 6 feet, brushed rather than smooth. Five of the ten are being discontinued, marked below. Oasis publishes the wear layer as 2 mil — ask us before you order, because on an engineered board that figure normally means 2 mm and we would rather confirm it than guess.",
+      ownCopy: true,
+      specs: [
+        { label: "Board size", value: "7-1/2″ x up to 6′" },
+        { label: "Wear layer", value: "2 mil" },
+        { label: "Carton coverage", value: "31.08 Sq Ft" }
+      ],
+      colours: [
+          { name: "Spring", sku: "SS11", image: "ss11.jpg",
+          specs: [
+            { label: "Species", value: "Oak" },
+            { label: "Style", value: "Wire Brushed" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Anchor", sku: "SS12", image: "ss12.jpg",
+          specs: [
+            { label: "Species", value: "Oak" },
+            { label: "Style", value: "Wire Brushed" }
+          ] },
+          { name: "Jingle Bell", sku: "SS13", image: "ss13.jpg",
+          specs: [
+            { label: "Species", value: "Oak" },
+            { label: "Style", value: "Wire Brushed" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Snow", sku: "SS14", image: "ss14.jpg",
+          specs: [
+            { label: "Species", value: "Oak" },
+            { label: "Style", value: "Wire Brushed" }
+          ] },
+          { name: "Breeze", sku: "SS15", image: "ss15.jpg",
+          specs: [
+            { label: "Species", value: "Oak" },
+            { label: "Style", value: "Wire Brushed" }
+          ] },
+          { name: "Pearl", sku: "SS16", image: "ss16.jpg",
+          specs: [
+            { label: "Species", value: "Canadian Maple" },
+            { label: "Style", value: "Brushed Texture" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Shell", sku: "SS17", image: "ss17.jpg",
+          specs: [
+            { label: "Species", value: "Canadian Maple" },
+            { label: "Style", value: "Brushed Texture" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Echo", sku: "SS18", image: "ss18.jpg",
+          specs: [
+            { label: "Species", value: "Canadian Maple" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Summer", sku: "SS19", image: "ss19.jpg",
+          specs: [
+            { label: "Species", value: "Oak" }
+          ] },
+          { name: "Autumn", sku: "SS20", image: "ss20.jpg",
+          specs: [
+            { label: "Species", value: "Oak" }
+          ] }
+      ],
+    },
+    {
+      slug: "premier-express-galaxy",
+      title: "Premier / Express / Galaxy Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Oasis's distressed range, and the only part of the hardwood catalogue that is not oak: birch, walnut and maple on narrower boards. Nearly every spec changes from colour to colour, so they are listed against each one rather than at the top. Birch Mars is being discontinued.",
+      ownCopy: true,
+      colours: [
+          { name: "American Walnut Natural (Distressed)", sku: "D5-008C", image: "d5-008c.jpg",
+          specs: [
+            { label: "Species", value: "Distressed Walnut" },
+            { label: "Construction", value: "Engineered Hardwood Flooring" },
+            { label: "Board size", value: "9/16″ x 5″ Random Lengths up to 3′" },
+            { label: "Carton coverage", value: "28.70 Sq Ft" },
+            { label: "Installation", value: "Float, Nail Down or Glue" }
+          ] },
+          { name: "Maple D Amazon", sku: "D6-E03", image: "d6-e03.jpg",
+          specs: [
+            { label: "Species", value: "Maple" },
+            { label: "Style", value: "Distressed" },
+            { label: "Top layer cutting", value: "Rotary" },
+            { label: "Board size", value: "1/2″ x 6″ x up to 4′" },
+            { label: "Carton coverage", value: "27.5 Sq Ft" }
+          ] },
+          { name: "Maple D Old English", sku: "D6-E04", image: "d6-e04.jpg",
+          specs: [
+            { label: "Species", value: "Maple" },
+            { label: "Style", value: "Distressed" },
+            { label: "Top layer cutting", value: "Rotary" },
+            { label: "Board size", value: "1/2″ x 6″ x up to 4′" },
+            { label: "Carton coverage", value: "27.5 Sq Ft" }
+          ] },
+          { name: "Birch Mars", sku: "D65-OT04", image: "d65-ot04.jpg",
+          specs: [
+            { label: "Species", value: "Distressed Birch" },
+            { label: "Construction", value: "Engineered Hardwood Flooring" },
+            { label: "Board size", value: "1/2″ x 6 1/2″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "30 Sq Ft" },
+            { label: "Installation", value: "Float, Nail Down or Glue" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Birch Jupiter", sku: "D65-OT05", image: "d65-ot05.jpg",
+          specs: [
+            { label: "Species", value: "Distressed Birch" },
+            { label: "Construction", value: "Engineered Hardwood Flooring" },
+            { label: "Board size", value: "1/2″ x 6 1/2″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "30 Sq Ft" },
+            { label: "Installation", value: "Float, Nail Down or Glue" }
+          ] },
+          { name: "Walnut Earth", sku: "D65-OT15", image: "d65-ot15.jpg",
+          specs: [
+            { label: "Species", value: "Distressed Walnut" },
+            { label: "Construction", value: "Engineered Hardwood Flooring" },
+            { label: "Board size", value: "1/2″ x 6 1/2″ Random Lengths 3.5′-7′" },
+            { label: "Carton coverage", value: "30 Sq Ft" },
+            { label: "Installation", value: "Float, Nail Down or Glue" }
+          ] },
+          { name: "American Walnut Natural (Smooth)", sku: "S5-003C", image: "s5-003c.jpg",
+          specs: [
+            { label: "Species", value: "Smooth Walnut" },
+            { label: "Construction", value: "Engineered Hardwood Flooring" },
+            { label: "Board size", value: "1/2″ x 5″ Random Lengths up to 3′" },
+            { label: "Carton coverage", value: "28.70 Sq Ft" },
+            { label: "Installation", value: "Float, Nail Down or Glue" }
+          ] }
+      ],
+    },
+    {
+      slug: "rainbow",
+      title: "Rainbow Collection",
+      line: "rainbow-spc",
+      category: "luxury-vinyl",
+      description: "Not wood: Rainbow is Oasis's SPC, a rigid vinyl core with the pad already bonded to the back, so it lays over most subfloors without separate underlayment. Four colours on a 7″ x 48″ 5.5mm board with a 12 mil wear layer, and Off White on a larger 9″ x 60″ 6.5mm board with 20 mil. Three of the five are being discontinued.",
+      ownCopy: true,
+      specs: [
+        { label: "Material", value: "SPC (stone-polymer composite) rigid core" }
+      ],
+      colours: [
+          { name: "Cypress", sku: "SPC013", image: "spc013.jpg",
+          specs: [
+            { label: "Board size", value: "7″ x 48″ x 5.5mm (4mm+1.5mm Pad)" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Carton coverage", value: "23.64 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Wheat", sku: "SPC512", image: "spc512.jpg",
+          specs: [
+            { label: "Board size", value: "7″ x 48″ x 5.5mm (4mm+1.5mm Pad)" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Carton coverage", value: "23.64 Sq Ft" }
+          ] },
+          { name: "Vineyard", sku: "SPC691B", image: "spc691b.jpg",
+          specs: [
+            { label: "Board size", value: "7″ x 48″ x 5.5mm (4mm+1.5mm Pad)" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Carton coverage", value: "23.64 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Starry Night", sku: "SPC692B", image: "spc692b.jpg",
+          specs: [
+            { label: "Board size", value: "7″ x 48″ x 5.5mm (4mm+1.5mm Pad)" },
+            { label: "Wear layer", value: "12 mil" },
+            { label: "Carton coverage", value: "23.64 Sq Ft" },
+            { label: "Availability", value: "Being discontinued by Oasis — check with us before ordering" }
+          ] },
+          { name: "Off White", sku: "SPC9202N", image: "spc9202n.jpg",
+          specs: [
+            { label: "Board size", value: "9″ x 60″ x 6.5mm (5mm+1.5mm Pad)" },
+            { label: "Wear layer", value: "20 mil" },
+            { label: "Carton coverage", value: "22.36 Sq Ft" }
+          ] }
+      ],
+    },
     ],
   },
   {
@@ -3951,6 +4638,2246 @@ export const brands: Brand[] = [
           ] }
       ],
     }
+    ],
+  },
+  {
+    slug: 'urban-floor',
+    name: 'Urban Floor',
+    site: 'https://www.urbanfloor.com',
+    blurb:
+      'Engineered hardwood in six collections, almost all of it European oak — from a 5\u2033 board up to a 15 3/4\u2033 Signature plank, plus herringbone and chevron. Widths, thicknesses and wear layers vary a lot between collections, so each one lists its own.',
+    imageDir: 'urban',
+    lines: [
+      { key: "engineered", label: "Engineered Hardwood", category: "hardwood" },
+    ],
+    collections: [
+    {
+      slug: "urban-lifestyle",
+      title: "Urban Lifestyle Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Four boards, and the only Urban Floor collection here that is not all oak: American walnut, birch and hickory alongside one European oak. Width, thickness and wear layer all change from colour to colour, so they are listed against each one rather than at the top.",
+      ownCopy: true,
+      specs: [
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Installation", value: "Float, Glue, Nail/Staple" }
+      ],
+      colours: [
+          { name: "Elephant", sku: "SA-1907", image: "sa-1907.jpg", room: "sa-1907-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Structure", value: "Engineered with HDF Core and Poplar Back Layer" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Lacquered Finish / Wirebrushed Texture" },
+            { label: "Width", value: "7.5\" (nominal)" },
+            { label: "Length", value: "From 28\" to 6.2\" (74 3/4\") random" },
+            { label: "Thickness", value: "1/2\" (nominal)" },
+            { label: "Wear layer", value: "1.2 mm" },
+            { label: "Carton coverage", value: "23.19 sq ft" },
+            { label: "Warranty", value: "25 Year Finish Warranty" }
+          ] },
+          { name: "Walnut White Mist", sku: "EX-WW318", image: "ex-ww318.jpg", room: "ex-ww318-room.jpg",
+          specs: [
+            { label: "Species", value: "American Walnut" },
+            { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+            { label: "Shade", value: "Medium / Red" },
+            { label: "Finish", value: "Lacquered Finish / Smooth Texture / Wirebrushed Texture" },
+            { label: "Width", value: "5\"" },
+            { label: "Length", value: "Random, up to 48\"" },
+            { label: "Thickness", value: "9/16\" (nominal)" },
+            { label: "Wear layer", value: "3 mm (nominal)" },
+            { label: "Carton coverage", value: "23 sq ft" },
+            { label: "Warranty", value: "35 Year Finish Warranty" }
+          ] },
+          { name: "Birch Storm", sku: "EX-ST319", image: "ex-st319.jpg", room: "ex-st319-room.jpg",
+          specs: [
+            { label: "Species", value: "Birch" },
+            { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+            { label: "Shade", value: "Gray / Medium" },
+            { label: "Finish", value: "Lacquered Finish / Smooth Texture" },
+            { label: "Width", value: "5\"" },
+            { label: "Length", value: "Random, up to 48\"" },
+            { label: "Thickness", value: "9/16\" (nominal)" },
+            { label: "Wear layer", value: "3 mm (nominal)" },
+            { label: "Carton coverage", value: "23 sq ft" },
+            { label: "Warranty", value: "35 Year Finish Warranty" }
+          ] },
+          { name: "Hickory Cloud 9", sku: "EX-HC316", image: "ex-hc316.jpg", room: "ex-hc316-room.jpg",
+          specs: [
+            { label: "Species", value: "American Hickory" },
+            { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+            { label: "Shade", value: "Gray / Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Lacquered Finish / Smooth Texture / Wirebrushed Texture" },
+            { label: "Width", value: "5\"" },
+            { label: "Length", value: "Random, up to 83\"" },
+            { label: "Thickness", value: "9/16\" (nominal)" },
+            { label: "Wear layer", value: "3 mm (nominal)" },
+            { label: "Carton coverage", value: "23 sq ft" },
+            { label: "Warranty", value: "35 Year Finish Warranty" }
+          ] }
+      ],
+    },
+    {
+      slug: "chene",
+      title: "Chêne Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "European oak at 7.5″ wide on a 1/2″ board with a 2 mm wear layer, wire-brushed and lacquered, in random lengths up to 86″. Six colours, every one of them named after a wine.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+        { label: "Shade", value: "Light" },
+        { label: "Texture", value: "Brushed" },
+        { label: "Finish", value: "Lacquered Finish / Wirebrushed Texture" },
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Width", value: "7.5\"" },
+        { label: "Length", value: "Random up to 86\"" },
+        { label: "Thickness", value: "1/2\" (nominal)" },
+        { label: "Wear layer", value: "2 mm (nominal)" },
+        { label: "Installation", value: "Float, Glue, Nail/Staple" },
+        { label: "Carton coverage", value: "27 sq ft" },
+        { label: "Warranty", value: "35 Year Finish Warranty" }
+      ],
+      colours: [
+          { name: "Barbera", sku: "CHE-652-BAR", image: "che-652-bar.jpg", room: "che-652-bar-room.jpg" },
+          { name: "Prosecco", sku: "CHE-651-PRO", image: "che-651-pro.jpg", room: "che-651-pro-room.jpg" },
+          { name: "Syrah", sku: "CHE-650-SYR", image: "che-650-syr.jpg", room: "che-650-syr-room.jpg" },
+          { name: "Madeira", sku: "CHE-649-MDR", image: "che-649-mdr.jpg", room: "che-649-mdr-room.jpg" },
+          { name: "Champagne", sku: "CHE-643-CHM", image: "che-643-chm.jpg", room: "che-643-chm-room.jpg" },
+          { name: "Dolcetto", sku: "CHE-642-DLC", image: "che-642-dlc.jpg", room: "che-642-dlc-room.jpg" }
+      ],
+    },
+    {
+      slug: "villa-caprisi",
+      title: "Villa Caprisi Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Ultra-wide European oak — 9.5″ across on a 5/8″ board with a 4 mm wear layer, in lengths up to 7 ft 3 in. Eight colours, named after Italian towns and regions.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+        { label: "Finish", value: "Lacquered Finish / Wirebrushed Texture" },
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Width", value: "9.5\"" },
+        { label: "Length", value: "Up to 7' 3\" (87\")" },
+        { label: "Thickness", value: "5/8\" (nominal)" },
+        { label: "Wear layer", value: "4 mm (nominal)" },
+        { label: "Installation", value: "Float, Glue, Nail/Staple" },
+        { label: "Carton coverage", value: "34.11 sq ft" },
+        { label: "Warranty", value: "35 Year Finish Warranty" }
+      ],
+      colours: [
+          { name: "Avellino", sku: "VCA-821", image: "vca-821.jpg", room: "vca-821-room.jpg",
+          specs: [
+            { label: "Shade", value: "Dark" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Umbria", sku: "VCU-820", image: "vcu-820.jpg", room: "vcu-820-room.jpg",
+          specs: [
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Ravenna", sku: "VCR-818", image: "vcr-818.jpg", room: "vcr-818-room.jpg",
+          specs: [
+            { label: "Shade", value: "Gray / Light" }
+          ] },
+          { name: "Palermo", sku: "VCP-817", image: "vcp-817.jpg", room: "vcp-817-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Modena", sku: "VCM-816", image: "vcm-816.jpg", room: "vcm-816-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Lazio", sku: "VCL-801", image: "vcl-801.jpg", room: "vcl-801-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Carrara", sku: "VCC-819", image: "vcc-819.jpg", room: "vcc-819-room.jpg",
+          specs: [
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" }
+          ] },
+          { name: "Brindisi", sku: "VCB-808", image: "vcb-808.jpg", room: "vcb-808-room.jpg",
+          specs: [
+            { label: "Shade", value: "Dark / Gray" }
+          ] }
+      ],
+    },
+    {
+      slug: "prima-lusso",
+      title: "Prima Lusso Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Prime-grade oak on a 3/4″ eight-ply engineered core, 9.5″ wide, finished with Bona natural UV urethane and backed by a lifetime structural warranty. Four colours. Urban Floor publishes no species for this collection — the core is listed as a birch, poplar and eucalyptus mix, and their own copy describes the surface as prime-grade oak.",
+      ownCopy: true,
+      specs: [
+        { label: "Structure", value: "8 Cross-ply Engineered, Birch, Poplar & Eucalyptus Mix" },
+        { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Width", value: "9.5\"" },
+        { label: "Length", value: "Up to 7 ft." },
+        { label: "Thickness", value: "3/4\" (nominal)" },
+        { label: "Wear layer", value: "4 mm" },
+        { label: "Installation", value: "Float, Glue, Nail/Staple" },
+        { label: "Carton coverage", value: "34.11 sq ft" },
+        { label: "Warranty", value: "35 Year Finish Warranty / Lifetime Structural Warranty" }
+      ],
+      colours: [
+          { name: "Stella", sku: "PLC-STELLA", image: "plc-stella.jpg", room: "plc-stella-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" }
+          ] },
+          { name: "Tesoro", sku: "PLC-TESORO", image: "plc-tesoro.jpg", room: "plc-tesoro-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" }
+          ] },
+          { name: "Lucente", sku: "PLC-LUCENTE", image: "plc-lucente.jpg", room: "plc-lucente-room.jpg",
+          specs: [
+            { label: "Shade", value: "Medium" }
+          ] },
+          { name: "Zenith", sku: "PLC-ZENITH", image: "plc-zenith.jpg", room: "plc-zenith-room.jpg",
+          specs: [
+            { label: "Shade", value: "Light" }
+          ] }
+      ],
+    },
+    {
+      slug: "lartiste",
+      title: "L'Artiste by Timbertop Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Named after French painters, on the thickest boards Urban Floor makes: 13/16″ with a 6 mm wear layer at 9.5″ wide, in random lengths up to 8 feet, and a 50-year finish warranty. Degas and Chavannes are the two exceptions — a 3/4″ board at 8.625″ wide. Twelve colours.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Wear layer", value: "6 mm (nominal)" },
+        { label: "Warranty", value: "50 Year Finish Warranty" }
+      ],
+      colours: [
+          { name: "Sisley", sku: "ART-SISLEY Plus", image: "art-sisley-plus.jpg", room: "art-sisley-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Bonnard", sku: "ART-BONNARD PLUS", image: "art-bonnard-plus.jpg", room: "art-bonnard-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Marquet", sku: "ART-MARQUET Plus", image: "art-marquet-plus.jpg", room: "art-marquet-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Chantereau", sku: "ART-CHANTEREAU Plus", image: "art-chantereau-plus.jpg", room: "art-chantereau-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Rousseau", sku: "ART-ROUSSEAU Plus", image: "art-rousseau-plus.jpg", room: "art-rousseau-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Dark" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Monet", sku: "ART-MONET Plus", image: "art-monet-plus.jpg", room: "art-monet-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Matisse", sku: "ART-MATISSE Plus", image: "art-matisse-plus.jpg", room: "art-matisse-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Lorrain", sku: "ART-LORRAIN Plus", image: "art-lorrain-plus.jpg", room: "art-lorrain-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Degas", sku: "ART-DEGAS", image: "art-degas.jpg", room: "art-degas-room.jpg",
+          specs: [
+            { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "8.625\"" },
+            { label: "Length", value: "85% up to 87\"" },
+            { label: "Thickness", value: "3/4\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "20.84 sq ft" }
+          ] },
+          { name: "Bellini", sku: "ART-BELLINI Plus", image: "art-bellini-plus.jpg", room: "art-bellini-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Bazille", sku: "ART-BAZILLE Plus", image: "art-bazille-plus.jpg", room: "art-bazille-plus-room.jpg",
+          specs: [
+            { label: "Structure", value: "Cross-Finger Core" },
+            { label: "Shade", value: "Light / Red" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\", Random" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Chavannes", sku: "ART-1610CV", image: "art-1610cv.jpg", room: "art-1610cv-room.jpg",
+          specs: [
+            { label: "Structure", value: "Multi-Ply Cross Grain Core" },
+            { label: "Shade", value: "Light / Red" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "8.625\"" },
+            { label: "Length", value: "85% up to 87\"" },
+            { label: "Thickness", value: "3/4\" (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "31.26 sq ft" }
+          ] }
+      ],
+    },
+    {
+      slug: "timbertop",
+      title: "Timbertop Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Four formats under one name: eight wide planks at 9.5″, eight herringbone at 4 3/4″, two chevron at 11.5″, and three Signature boards 13 1/2″ to 15 3/4″ wide in lengths up to 13 feet. Every colour says which format it is. All European oak bar one, Douglas Fir Prima.",
+      ownCopy: true,
+      specs: [
+        { label: "Structure", value: "Cross-Finger Core" },
+        { label: "Edge", value: "Micro Bevelled" },
+        { label: "Warranty", value: "35 Year Finish Warranty" }
+      ],
+      colours: [
+          { name: "Douglas Fir Prima", sku: "DOUGLAS FIR PRIMA", image: "douglas-fir-prima.jpg", room: "douglas-fir-prima-room.jpg",
+          specs: [
+            { label: "Format", value: "Signature" },
+            { label: "Species", value: "Douglas Fir" },
+            { label: "Shade", value: "Light" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "13 1/2\"" },
+            { label: "Length", value: "Up to 13'" },
+            { label: "Thickness", value: "7/8\"" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Tongue & Groove" },
+            { label: "Carton coverage", value: "29.28 sq ft" },
+            { label: "Ultra-long planks", value: "Yes" }
+          ] },
+          { name: "Signature Absolute", sku: "SIGNATURE ABSOLUTE", image: "signature-absolute.jpg", room: "signature-absolute-room.jpg",
+          specs: [
+            { label: "Format", value: "Signature" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Light" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "15 3/4\"" },
+            { label: "Length", value: "Up to 13'" },
+            { label: "Thickness", value: "7/8\"" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Tongue & Groove" },
+            { label: "Carton coverage", value: "34.44 sq ft" },
+            { label: "Ultra-long planks", value: "Yes" }
+          ] },
+          { name: "Signature St. Moritz", sku: "SIGNATURE ST. MORITZ", image: "signature-st-moritz.jpg", room: "signature-st-moritz-room.jpg",
+          specs: [
+            { label: "Format", value: "Signature" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Handground Texture / Smooth Texture" },
+            { label: "Width", value: "15 3/4\"" },
+            { label: "Length", value: "Up to 13'" },
+            { label: "Thickness", value: "7/8\"" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Tongue & Groove" },
+            { label: "Carton coverage", value: "34.44 sq ft" }
+          ] },
+          { name: "Absolute Herringbone", sku: "ABSOLUTE HERRINGBONE", image: "absolute-herringbone.jpg", room: "absolute-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Light" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Vail Herringbone", sku: "VAIL HERRINGBONE", image: "vail-herringbone.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Gray / Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Treviso Herringbone", sku: "TREVISO HERRINGBONE", image: "treviso-herringbone.jpg", room: "treviso-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Dark" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Biarritz Herringbone", sku: "BIARRITZ HERRINGBONE", image: "biarritz-herringbone.jpg", room: "biarritz-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "St. Moritz Herringbone", sku: "ST MORITZ HERRINGBONE", image: "st-moritz-herringbone.jpg", room: "st-moritz-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Savona Herringbone", sku: "SAVONA HERRINGBONE", image: "savona-herringbone.jpg", room: "savona-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Mauritius Herringbone", sku: "MAURITIUS HERRINGBONE", image: "mauritius-herringbone.jpg", room: "mauritius-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Lucca Herringbone", sku: "LUCCA HERRINGBONE", image: "lucca-herringbone.jpg", room: "lucca-herringbone-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "4 3/4\"" },
+            { label: "Length", value: "33 1/16\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "8.68 sq ft" }
+          ] },
+          { name: "Vail", sku: "LTC-VAIL", image: "ltc-vail.jpg", room: "ltc-vail-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Gray / Light" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Treviso", sku: "LTC-TREVISO", image: "ltc-treviso.jpg", room: "ltc-treviso-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Dark" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "St. Moritz", sku: "LTC-ST MORITZ", image: "ltc-st-moritz.jpg", room: "ltc-st-moritz-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Handground Texture / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Savona", sku: "LTC-SAVONA", image: "ltc-savona.jpg", room: "ltc-savona-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Dark" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Mauritius", sku: "LTC-MAURITIUS", image: "ltc-mauritius.jpg", room: "ltc-mauritius-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Gray / Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Lucca", sku: "LTC-LUCCA", image: "ltc-lucca.jpg", room: "ltc-lucca-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Brushed" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Wirebrushed Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Absolute", sku: "LTC-ABSOLUTE", image: "ltc-absolute.jpg", room: "ltc-absolute-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Light" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Biarritz", sku: "LTC-BIARRITZ", image: "ltc-biarritz.jpg", room: "ltc-biarritz-room.jpg",
+          specs: [
+            { label: "Format", value: "Lifestyle" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Bona® Natural UV Urethane / Smooth Texture" },
+            { label: "Width", value: "9.5\"" },
+            { label: "Length", value: "Up to 96\"" },
+            { label: "Thickness", value: "13/16\" (nominal)" },
+            { label: "Wear layer", value: "6 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "25.32 sq ft" }
+          ] },
+          { name: "Courchevel", sku: "CTC-203", image: "ctc-203.jpg", room: "ctc-203-room.jpg",
+          specs: [
+            { label: "Format", value: "Chevron" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Gray / Medium" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Smooth Texture / UV Oiled finish" },
+            { label: "Width", value: "11.5\"" },
+            { label: "Length", value: "57\" Fixed lengths" },
+            { label: "Thickness", value: "3/4\" (nominal)" },
+            { label: "Wear layer", value: "5.5 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "18.10 sq ft" }
+          ] },
+          { name: "Smoked Oak Rustic", sku: "CTC-201", image: "ctc-201.jpg", room: "ctc-201-room.jpg",
+          specs: [
+            { label: "Format", value: "Chevron" },
+            { label: "Species", value: "European Oak" },
+            { label: "Shade", value: "Dark" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Finish", value: "Smooth Texture / UV Oiled finish" },
+            { label: "Width", value: "11.5\"" },
+            { label: "Length", value: "57\" Fixed lengths" },
+            { label: "Thickness", value: "3/4\" (nominal)" },
+            { label: "Wear layer", value: "5.5 mm (nominal)" },
+            { label: "Installation", value: "Float, Glue, Nail/Staple" },
+            { label: "Carton coverage", value: "18.10 sq ft" }
+          ] }
+      ],
+    },
+    ],
+  },
+  {
+    slug: 'reward-flooring',
+    name: 'Reward Flooring',
+    site: 'https://rewardflooring.com',
+    blurb:
+      'Thirteen hardwood collections \u2014 twelve engineered, from a 3/8\u2033 board up to a 9-1/2\u2033 wide plank with a 4 mm sawn wear layer, plus Heritage, which is solid North American oak and maple. Every collection carries a lifetime structural warranty.',
+    imageDir: 'reward',
+    lines: [
+      { key: "engineered", label: "Engineered Hardwood", category: "hardwood" },
+      { key: "solid", label: "Solid Hardwood", category: "hardwood" },
+    ],
+    collections: [
+    {
+      slug: "terreno",
+      title: "Terreno Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Introducing Terreno, the companion to our beloved Urbano collection. Terreno showcases the charm of European Oak in a rustic grade, boasting impressively wide 9-1/2\" planks, a robust 4mm sawn wear layer, and consistently long boards. Its subtly wire-brushed texture delicately highlights the innate grain patterns of Oak, while a captivating neutral color palette graces each plank. In every aspect, Terreno perfectly embodies Reward Flooring's commitment to delivering the harmonious blend of luxury and affordability, where you can indulge in the luxury of beautiful hardwood floors without compromising on value.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Wire Brushed" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "9-1/2\"" },
+        { label: "Length", value: "RL 23\" - 86\" (70% full)" },
+        { label: "Wear layer", value: "4mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Nera", sku: "REW5895TENE", image: "rew5895tene.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Conte", sku: "REW5895TECT", image: "rew5895tect.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Sila", sku: "REW5895TESL", image: "rew5895tesl.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Fiori", sku: "REW5895TEFR", image: "rew5895tefr.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Sesia", sku: "REW5895TESS", image: "rew5895tess.jpg" },
+          { name: "Diano", sku: "REW5895TEDN", image: "rew5895tedn.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] }
+      ],
+    },
+    {
+      slug: "urbano",
+      title: "Urbano Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Meet Urbano, the sister to our gorgeous Terreno collection. Urbano brings you the timeless elegance of wide-plank 9-1/2\" European Oak flooring in a Light Rustic grade, boasting fewer and smaller knots compared to most others in its class. Enhanced by a generous 4mm thick sawn wear layer, a palette of gentle, neutral hues, and a luxurious smooth finish, Urbano epitomizes accessible luxury. Its understated character provides just enough reminder that it's crafted entirely from 100% natural wood, without the more busy look of a fully rustic grade material.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Light Rustic" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "9-1/2\"" },
+        { label: "Length", value: "RL 23\" - 86\" (50% full)" },
+        { label: "Wear layer", value: "4mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Palermo", sku: "REW5895URPM", image: "rew5895urpm.jpg" },
+          { name: "Ravenna", sku: "REW5895URRV", image: "rew5895urrv.jpg", room: "rew5895urrv-room.jpg" },
+          { name: "Amalfi", sku: "REW5895URAF", image: "rew5895uraf.jpg", room: "rew5895uraf-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Milano", sku: "REW5895URML", image: "rew5895urml.jpg" },
+          { name: "Napoli", sku: "REW5895URNP", image: "rew5895urnp.jpg" },
+          { name: "Genoa", sku: "REW5895URGN", image: "rew5895urgn.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] }
+      ],
+    },
+    {
+      slug: "costa",
+      title: "Costa Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Enjoy the breezy freshness of this coastal take on the rustic Old World elegance of wide-plank European Oak. The Costa Collection's natural gray, taupe and caramel tones impart an airy, expansive feeling to virtually any décor. Gentle distressing and thick wear layers insure decades of care-free enjoyment. Rustic Grade hardwood. Ultra-matte UV Urethane finish",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Subtle hand-scrape, wire-brushed" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "RL 23\" - 75\" (67% full)" },
+        { label: "Wear layer", value: "4mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV urethane w/ Aluminum Oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Capri", sku: "REW5875COCP", image: "rew5875cocp.jpg" },
+          { name: "Luna", sku: "REW5875COLU", image: "rew5875colu.jpg" },
+          { name: "Vasto", sku: "REW5875COVS", image: "rew5875covs.jpg" },
+          { name: "Conero", sku: "REW5875COCN", image: "rew5875cocn.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Nicola", sku: "REW5875CONC", image: "rew5875conc.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Testa", sku: "REW5875COTS", image: "rew5875cots.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Ancona", sku: "REW5875COAC", image: "rew5875coac.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Vela", sku: "REW5875COVL", image: "rew5875covl.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Mannu", sku: "REW5875COMU", image: "rew5875comu.jpg" },
+          { name: "Leone", sku: "REW5875COLN", image: "rew5875coln.jpg" },
+          { name: "Pelosa", sku: "REW5875COPE", image: "rew5875cope.jpg", room: "rew5875cope-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] }
+      ],
+    },
+    {
+      slug: "mill-creek",
+      title: "Mill Creek Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Textured with genuine bandsaw marks straight from the sawmill, and colored with all-natural aging effects, the Mill Creek Collection offers the authentic look and feel of a reclaimed wood floor. Topped with a durable ultra-matte UV urethane, Mill Creek floors speak of generations past and will last for generations to come. A great option for walls as well!",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Country" },
+        { label: "Texture", value: "Reclaimed look - bandsaw marks, natural patina & water marks, micro-beveled edges" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "RL 23\" - 75\" (70% full)" },
+        { label: "Wear layer", value: "4mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV urethane w/ Aluminum Oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Woodson", sku: "REW5875MCEOWS", image: "rew5875mceows.jpg", room: "rew5875mceows-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Hopkins", sku: "REW5875MCEOHK", image: "rew5875mceohk.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Berwick", sku: "REW5875MCEOBW", image: "rew5875mceobw.jpg" },
+          { name: "Stratton", sku: "REW5875MCEOST", image: "rew5875mceost.jpg", room: "rew5875mceost-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Nichols", sku: "REW5875MCEONC", image: "rew5875mceonc.jpg" },
+          { name: "Coburn", sku: "REW5875MCEOCO", image: "rew5875mceoco.jpg" },
+          { name: "Sanborn", sku: "REW5875MCEOSB", image: "rew5875mceosb.jpg", room: "rew5875mceosb-room.jpg" },
+          { name: "Hatch", sku: "REW5875MCEOHC", image: "rew5875mceohc.jpg" },
+          { name: "Fowler", sku: "REW5875MCEOFW", image: "rew5875mceofw.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] }
+      ],
+    },
+    {
+      slug: "sylvania",
+      title: "Sylvania Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "The Sylvania Collection offers Character White Oak and Walnut with a sawn, resandable surface in an array of colors that blends both modern European and classic American aesthetics. Each Sylvania board is hand-stained by an experienced craftsmen to achieve a more rich, subtly layered color than standard machine staining. Featuring precision milling and a silky, ultra-matte urethane finish from Germany.",
+      specs: [
+        { label: "Grade", value: "Character" },
+        { label: "Thickness", value: "9/16\"" },
+        { label: "Width", value: "7\"" },
+        { label: "Length", value: "RL 17\" - 84\" (25% full)" },
+        { label: "Wear layer", value: "3mm" },
+        { label: "Backing", value: "Lumber Core" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "White Oak Potter", sku: "REW9167SVPT", image: "rew9167svpt.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "White Oak Butler", sku: "REW9167SVBU", image: "rew9167svbu.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "Walnut Natural", sku: "REW9167SVWN", image: "rew9167svwn.jpg",
+          specs: [
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Smooth" }
+          ] },
+          { name: "White Oak Fayette", sku: "REW9167SVFY", image: "rew9167svfy.jpg", room: "rew9167svfy-room.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "White Oak Blair", sku: "REW9167SVBL", image: "rew9167svbl.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "White Oak Cambria", sku: "REW9167SVCB", image: "rew9167svcb.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "Walnut Clarion", sku: "REW9167SVWC", image: "rew9167svwc.jpg",
+          specs: [
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Smooth" }
+          ] }
+      ],
+    },
+    {
+      slug: "europa",
+      title: "Europa Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Made in Europe with uncompromising quality, the Europa Collection offers classic Scandinavian styling. These floors feature consistently long planks in Prime Grade that is virtually free of knots, for an elegant, uniform look. The smooth European Oak floors are offered in subtle, light colors that bring a clean, modern, vibrant look to any space, finished off with a durable ultra-matte urethane finish.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Prime" },
+        { label: "Thickness", value: "9/16\"" },
+        { label: "Width", value: "5-1/2\"" },
+        { label: "Length", value: "RL 23\" - 86\" (67% full)" },
+        { label: "Wear layer", value: "3.5mm" },
+        { label: "Finish", value: "UV Urethane w/ Aluminum Oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Elbe", sku: "REW916512EUEL", image: "rew916512euel.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth, micro-beveled edges" },
+            { label: "Backing", value: "Lumber Core" }
+          ] },
+          { name: "Loire", sku: "REW916512EULR", image: "rew916512eulr.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth, micro-beveled edges" },
+            { label: "Backing", value: "3 Ply Lumber" }
+          ] },
+          { name: "Tiber", sku: "REW916512EUTB", image: "rew916512eutb.jpg",
+          specs: [
+            { label: "Texture", value: "Wire-Brush, micro-beveled edges" },
+            { label: "Backing", value: "3 Ply Lumber" }
+          ] },
+          { name: "Rhine", sku: "REW916512EURH", image: "rew916512eurh.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth, micro-beveled edges" },
+            { label: "Backing", value: "3 Ply Lumber" }
+          ] },
+          { name: "Sava", sku: "REW916512EUSV", image: "rew916512eusv.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth, micro-beveled edges" },
+            { label: "Backing", value: "3 Ply Lumber" }
+          ] }
+      ],
+    },
+    {
+      slug: "islands",
+      title: "Islands Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "An upgrade to Reward's popular Shores Collection, the Islands Collection features wider and longer planks than the original classic. \"Modern luxury\" best describes this gorgeous range of colors achieved through our advanced smoking and staining technologies. These techniques result in a subtle, naturally aged appearance, with a wide range of colors to suit virtually any residential or commercial aesthetic.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Wire Brushed" },
+        { label: "Thickness", value: "1/2\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "RL 23\" - 82\" (60% full)" },
+        { label: "Wear layer", value: "2mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Barbados", sku: "REW1275ISBB", image: "rew1275isbb.jpg" },
+          { name: "Cayman", sku: "REW1275ISCM", image: "rew1275iscm.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Curacao", sku: "REW1275ISCC", image: "rew1275iscc.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Nevis", sku: "REW1275ISNV", image: "rew1275isnv.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Aruba", sku: "REW1275ISAR", image: "rew1275isar.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Trinidad", sku: "REW1275ISTR", image: "rew1275istr.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] },
+          { name: "Tortola", sku: "REW1275ISTT", image: "rew1275istt.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked" }
+          ] }
+      ],
+    },
+    {
+      slug: "provence-iii",
+      title: "Provence III Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "The latest update to our renowned Provence series, Provence III takes this line to new heights with a longer mix of plank lengths and gorgeous new colors that meet today's demand for more neutral, natural hues. Stately 7.5\" wide boards are well suited to today's open floor plans, while the updated colors add inviting sophistication. Provence III offers quality, luxury, wide-plank flooring at a value unexpected for engineered hardwood flooring of this caliber.",
+      specs: [
+        { label: "Grade", value: "Rustic" },
+        { label: "Thickness", value: "1/2\"" },
+        { label: "Wear layer", value: "2mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane Finish w/Aluminum Oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "European Oak Auvare", sku: "REW1275P3AU", image: "rew1275p3au.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Auvare Herringbone", sku: "REW12434P3AUHB", image: "rew12434p3auhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Cheval", sku: "REW1275P3CV", image: "rew1275p3cv.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Cheval Herringbone", sku: "REW12434P3CVHB", image: "rew12434p3cvhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak La Bonde", sku: "", image: "provence-iii-european-oak-la-bonde.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak La Bonde Herringbone", sku: "REW12434P3LBHB", image: "rew12434p3lbhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak La Garde", sku: "REW1275P3LG", image: "rew1275p3lg.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak La Garde Herringbone", sku: "REW12434P3LGHB", image: "rew12434p3lghb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Lauron", sku: "REW1275P3LN", image: "rew1275p3ln.jpg", room: "rew1275p3ln-room.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Lauron Herringbone", sku: "REW12434P3LNHB", image: "rew12434p3lnhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Reverie", sku: "REW1275P3RR", image: "rew1275p3rr.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Reverie Herringbone", sku: "REW12434P3RRHB", image: "rew12434p3rrhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Rousset", sku: "REW1275P3RS", image: "rew1275p3rs.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Rousset Herringbone", sku: "REW12434P3RSHB", image: "rew12434p3rshb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Tartonne", sku: "REW1275P3TR", image: "rew1275p3tr.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue Down, Nail + Glue, or Float" }
+          ] },
+          { name: "European Oak Tartonne Herringbone", sku: "REW12434P3TRHB", image: "rew12434p3trhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue Down, Nail + Glue, or Float" }
+          ] },
+          { name: "European Oak Venelle", sku: "REW1275P3VL", image: "rew1275p3vl.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "European Oak Venelle Herringbone", sku: "REW12434P3VLHB", image: "rew12434p3vlhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "European Oak" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Hickory Pelisan", sku: "REW1275P3HPE", image: "rew1275p3hpe.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "Hickory" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Hickory Pelisan Herringbone", sku: "REW12434P3HPEHB", image: "rew12434p3hpehb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "Hickory" },
+            { label: "Texture", value: "Wire-brushed finish" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Walnut Archail", sku: "REW1275P3WA", image: "rew1275p3wa.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Hand-scraped" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Walnut Archail Herringbone", sku: "REW12434P3WARHB", image: "rew12434p3warhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Hand-scraped" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Walnut Pierlas", sku: "REW1275P3WPL", image: "rew1275p3wpl.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Width", value: "7-1/2\"" },
+            { label: "Length", value: "RL 20\"-75\" (62% full)" },
+            { label: "Installation", value: "Glue Down, Nail + Glue, or Float" }
+          ] },
+          { name: "Walnut Pierlas Herringbone", sku: "REW12434P3WPLHB", image: "rew12434p3wplhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Species", value: "Walnut" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "24\"" },
+            { label: "Installation", value: "Glue Down, Nail + Glue, or Float" }
+          ] }
+      ],
+    },
+    {
+      slug: "camino-ii",
+      title: "Camino II Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Reward Camino II Collection offers a compilation of today's most popular American species in a wide color palette ranging from light brown to deep charcoal. Subtle hand-scraping and natural time-worn distressing give your home a casual, comfortable appeal.",
+      specs: [
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Hand Scraped" },
+        { label: "Thickness", value: "1/2\"" },
+        { label: "Width", value: "5\"" },
+        { label: "Length", value: "RL (16\"-71\")" },
+        { label: "Wear layer", value: "2mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "Anti-scratch finish with Aluminum Oxide" },
+        { label: "Sheen", value: "Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Maple Natural", sku: "REW125C2M", image: "rew125c2m.jpg",
+          specs: [
+            { label: "Species", value: "Maple" }
+          ] },
+          { name: "Hickory Natural", sku: "REW125C2H", image: "rew125c2h.jpg",
+          specs: [
+            { label: "Species", value: "Hickory" }
+          ] },
+          { name: "Maple Stirrup", sku: "REW125C2MS", image: "rew125c2ms.jpg", room: "rew125c2ms-room.jpg",
+          specs: [
+            { label: "Species", value: "Maple" }
+          ] },
+          { name: "Maple Bourbon", sku: "REW125C2MB", image: "rew125c2mb.jpg",
+          specs: [
+            { label: "Species", value: "Maple" }
+          ] }
+      ],
+    },
+    {
+      slug: "avalon",
+      title: "Avalon Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Authentic wood at a \"plastic\" wood price. What do we mean by that? Reward's Avalon collection is genuine wide plank hardwood flooring at a price that competes with the plastic 'wood look' Rigid Composite floors that have flooded the market in recent years. Real wood flooring increases the value of your home, and Avalon lets you to do that at an exceptional value. Each authentic wood plank is unique and tells its own story, avoiding the repeating patterns and \"plastic feel\" of Rigid Composite floors that scream \"artificial.\" See and feel the rustic charm and natural variation of real Avalon wood floors for yourself.",
+      specs: [
+        { label: "Texture", value: "Wire-brushed" },
+        { label: "Thickness", value: "3/8\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "RL (16\"-82\")" },
+        { label: "Wear layer", value: "1.5mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "European Oak Tristan", sku: "REW3875AVTS", image: "rew3875avts.jpg", room: "rew3875avts-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Barant", sku: "REW3875AVBR", image: "rew3875avbr.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Elyan", sku: "REW3875AVEL", image: "rew3875avel.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "Hickory Kay", sku: "REW3875AVHK", image: "rew3875avhk.jpg",
+          specs: [
+            { label: "Species", value: "Hickory" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Gareth", sku: "REW3875AVGR", image: "rew3875avgr.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rusticr" }
+          ] },
+          { name: "European Oak Galahad", sku: "REW3875AVGL", image: "rew3875avgl.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Percival", sku: "REW3875AVPV", image: "rew3875avpv.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Bruin", sku: "REW3875AVBN", image: "rew3875avbn.jpg", room: "rew3875avbn-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Lynette", sku: "REW3875AVLN", image: "rew3875avln.jpg", room: "rew3875avln-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Oberon", sku: "REW3875AVOB", image: "rew3875avob.jpg", room: "rew3875avob-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Claudin", sku: "REW3875AVCD", image: "rew3875avcd.jpg", room: "rew3875avcd-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] },
+          { name: "European Oak Morien", sku: "REW3875AVMR", image: "rew3875avmr.jpg", room: "rew3875avmr-room.jpg",
+          specs: [
+            { label: "Species", value: "European Oak" },
+            { label: "Grade", value: "Rustic" }
+          ] }
+      ],
+    },
+    {
+      slug: "castillo",
+      title: "Castillo Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "Uniquely beautiful, uniquely affordable. The Castillo Collection features Arborea, a plantation-grown wood with extraordinary grain structure that is subtle from afar but spectacular up close. With a surface that is scraped with hand tools by experienced craftsmen, the inevitable dings and dents that are a part of living on hardwood will blend naturally into this floor's original rustic charm.",
+      specs: [
+        { label: "Species", value: "Arborea" },
+        { label: "Grade", value: "Character" },
+        { label: "Texture", value: "Handscraped" },
+        { label: "Thickness", value: "3/8\"" },
+        { label: "Width", value: "6-1/2\"" },
+        { label: "Length", value: "RL 16\" - 48\" (67% full)" },
+        { label: "Wear layer", value: "1.2mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Tulum", sku: "REW3865CSTU", image: "rew3865cstu.jpg" },
+          { name: "Tikal", sku: "REW3865CSTK", image: "rew3865cstk.jpg" },
+          { name: "Copan", sku: "REW3865CSCP", image: "rew3865cscp.jpg" },
+          { name: "Alban", sku: "REW3865CSAL", image: "rew3865csal.jpg" }
+      ],
+    },
+    {
+      slug: "el-paso",
+      title: "El Paso Collection",
+      line: "engineered",
+      category: "hardwood",
+      description: "The El Paso Collection combines the durability of Hickory, our hardest North American commercial species, with timeless colors and a hand-scraped surface for maximum resistance to life's little mishaps. An American classic, at an incredible value.",
+      specs: [
+        { label: "Species", value: "Hickory" },
+        { label: "Grade", value: "Character" },
+        { label: "Texture", value: "Handscraped" },
+        { label: "Thickness", value: "3/8\"" },
+        { label: "Width", value: "5\"" },
+        { label: "Length", value: "RL 16\" - 48\" (50% full)" },
+        { label: "Wear layer", value: "1.2mm" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane finish w/ aluminum oxide" },
+        { label: "Sheen", value: "Ultra-matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Natural", sku: "REW385LPHN", image: "rew385lphn.jpg" },
+          { name: "Bliss", sku: "REW385LPHBL", image: "rew385lphbl.jpg" },
+          { name: "Resler", sku: "REW385LPHRS", image: "rew385lphrs.jpg" },
+          { name: "Sunland", sku: "REW385LPHSL", image: "rew385lphsl.jpg" },
+          { name: "Falcon", sku: "REW385LPHFC", image: "rew385lphfc.jpg" }
+      ],
+    },
+    {
+      slug: "heritage",
+      title: "Heritage Collection",
+      line: "solid",
+      category: "hardwood",
+      description: "For enthusiasts of time-honored craftsmanship and the enduring allure of traditional solid North American hardwood planks, the Heritage Collection beckons. Within this collection, you'll find a treasure trove of classic aesthetics, all adorned with premium, long-lasting finishes. Crafted from the enduring strength of Canadian Hard Maple in its Select Grade, as well as both Red Oak and White Oak in a Select/#1 Grade – virtually free from knots, these floors exemplify the essence of timeless elegance. They represent more than just flooring; they are a solid testament to your investment in your home, built to stand the test of generations. The Heritage Collection is proudly born and crafted in North America reflecting the rich heritage and timeless quality of North American hardwood.",
+      specs: [
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "3/4\"" },
+        { label: "Length", value: "RL 12\"-72\"" },
+        { label: "Finish", value: "Anti-scratch finish with Aluminum Oxide" },
+        { label: "Sheen", value: "Satin" },
+        { label: "Installation", value: "Nail-down only" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Maple Natural", sku: "REW34314HRMN", image: "rew34314hrmn.jpg",
+          specs: [
+            { label: "Species", value: "Maple" },
+            { label: "Grade", value: "Select & Better" },
+            { label: "Width", value: "3-1/4\"" }
+          ] },
+          { name: "White Oak Natural 3-1/4 In.", sku: "REW34314HRWON#2", image: "rew34314hrwon-2.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Grade", value: "#1 & Better" },
+            { label: "Width", value: "3-1/4\"" }
+          ] },
+          { name: "Red Oak Natural 3-1/4 In.", sku: "REW34314HRRON#2", image: "rew34314hrron-2.jpg",
+          specs: [
+            { label: "Species", value: "Red Oak" },
+            { label: "Grade", value: "#1 & Better" },
+            { label: "Width", value: "3-1/4\"" }
+          ] },
+          { name: "White Oak Natural 2-1/4 In.", sku: "REW34214HRWON#2", image: "rew34214hrwon-2.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Grade", value: "#1 & Better" },
+            { label: "Width", value: "2-1/4\"" }
+          ] },
+          { name: "Red Oak Natural 2-1/4 In.", sku: "REW34214HRRON#2", image: "rew34214hrron-2.jpg",
+          specs: [
+            { label: "Species", value: "Red Oak" },
+            { label: "Grade", value: "#1 & Better" },
+            { label: "Width", value: "2-1/4\"" }
+          ] },
+          { name: "Red Oak Gunstock", sku: "REW34314HRROG", image: "rew34314hrrog.jpg",
+          specs: [
+            { label: "Species", value: "Red Oak" },
+            { label: "Grade", value: "#1 & Better" },
+            { label: "Width", value: "3-1/4\"" }
+          ] }
+      ],
+    },
+    ],
+  },
+
+  {
+    slug: 'monarch-plank',
+    name: 'Monarch Plank',
+    site: 'https://monarchplank.com',
+    blurb:
+      'Eleven prefinished collections of wide-plank engineered hardwood \u2014 European oak for the most part, plus Japanese species, Burmese teak and North American hardwoods \u2014 and unfinished French oak for anyone who wants the floor finished on site. Top layers run from 3 mm up to 6 mm, boards up to 11-3/8\u2033 wide and 10 feet long.',
+    imageDir: 'monarch',
+    lines: [
+      { key: "prefinished", label: "Prefinished Engineered", category: "hardwood" },
+      { key: "unfinished", label: "Unfinished", category: "hardwood" },
+    ],
+    collections: [
+    {
+      slug: "la-grande",
+      title: "La Grande Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Building on the enormous success of our flagship Domaine II Collection, Monarch Plank has taken luxury hardwood flooring a step further with the La Grande Collection, featuring even wider and longer boards with the same premium construction. La Grande offers 11-3/8\" wide planks, 10' long boards, premium color treatments, a top-quality ultra-matte urethane finish by Bona of Sweden, and a robust 6mm thick wear layer that offers the same longevity as a solid hardwood floor. We believe La Grande is truly the best hardwood flooring money can buy. Also available by special order in even larger sizes: 13-3/8\" wide x 10' long or 15-3/4\" wide x 13' long.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Thickness", value: "25/32\"" },
+        { label: "Width", value: "11-3/8\"" },
+        { label: "Length", value: "10'" },
+        { label: "Top layer", value: "6 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Lumber" },
+        { label: "Finish", value: "Bona® UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Glue-down, Nail + Glue, or Float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Grenoble", sku: "MON341138LAGN", image: "mon341138lagn.jpg",
+          specs: [
+            { label: "Texture", value: "Soft hand-scrape" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Thyon", sku: "MON341138LATH", image: "mon341138lath.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Venosta", sku: "MON341138LAVN", image: "mon341138lavn.jpg", room: "mon341138lavn-room.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" }
+          ] },
+          { name: "Lumiere", sku: "MON341138LALM", image: "mon341138lalm.jpg", room: "mon341138lalm-room.jpg",
+          specs: [
+            { label: "Texture", value: "Wire Brushed" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" }
+          ] },
+          { name: "Nendaz", sku: "MON341138LANN", image: "mon341138lann.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" }
+          ] },
+          { name: "Parsenn", sku: "MON341138LAPR", image: "mon341138lapr.jpg", room: "mon341138lapr-room.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] }
+      ],
+    },
+    {
+      slug: "dover-collection",
+      title: "Dover Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Much like the stunning natural beauty and historical significance of the white cliffs of Dover, Monarch Plank's Dover collection stands as a symbol of opulence and craftsmanship. With consistently long 8' planks, robust 25/32\" construction, and a 4mm wear layer from authentic Western European Oak, it exudes unparalleled excellence in its class. Meticulously constructed with a formaldehyde-free adhesive and adorned with top-tier color treatments and coatings, the Dover collection offers a taste of European luxury that is both exceptional and accessible.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Thickness", value: "25/32\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "8," },
+        { label: "Top layer", value: "4 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Lumber (Hevea)" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Langdon", sku: "MON3475DVLG", image: "mon3475dvlg.jpg",
+          specs: [
+            { label: "Texture", value: "Wire-brushed" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Bradfield", sku: "MON3475DVBR", image: "mon3475dvbr.jpg",
+          specs: [
+            { label: "Texture", value: "Hand-scraped" }
+          ] },
+          { name: "Foxley", sku: "MON3475DVFL", image: "mon3475dvfl.jpg", room: "mon3475dvfl-room.jpg",
+          specs: [
+            { label: "Texture", value: "Hand-scraped" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Kent", sku: "MON3475DVKN", image: "mon3475dvkn.jpg",
+          specs: [
+            { label: "Texture", value: "Wire-brushed" }
+          ] },
+          { name: "Citadel", sku: "MON3475DVCT", image: "mon3475dvct.jpg", room: "mon3475dvct-room.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Walmer", sku: "MON3475DVWM", image: "mon3475dvwm.jpg",
+          specs: [
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Ashley", sku: "MON3475DVAS", image: "mon3475dvas.jpg",
+          specs: [
+            { label: "Texture", value: "Wire-brushed" },
+            { label: "Treatment", value: "Reactive Stain" }
+          ] }
+      ],
+    },
+    {
+      slug: "domaine-ii-collection",
+      title: "Domaine II Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Sourced from the legendary, environmentally managed forest of France that are its namesake, Domaine II offers the highest quality European Oak in a floor of unparalleled quality and appearance. Offered in a highly durable Bona Urethane finish, Domaine II Herringbone floors curates the most sought after colors from the Domaine II collection. Long planks and wide widths are trademark features of the original planks and these matching herringbone patterns are proportionality designed. The distinctively larger than normal pieces elegantly interlock in a distinctly modern twist on arguably the most recognized pattern in hardwood floors. The herringbone pattern is perfectly matched to the respective planks, both in appearance and thickness allowing seamless transitions when used in unison on a project. Only through the most advances techniques in staining are we able to offer a urethane coated floor that has as natural an appearance as its predecessor. These heavily constructed floors have the same sanding surface as solid wood floors and will last for generations to come. The Domaine II collection is beauty without compromise, with a range of gorgeous colors created through smoking and advanced \"reactive\" stain technologies.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Thickness", value: "3/4\"" },
+        { label: "Top layer", value: "6 mm Sawn Top Layer" },
+        { label: "Finish", value: "Bona® UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Retz", sku: "MONSW3495D2RZ", image: "monsw3495d2rz.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Retz Herringbone", sku: "MON34434DRZ2HB", image: "mon34434drz2hb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "33\"" },
+            { label: "Backing", value: "Hardwood Lumber (Hevea)" }
+          ] },
+          { name: "Lorraine", sku: "MONSW3495D2LO", image: "monsw3495d2lo.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Wire Brushed" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Montrichard", sku: "MONSW3495D2MC", image: "monsw3495d2mc.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Wire Brushed, Softly Hand Scraped" },
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Montrichard Herringbone", sku: "", image: "domaine-ii-montrichard-herringbone.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Texture", value: "Hand Scraped" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "33\"" },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Verte", sku: "MONSW3495D2VT", image: "monsw3495d2vt.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Smooth w/Natural wood grain" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Verte Herringbone", sku: "", image: "domaine-ii-verte-herringbone.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "33\"" },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Allier", sku: "MONSW3495D2AE", image: "monsw3495d2ae.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Hand Scraped" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Allier Herringbone", sku: "", image: "domaine-ii-allier-herringbone.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Texture", value: "Hand Scraped" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "33\"" },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Nebbia", sku: "MONSW3475VNB", image: "monsw3475vnb.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Smoked & Reactive Stain" },
+            { label: "Width", value: "9- 1/2\"\"" },
+            { label: "Length", value: "8," },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] },
+          { name: "Nebbia Herringbone", sku: "", image: "domaine-ii-nebbia-herringbone-copy.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Texture", value: "Smooth" },
+            { label: "Treatment", value: "Smoked & Reactive" },
+            { label: "Width", value: "4-3/4\"" },
+            { label: "Length", value: "33\"" },
+            { label: "Backing", value: "Hardwood Lumber" }
+          ] }
+      ],
+    },
+    {
+      slug: "manor",
+      title: "Manor Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "The Manor Collection offers the dramatic plank size and robust thickness of our flagship Domaine Collection, at a value that is simply unsurpassed. Featuring Country Grade European Oak that highlights all of the natural character of the wood, including cracks from the heart of the tree, the Manor Collection is finished in beautiful tannin-reactive colors for natural, neutral hues. This is all topped off with an ultra-low gloss urethane finish by Bona of Sweden, for maximum durability and easy maintenance. Wide, long and offering as many resandings as a traditional solid wood floor, this is 'no compromise' wood flooring at remarkably accessible pricing.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Country" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "25/32\"" },
+        { label: "Width", value: "9-1/2\"" },
+        { label: "Length", value: "23\" - 96\" (84% full)" },
+        { label: "Top layer", value: "6 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Lumber" },
+        { label: "Finish", value: "Bona® UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Glue down, nail + glue, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Aldin", sku: "MONSW3495MAL", image: "monsw3495mal.jpg", room: "monsw3495mal-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Barnsley", sku: "MONSW3495MBR", image: "monsw3495mbr.jpg", room: "monsw3495mbr-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Coleman", sku: "MONSW3495MCL", image: "monsw3495mcl.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked & Reactive Stain" }
+          ] },
+          { name: "Campton", sku: "MONSW3495MCM", image: "monsw3495mcm.jpg", room: "monsw3495mcm-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Sutton", sku: "MONSW3495MSU", image: "monsw3495msu.jpg", room: "monsw3495msu-room.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Winslow", sku: "MONSW3495MWN", image: "monsw3495mwn.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" }
+          ] },
+          { name: "Bowden", sku: "MONSW3495MBD", image: "monsw3495mbd.jpg",
+          specs: [
+            { label: "Treatment", value: "Smoked & Reactive Stain" }
+          ] }
+      ],
+    },
+    {
+      slug: "tableau",
+      title: "Tableau Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Touched by the master's hand, each of these gorgeous colors is an interpretation of a different element in nature, designed to evoke a different sensory experience. Featuring dramatic wide planks and consistent long lengths, the Tableau collection is nature reflected through human experience, like the works of the legendary French Impressionist painters whose names the colors bear.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Wire brushed" },
+        { label: "Treatment", value: "Smoked" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "8-5/8\"" },
+        { label: "Length", value: "86-5/8\"" },
+        { label: "Top layer", value: "4 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Monet", sku: "MONH58858TMN", image: "monh58858tmn.jpg", room: "monh58858tmn-room.jpg" },
+          { name: "Renoir", sku: "MONH58858TRR", image: "monh58858trr.jpg", room: "monh58858trr-room.jpg" },
+          { name: "Latour", sku: "MONH58858TLT", image: "monh58858tlt.jpg" },
+          { name: "Cezanne", sku: "MONH58858TCZ", image: "monh58858tcz.jpg" },
+          { name: "Matisse", sku: "MONH58858TMS", image: "monh58858tms.jpg" },
+          { name: "Degas", sku: "MONH58858TDG", image: "monh58858tdg.jpg" },
+          { name: "Bazille", sku: "MONH58858TBZ", image: "monh58858tbz.jpg" },
+          { name: "Cassatt", sku: "MONH58858TCS", image: "monh58858tcs.jpg" },
+          { name: "Sisley", sku: "MONH58858TSS", image: "monh58858tss.jpg" },
+          { name: "Forain", sku: "MONH58858TFR", image: "monh58858tfr.jpg" },
+          { name: "Morisot", sku: "MONH58858TMR", image: "monh58858tmr.jpg" },
+          { name: "Van Gogh", sku: "MONH58858TVG", image: "monh58858tvg.jpg" }
+      ],
+    },
+    {
+      slug: "hokkaido",
+      title: "Hokkaido Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "The Hokkaido Collection Long used in traditional Japanese furniture and construction, these gorgeous woods have never before been available as flooring in North America. Through trusted relationships within the tight-knit circle of suppliers in the rugged mountains off northern Japan, Monarch Plank can now offer exclusive access to these very special materials. True to the traditions of Japanese design and architecture, the Hokkaido collection venerates these woods by presenting them in pure, minimalist refinement. Offered in wide planks with a clear, ultra-matte finish that showcases the natural color and grain, the Hokkaido Collection caters to those who seek and appreciate understated elegance.",
+      specs: [
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "7-1/2\"" },
+        { label: "Length", value: "23\"-75\"" },
+        { label: "Top layer", value: "4 mm Dry-Sawn Top Layer" },
+        { label: "Backing", value: "Harwood Plywood" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" }
+      ],
+      colours: [
+          { name: "Nara Natural", sku: "MON5875HJONN", image: "mon5875hjonn.jpg", room: "mon5875hjonn-room.jpg",
+          specs: [
+            { label: "Species", value: "Nara (Japanese Oak)" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+          ] },
+          { name: "Nara Raw Look", sku: "MON5875HJONR", image: "mon5875hjonr.jpg", room: "mon5875hjonr-room.jpg",
+          specs: [
+            { label: "Species", value: "Nara (Japanese Oak)" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial. Click to View our Hokkaido Collection Brochure" }
+          ] },
+          { name: "Nara Smoked", sku: "MON5875HJONS", image: "mon5875hjons.jpg", room: "mon5875hjons-room.jpg",
+          specs: [
+            { label: "Species", value: "Nara (Japanese Oak)" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial. Click to View our Hokkaido Collection Brochure" }
+          ] },
+          { name: "Nara Light Smoked", sku: "MON5875HJONLS", image: "mon5875hjonls.jpg", room: "mon5875hjonls-room.jpg",
+          specs: [
+            { label: "Species", value: "Nara (Japanese Oak)" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial. Click to View our Hokkaido Collection Brochure" }
+          ] },
+          { name: "Kuri Smoked", sku: "MON5875HJCS", image: "mon5875hjcs.jpg", room: "mon5875hjcs-room.jpg",
+          specs: [
+            { label: "Species", value: "Kuri (Japanese Chestnut)" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial. Click to View our Hokkaido Collection Brochure" }
+          ] },
+          { name: "Tamo Raw Look", sku: "MON5875HJAR", image: "mon5875hjar.jpg", room: "mon5875hjar-room.jpg",
+          specs: [
+            { label: "Species", value: "Tamo (Japanese Ash)" },
+            { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial. Click to View our Hokkaido Collection Brochure" }
+          ] }
+      ],
+    },
+    {
+      slug: "regent",
+      title: "Regent Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Discover the epitome of European elegance with a contemporary twist in our Regent Collection. Featuring pure Prime Grade European Oak, this flooring exudes timeless allure with its clarity that is virtually free of knots or excessive character. Its understated and refined neutral hues seamlessly complement modern designs. With a premium ultra-matte urethane coating by Bona of Sweden, these luxury engineered floors flaunt consistently lengthy planks and a substantial 4mm thick top layer, ensuring durability and style that endure the test of time. Welcome to the world of sophistication—welcome to the Regent Collection.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Prime" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "7- 1/2\"" },
+        { label: "Top layer", value: "4 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Lumber (Hevea)" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Juliana", sku: "MON5875REJU", image: "mon5875reju.jpg", room: "mon5875reju-room.jpg",
+          specs: [
+            { label: "Length", value: "84\"" },
+            { label: "Installation", value: "Nail-down, glue-down, or float" }
+          ] },
+          { name: "Isabella", sku: "MON5875REIS", image: "mon5875reis.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Length", value: "84\"" },
+            { label: "Installation", value: "Nail-down, glue-down, or float" }
+          ] },
+          { name: "Carolina", sku: "MON5875RECL", image: "mon5875recl.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Length", value: "84\"" },
+            { label: "Installation", value: "Nail-down, glue-down, or float" }
+          ] },
+          { name: "Eleanor", sku: "MON5875REEL8", image: "mon5875reel8.jpg",
+          specs: [
+            { label: "Length", value: "23\" - 96\" (84% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Margaret", sku: "MON5875REMG8", image: "mon5875remg8.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Length", value: "23\" - 96\" (84% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Anna", sku: "MON5875REAN", image: "mon5875rean.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Length", value: "23\" - 96\" (84% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] },
+          { name: "Elizabeth", sku: "MON5875REEB", image: "mon5875reeb.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive Stain" },
+            { label: "Length", value: "23\" - 96\" (84% full)" },
+            { label: "Installation", value: "Glue down, nail + glue, or float" }
+          ] }
+      ],
+    },
+    {
+      slug: "premio",
+      title: "Premio Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Introducing the Premio Collection, where the luxurious allure of Prime Grade Oak takes center stage. This exquisite collection offers American Oak in its pristine Prime Grade form, virtually devoid of knots, all at an extraordinary value that defies the standards of its caliber and thickness. Leveraging an innovative proprietary process, we have mastered the art of taming the inherent pink and yellow undertones characteristic of American Oak, resulting in a palette of light, neutral shades that were once exclusively associated with European Oak materials. For discerning customers in pursuit of a refined and elegant Prime Grade flooring solution, who may have experienced astonishment at the price tags of some Prime Grade European Oak alternatives, the Premio Collection is a source of pure delight.",
+      specs: [
+        { label: "Species", value: "Red Oak" },
+        { label: "Grade", value: "Prime" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Treatment", value: "Smoked & Reactive Stain" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Length", value: "Random 23\"-86\"" },
+        { label: "Top layer", value: "4 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Veranda", sku: "MON5875PRVR", image: "mon5875prvr.jpg",
+          specs: [
+            { label: "Width", value: "7-1/2\"" }
+          ] },
+          { name: "Bella", sku: "MON5875PRBL", image: "mon5875prbl.jpg",
+          specs: [
+            { label: "Width", value: "7-1/2\"" }
+          ] },
+          { name: "Cielo", sku: "MON5875PRCL", image: "mon5875prcl.jpg",
+          specs: [
+            { label: "Width", value: "7-1/2\"" }
+          ] },
+          { name: "Duna", sku: "MON5865PRDU", image: "mon5865prdu.jpg", room: "mon5865prdu-room.jpg",
+          specs: [
+            { label: "Width", value: "6- 1/2\"" }
+          ] },
+          { name: "Aria", sku: "MON5865PRAR", image: "mon5865prar.jpg", room: "mon5865prar-room.jpg",
+          specs: [
+            { label: "Width", value: "6- 1/2\"" }
+          ] },
+          { name: "Vista", sku: "MON5875PRVS", image: "mon5875prvs.jpg",
+          specs: [
+            { label: "Width", value: "7-1/2\"" }
+          ] },
+          { name: "Vento", sku: "MON5865PRVT", image: "mon5865prvt.jpg", room: "mon5865prvt-room.jpg",
+          specs: [
+            { label: "Width", value: "6- 1/2\"" }
+          ] }
+      ],
+    },
+    {
+      slug: "vinland",
+      title: "Vinland Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "Until now, it has been hard to find prefinished engineered flooring that features traditional North American species in their natural beauty, combined with thick, top quality construction. Recognizing that need, we built the Vinland collection using premium Northern Appalachian hardwoods, a Bona High Durability(insert registered trademark symbol here) crystal-clear matte finish, hardwood plywood backing, longer average lengths than the competition, and a thick, resandable 4mm wear layer. With wide widths and your choice of Select Grade or Light Rustic grade in every species, the Vinland Collection ignites the passions of connoisseurs of these classic American hardwoods.",
+      specs: [
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Length", value: "24\"-94.5\"" },
+        { label: "Top layer", value: "4 mm Dry-Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "Bona® UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "White Oak Select", sku: "MONVL586SEWO", image: "monvl586sewo.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Grade", value: "Select" },
+            { label: "Width", value: "6\"" }
+          ] },
+          { name: "White Oak Light Rustic", sku: "MONVL587LRWO", image: "monvl587lrwo.jpg", room: "monvl587lrwo-room.jpg",
+          specs: [
+            { label: "Species", value: "White Oak" },
+            { label: "Grade", value: "Light Rustic" },
+            { label: "Width", value: "7\"" }
+          ] },
+          { name: "Walnut Select", sku: "MONVL586SEW", image: "monvl586sew.jpg",
+          specs: [
+            { label: "Species", value: "Walnut" },
+            { label: "Grade", value: "Select" },
+            { label: "Width", value: "6\"" }
+          ] },
+          { name: "Red Oak Light Rustic", sku: "MONVL587LRRO", image: "monvl587lrro.jpg",
+          specs: [
+            { label: "Species", value: "Red Oak" },
+            { label: "Grade", value: "Light Rustic" },
+            { label: "Width", value: "7\"" }
+          ] },
+          { name: "Hickory Light Rustic", sku: "MONVL587LRH", image: "monvl587lrh.jpg",
+          specs: [
+            { label: "Species", value: "Hickory" },
+            { label: "Grade", value: "Light Rustic" },
+            { label: "Width", value: "7\"" }
+          ] },
+          { name: "Maple Light Rustic", sku: "MONVL587LRM", image: "monvl587lrm.jpg",
+          specs: [
+            { label: "Species", value: "Maple" },
+            { label: "Grade", value: "Light Rustic" },
+            { label: "Width", value: "7\"" }
+          ] },
+          { name: "Walnut Light Rustic", sku: "MONVL587LRW", image: "monvl587lrw.jpg",
+          specs: [
+            { label: "Species", value: "Walnut" },
+            { label: "Grade", value: "Light Rustic" },
+            { label: "Width", value: "7\"" }
+          ] },
+          { name: "Red Oak Select", sku: "MONVL586SERO", image: "monvl586sero.jpg",
+          specs: [
+            { label: "Species", value: "Red Oak" },
+            { label: "Grade", value: "Select" },
+            { label: "Width", value: "6\"" }
+          ] },
+          { name: "Hickory Select", sku: "MONVL586SEH", image: "monvl586seh.jpg",
+          specs: [
+            { label: "Species", value: "Hickory" },
+            { label: "Grade", value: "Select" },
+            { label: "Width", value: "6\"" }
+          ] },
+          { name: "Maple Select", sku: "MONVL586SEM", image: "monvl586sem.jpg",
+          specs: [
+            { label: "Species", value: "Maple" },
+            { label: "Grade", value: "Select" },
+            { label: "Width", value: "6\"" }
+          ] }
+      ],
+    },
+    {
+      slug: "true-teak",
+      title: "True Teak Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "For centuries, genuine Burmese Teak (Tectona grandis) has been one of the most precious and sought after woods on Earth. Revered not only for its exquisite aesthetics but also for its remarkable resistance to decay, as well as its ability to withstand the challenges of moisture-induced expansion and contraction. Teak has long been the cherished choice of artisans in the realms of upscale furniture crafting, boat construction, and woodworking. Teak's deep chestnut brown color punctuated by subtle black streaks and unique grain structure make it among the most beautiful woods available. Monarch Plank is proud to offer genuine Teak in an engineered format made with formaldehyde-free adhesive, featuring a thick, 4mm sawn wear layer and a silky, ultra-matte finish. 100% of the wood in our True Teak flooring comes from responsibly managed plantation forests in Thailand.",
+      specs: [
+        { label: "Species", value: "Teak" },
+        { label: "Grade", value: "Light Rustic" },
+        { label: "Texture", value: "Smooth" },
+        { label: "Thickness", value: "5/8\"" },
+        { label: "Width", value: "7-1/4\"" },
+        { label: "Length", value: "23-1/2\"-82-1/2\"" },
+        { label: "Top layer", value: "4 mm Dry-Sawn Top Layer" },
+        { label: "Backing", value: "Solid Lumber Core, 100% Teak in all layers" },
+        { label: "Finish", value: "UV Urethane" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Natural Light Rustic", sku: "MON58714TT3LRN", image: "mon58714tt3lrn.jpg" },
+          { name: "Bleached Light Rustic", sku: "MON58714TT3LRB", image: "mon58714tt3lrb.jpg",
+          specs: [
+            { label: "Treatment", value: "Reactive" }
+          ] }
+      ],
+    },
+    {
+      slug: "lago",
+      title: "Lago Collection",
+      line: "prefinished",
+      category: "hardwood",
+      description: "The Lago collection's timeless colors blend well with anything from Mediterranean to ultra-modern design, offering old world elegance at a price that defies its regal look. These floors feature an ultra low-gloss urethane finish that provides the look of an oil finish, with simpler maintenance.",
+      specs: [
+        { label: "Species", value: "European Oak" },
+        { label: "Grade", value: "Rustic" },
+        { label: "Texture", value: "Wire-brushed" },
+        { label: "Thickness", value: "9/16\"" },
+        { label: "Top layer", value: "3 mm Sawn Top Layer" },
+        { label: "Backing", value: "Hardwood Plywood" },
+        { label: "Finish", value: "UV Urethane Finish" },
+        { label: "Gloss level", value: "Ultra-Matte" },
+        { label: "Installation", value: "Nail-down, glue-down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Finish warranty", value: "25 Year Residential and 3 Year Light Commercial" }
+      ],
+      colours: [
+          { name: "Como", sku: "MONC9167LEOCM", image: "monc9167leocm.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Devero", sku: "MONC9167LEODV", image: "monc9167leodv.jpg", room: "monc9167leodv-room.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Como Herringbone", sku: "MONC9167LEOCMHB", image: "monc9167leocmhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] },
+          { name: "Devero Herringbone", sku: "MONC9164LEODVHB", image: "monc9164leodvhb.jpg", room: "monc9164leodvhb-room.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] },
+          { name: "Ampola", sku: "MONC9167LEOAP", image: "monc9167leoap.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Ampola Herringbone", sku: "MONC9164LEOAPHB", image: "monc9164leoaphb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] },
+          { name: "Belviso", sku: "MONC9167LEOBV", image: "monc9167leobv.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Treatment", value: "Carbonized" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Belviso Herringbone", sku: "MONC9167LEOBVHB", image: "monc9167leobvhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Treatment", value: "Carbonized" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] },
+          { name: "Bolsena", sku: "MONC9167LEOBL", image: "monc9167leobl.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Bolsena Herringbone", sku: "MONC9164LEOBLHB", image: "monc9164leoblhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] },
+          { name: "Moro", sku: "MONC9167LEOMR", image: "monc9167leomr.jpg",
+          specs: [
+            { label: "Format", value: "Plank" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "7\"" },
+            { label: "Length", value: "Random 23\"-86\"" }
+          ] },
+          { name: "Moro Herringbone", sku: "MONC9167LEOMRHB", image: "monc9167leomrhb.jpg",
+          specs: [
+            { label: "Format", value: "Herringbone" },
+            { label: "Treatment", value: "Smoked" },
+            { label: "Width", value: "4-3/8\"" },
+            { label: "Length", value: "26\"" }
+          ] }
+      ],
+    },
+    {
+      slug: "unfinished-french-oak",
+      title: "Unfinished French Oak",
+      line: "unfinished",
+      category: "hardwood",
+      description: "Supplied raw, to be sanded and finished after it is laid — not prefinished. Monarch's French oak is single-origin, from Burgundy, and comes in two grades plus a herringbone. Stock sizes run from a 5/8\" x 7\" board with a 4 mm top layer up to 25/32\" x 10\" with 6 mm, in lengths to 13 feet; what is held in each is listed against it, and Monarch will mill other sizes to order.",
+      ownCopy: true,
+      specs: [
+        { label: "Species", value: "French Oak, single-origin" },
+        { label: "Backing", value: "Exterior-grade hardwood plywood, waterproof formaldehyde-free adhesive" },
+        { label: "Installation", value: "Glue down, nail + glue, nail down, or float" },
+        { label: "Structural warranty", value: "Lifetime" },
+        { label: "Origin", value: "Burgundy, France" },
+        { label: "Surface", value: "Pre-sanded, precision-milled" },
+        { label: "Emissions", value: "No added urea formaldehyde (NAUF)" },
+        { label: "Radiant heat", value: "Depends on species and width — see Monarch’s installation instructions" }
+      ],
+      colours: [
+          { name: "Prime Grade", sku: "", image: "unfinished-french-oak-prime.jpg",
+          specs: [
+            { label: "Grade character", value: "Only occasional, very small knots, with minimal sapwood and far fewer character marks than Rustic Grade" },
+            { label: "Stock sizes", value: "5/8\" x 7\" with a 4 mm top layer, RL 2'-8' · 3/4\" x 7\", 5 mm · 3/4\" x 8\", 5 mm · 25/32\" x 10\", 6 mm, RL 3'-13'" },
+            { label: "Edges", value: "Square" }
+          ] },
+          { name: "Rustic Grade", sku: "", image: "unfinished-french-oak-rustic.jpg",
+          specs: [
+            { label: "Grade character", value: "Knots, lighter new-growth sapwood, mineral streaks and small cracks" },
+            { label: "Stock sizes", value: "5/8\" x 7\" with a 4 mm top layer, RL 2'-10' · 3/4\" x 5\", 5 mm · 3/4\" x 7\", 5 mm · 3/4\" x 8\", 5 mm · 3/4\" x 11-3/4\", 5 mm, RL 7'-13' · 25/32\" x 10\", 6 mm, RL 3'-13'" },
+            { label: "Edges", value: "Square" }
+          ] },
+          { name: "Herringbone", sku: "", image: "unfinished-french-oak-herringbone.jpg",
+          specs: [
+            { label: "Grade character", value: "Rustic Grade as standard; Prime Grade and a chevron pattern available to order" },
+            { label: "Stock sizes", value: "3/4\" x 4\" with a 5 mm top layer, 28\" fixed length" },
+            { label: "Edges", value: "Square (beveling available by request)" }
+          ] }
+      ],
+    },
     ],
   },
 ];

@@ -76,12 +76,12 @@ export const categories: Category[] = [
       { name: 'Opus Hardwood' },
       { name: 'Pacific Direct Industries', onFloor: true },
       { name: 'Republic Flooring', onFloor: true },
-      { name: 'Reward' },
+      { name: 'Reward Flooring' },
       { name: 'InStride Surfaces' },
       { name: 'Somerset' },
       { name: 'Tecsun' },
       { name: 'Tri-West' },
-      { name: 'Urban' },
+      { name: 'Urban Floor' },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const categories: Category[] = [
       { name: 'InStride Surfaces' },
       { name: 'Staymor' },
       { name: 'Tecsun' },
-      { name: 'Urban' },
+      { name: 'Urban Floor' },
     ],
   },
   {
@@ -126,7 +126,7 @@ export const categories: Category[] = [
       { name: 'Republic Flooring', onFloor: true },
       { name: 'InStride Surfaces' },
       { name: 'Tecsun' },
-      { name: 'Urban' },
+      { name: 'Urban Floor' },
     ],
   },
   {
