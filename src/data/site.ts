@@ -46,6 +46,11 @@ export const site = {
     { days: 'Sunday', time: 'Closed' },
   ],
 
+  /* Not shown on any page since 2026-12-07, when the service-area section was
+     taken off the Contact page. It still feeds `areaServed` in the
+     LocalBusiness structured data in BaseLayout.astro, which is how search
+     engines learn which towns the showroom covers — so keep it accurate even
+     though no visitor reads it. */
   serviceArea: [
     'Santa Clarita', 'Valencia', 'Saugus', 'Newhall', 'Canyon Country',
     'Stevenson Ranch', 'Castaic', 'Acton', 'Agua Dulce', 'San Fernando Valley',

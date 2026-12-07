@@ -26,7 +26,7 @@ below is a bug — it is a list of claims only Boyles can confirm.
 | 2 | **Tile & Stone** is a category you sell | Home, Products, nav ticker | **Still unconfirmed, and now looks doubtful.** Inferred from one sample stand in a showroom photo. The Instagram bio lists Floors, Doors, Carpet, Shower Doors, Closet Doors and Door Hardware — no tile. Remove this category unless you do sell it. |
 | ~~3~~ | ~~"**Take samples home**"~~ | — | **MOOT.** The whole "How it works" section was removed from the home page on 2026-12-03. |
 | ~~4~~ | ~~"**In-home measurement**"~~ | — | **MOOT.** Removed with the "How it works" section on 2026-12-03. The word "measured" still appears in the footer, hero and doors copy — confirm you do measure. |
-| 5 | **Service-area towns** | Contact page | A plausible Santa Clarita Valley list — edit to match where you actually go. |
+| 5 | **Service-area towns** | *(no longer on any page)* | The section was removed from the Contact page on 2026-12-07. The list still feeds the `areaServed` structured data that search engines read, so it is worth being accurate even though no visitor sees it. |
 | 6 | **Sunday: Closed** | Footer, Contact | Old site listed only Mon–Sat, so Sunday is an assumption. |
 | 7 | Category descriptions | Products page | Accurate general flooring copy, but not specific to your brands or stock. |
 | 8 | "Hundreds of samples" | Products page headline | Directional. Change the number if it overstates the showroom. |
@@ -1058,6 +1058,23 @@ Oasis, InStride, Country Wood and Pacific Direct — and **every one of those se
 links was a 404 on the live site.** Brand pages are built per category, not
 globally. Fixed in `src/pages/products/[category].astro`: a brand now links only
 when it has a collection in the category being shown.
+
+## 🗑️ Service-area section removed from Contact — 2026-12-07
+
+The "Serving the Santa Clarita Valley" block — the heading, the ten town chips
+and the "Outside this list? Call us" line — is off the Contact page. The page
+now runs: hero → form and showroom details → map.
+
+**The town list itself was kept**, because it is not only a visible section. It
+also feeds `areaServed` in the LocalBusiness structured data that
+`BaseLayout.astro` writes into every page — the markup Google reads to work out
+where a business operates. Deleting the list would have quietly dropped that
+signal, which is not what "remove this section" asked for. `site.ts` now carries
+a comment saying so, so nobody tidies it away later thinking it is dead.
+
+If you would rather not claim those towns at all, say so and the structured
+data goes with it.
+
 
 ## 🗑️ "Meet the Owner" removed — 2026-12-07
 
