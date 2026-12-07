@@ -1059,6 +1059,32 @@ links was a 404 on the live site.** Brand pages are built per category, not
 globally. Fixed in `src/pages/products/[category].astro`: a brand now links only
 when it has a collection in the category being shown.
 
+## 🗑️ "Meet the Owner" removed — 2026-12-07
+
+The page is gone at the owner's instruction, along with everything that existed
+only to serve it:
+
+| Removed | What it was |
+| --- | --- |
+| `src/pages/meet.astro` | the page itself |
+| `src/components/FeatureVideo.astro` | the large single-video player, used nowhere else |
+| `owner`, `featuredReel`, `otherReels` in `reels.ts` | the blank owner name, the role and intro copy, and the two helpers that split one clip out as the lead |
+| the `featured` flag on the Reel type | it only marked which clip led that page |
+| the nav entry in `site.ts` | header and footer both read from it, so both updated |
+
+**The six showroom videos stay.** They are still on the home page under "Fresh
+off the showroom floor", in the order they appear in `reels.ts` — nothing about
+them changed except that no clip is singled out any more.
+
+**No redirect was added.** `/meet` now returns the 404 page. It had been live
+about five days, so there is very little pointing at it; if you would rather it
+sent people to the home page, that is one entry in `astro.config.mjs`.
+
+**This closes an open question.** "Meet the Owner" had been waiting on the
+owner's real name — `owner.name` was deliberately left blank rather than
+invented. That no longer needs answering.
+
+
 ## 🚫 Installation is not offered — copy removed 2026-12-03
 
 The business **does not install**. Every claim that Boyles installs, fits or

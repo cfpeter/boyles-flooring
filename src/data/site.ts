@@ -80,6 +80,5 @@ export const site = {
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'Products', href: '/products' },
-  { label: 'Meet the Owner', href: '/meet' },
   { label: 'Contact', href: '/contact' },
 ] as const;
